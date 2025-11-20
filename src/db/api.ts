@@ -732,56 +732,7 @@ export const updateSiteSetting = async (key: string, value: Record<string, any>)
   return data;
 };
 
-// Admin Product Management
-export const createProduct = async (product: Omit<Product, 'id' | 'created_at' | 'updated_at'>) => {
-  const { data, error } = await supabase
-    .from('products')
-    .insert([product])
-    .select()
-    .maybeSingle();
-  
-  if (error) throw error;
-  return data;
-};
-
-export const updateProduct = async (id: string, updates: Partial<Product>) => {
-  const { data, error } = await supabase
-    .from('products')
-    .update(updates)
-    .eq('id', id)
-    .select()
-    .maybeSingle();
-  
-  if (error) throw error;
-  return data;
-};
-
-export const deleteProduct = async (id: string) => {
-  const { error } = await supabase
-    .from('products')
-    .delete()
-    .eq('id', id);
-  
-  if (error) throw error;
-};
-
-// Admin Order Management
-export const getAllOrders = async () => {
-  const { data, error } = await supabase
-    .from('orders')
-    .select(`
-      *,
-      profiles:user_id (
-        id,
-        email,
-        full_name
-      )
-    `)
-    .order('created_at', { ascending: false });
-  
-  if (error) throw error;
-  return Array.isArray(data) ? data : [];
-};
+// Admin Order Management (additional functions)
 
 export const updateOrderStatus = async (orderId: string, status: OrderStatus) => {
   const { data, error } = await supabase
