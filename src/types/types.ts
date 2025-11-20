@@ -201,3 +201,46 @@ export interface RecentlyViewed {
 export interface RecentlyViewedWithProduct extends RecentlyViewed {
   product: Product;
 }
+
+export interface HeroSlide {
+  id: string;
+  title: string;
+  subtitle: string | null;
+  image_url: string;
+  cta_text: string | null;
+  cta_link: string | null;
+  order_index: number;
+  active: boolean;
+  created_at: string;
+}
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string | null;
+  content: string;
+  rating: number;
+  avatar: string | null;
+  active: boolean;
+  created_at: string;
+}
+
+export interface SiteSetting {
+  id: string;
+  key: string;
+  value: Record<string, any>;
+  updated_at: string;
+}
+
+export interface OrderItemDB {
+  id: string;
+  order_id: string;
+  product_id: string | null;
+  quantity: number;
+  price: number;
+  created_at: string;
+}
+
+export interface OrderItemWithProduct extends OrderItemDB {
+  product: Product | null;
+}

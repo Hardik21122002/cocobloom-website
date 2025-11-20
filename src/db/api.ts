@@ -19,6 +19,11 @@ import type {
   BlogPost,
   BlogPostWithAuthor,
   RecentlyViewedWithProduct,
+  HeroSlide,
+  Testimonial,
+  SiteSetting,
+  UserRole,
+  OrderStatus,
 } from "@/types/types";
 
 // Profile API
@@ -592,4 +597,318 @@ export const trackProductView = async (userId: string, productId: string): Promi
   });
   
   if (error) throw error;
+};
+
+// ============================================
+// ADMIN API FUNCTIONS
+// ============================================
+
+// Hero Slides Management
+export const getHeroSlides = async (activeOnly = false) => {
+  let query = supabase
+    .from('hero_slides')
+    .select('*')
+    .order('order_index', { ascending: true });
+  
+  if (activeOnly) {
+    query = query.eq('active', true);
+  }
+  
+  const { data, error } = await query;
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const createHeroSlide = async (slide: Omit<HeroSlide, 'id' | 'created_at'>) => {
+  const { data, error } = await supabase
+    .from('hero_slides')
+    .insert([slide])
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const updateHeroSlide = async (id: string, updates: Partial<HeroSlide>) => {
+  const { data, error } = await supabase
+    .from('hero_slides')
+    .update(updates)
+    .eq('id', id)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const deleteHeroSlide = async (id: string) => {
+  const { error } = await supabase
+    .from('hero_slides')
+    .delete()
+    .eq('id', id);
+  
+  if (error) throw error;
+};
+
+// Testimonials Management
+export const getTestimonials = async (activeOnly = false) => {
+  let query = supabase
+    .from('testimonials')
+    .select('*')
+    .order('created_at', { ascending: false });
+  
+  if (activeOnly) {
+    query = query.eq('active', true);
+  }
+  
+  const { data, error } = await query;
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const createTestimonial = async (testimonial: Omit<Testimonial, 'id' | 'created_at'>) => {
+  const { data, error } = await supabase
+    .from('testimonials')
+    .insert([testimonial])
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const updateTestimonial = async (id: string, updates: Partial<Testimonial>) => {
+  const { data, error } = await supabase
+    .from('testimonials')
+    .update(updates)
+    .eq('id', id)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const deleteTestimonial = async (id: string) => {
+  const { error } = await supabase
+    .from('testimonials')
+    .delete()
+    .eq('id', id);
+  
+  if (error) throw error;
+};
+
+// Site Settings Management
+export const getSiteSettings = async () => {
+  const { data, error } = await supabase
+    .from('site_settings')
+    .select('*')
+    .order('key', { ascending: true });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getSiteSetting = async (key: string) => {
+  const { data, error } = await supabase
+    .from('site_settings')
+    .select('*')
+    .eq('key', key)
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const updateSiteSetting = async (key: string, value: Record<string, any>) => {
+  const { data, error } = await supabase
+    .from('site_settings')
+    .upsert({ key, value })
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+// Admin Product Management
+export const createProduct = async (product: Omit<Product, 'id' | 'created_at' | 'updated_at'>) => {
+  const { data, error } = await supabase
+    .from('products')
+    .insert([product])
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const updateProduct = async (id: string, updates: Partial<Product>) => {
+  const { data, error } = await supabase
+    .from('products')
+    .update(updates)
+    .eq('id', id)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const deleteProduct = async (id: string) => {
+  const { error } = await supabase
+    .from('products')
+    .delete()
+    .eq('id', id);
+  
+  if (error) throw error;
+};
+
+// Admin Order Management
+export const getAllOrders = async () => {
+  const { data, error } = await supabase
+    .from('orders')
+    .select(`
+      *,
+      profiles:user_id (
+        id,
+        email,
+        full_name
+      )
+    `)
+    .order('created_at', { ascending: false });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const updateOrderStatus = async (orderId: string, status: OrderStatus) => {
+  const { data, error } = await supabase
+    .from('orders')
+    .update({ status })
+    .eq('id', orderId)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const getOrderItems = async (orderId: string) => {
+  const { data, error } = await supabase
+    .from('order_items')
+    .select(`
+      *,
+      product:product_id (
+        id,
+        name,
+        image_url,
+        price
+      )
+    `)
+    .eq('order_id', orderId)
+    .order('created_at', { ascending: true });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+// Admin User Management
+export const getAllUsers = async () => {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .order('created_at', { ascending: false });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const updateUserRole = async (userId: string, role: UserRole) => {
+  const { data, error } = await supabase
+    .from('profiles')
+    .update({ role })
+    .eq('id', userId)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+// Newsletter Subscribers Management
+export const getAllNewsletterSubscribers = async () => {
+  const { data, error } = await supabase
+    .from('newsletter_subscribers')
+    .select('*')
+    .order('subscribed_at', { ascending: false });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const deleteNewsletterSubscriber = async (id: string) => {
+  const { error } = await supabase
+    .from('newsletter_subscribers')
+    .delete()
+    .eq('id', id);
+  
+  if (error) throw error;
+};
+
+// Image Upload Helper
+export const uploadImage = async (
+  bucket: string,
+  path: string,
+  file: File
+): Promise<string> => {
+  const { data, error } = await supabase.storage
+    .from(bucket)
+    .upload(path, file, {
+      cacheControl: '3600',
+      upsert: true
+    });
+
+  if (error) throw error;
+
+  const { data: { publicUrl } } = supabase.storage
+    .from(bucket)
+    .getPublicUrl(data.path);
+
+  return publicUrl;
+};
+
+export const deleteImage = async (bucket: string, path: string) => {
+  const { error } = await supabase.storage
+    .from(bucket)
+    .remove([path]);
+
+  if (error) throw error;
+};
+
+// Dashboard Statistics
+export const getDashboardStats = async () => {
+  const [productsCount, ordersCount, usersCount, subscribersCount] = await Promise.all([
+    supabase.from('products').select('id', { count: 'exact', head: true }),
+    supabase.from('orders').select('id', { count: 'exact', head: true }),
+    supabase.from('profiles').select('id', { count: 'exact', head: true }),
+    supabase.from('newsletter_subscribers').select('id', { count: 'exact', head: true }),
+  ]);
+
+  const { data: recentOrders } = await supabase
+    .from('orders')
+    .select('total_amount')
+    .order('created_at', { ascending: false })
+    .limit(30);
+
+  const totalRevenue = recentOrders?.reduce((sum, order) => sum + Number(order.total_amount), 0) || 0;
+
+  return {
+    totalProducts: productsCount.count || 0,
+    totalOrders: ordersCount.count || 0,
+    totalUsers: usersCount.count || 0,
+    totalSubscribers: subscribersCount.count || 0,
+    totalRevenue,
+  };
 };
