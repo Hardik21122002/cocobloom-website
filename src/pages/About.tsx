@@ -5,7 +5,8 @@ export default function About() {
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 relative">
+          <div className="absolute inset-0 gradient-mesh opacity-20 blur-3xl -z-10"></div>
           <h1 className="text-5xl xl:text-6xl font-bold mb-6">
             <span className="gradient-text">About Krishna's Grove</span>
           </h1>

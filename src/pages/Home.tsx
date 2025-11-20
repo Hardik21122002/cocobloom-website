@@ -10,7 +10,7 @@ import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/contexts/AuthContext";
 import { addToWishlist } from "@/db/api";
 import { toast } from "sonner";
-import { ArrowRight, Leaf, Shield, Truck } from "lucide-react";
+import { ArrowRight, Leaf, Shield, Truck, Award, Users, Heart, Star, TrendingUp, Package } from "lucide-react";
 import type { Product } from "@/types/types";
 
 export default function Home() {
@@ -27,7 +27,7 @@ export default function Home() {
 
   const loadFeaturedProducts = async () => {
     try {
-      const products = await getProducts({ featured: true, limit: 4 });
+      const products = await getProducts({ featured: true, limit: 8 });
       setFeaturedProducts(products);
     } catch (error) {
       console.error("Error loading products:", error);
@@ -74,44 +74,149 @@ export default function Home() {
     }
   };
 
+  const categories = [
+    { name: "Fresh Coconuts", icon: "🥥", color: "glass-primary", gradient: "gradient-primary" },
+    { name: "Coconut Oil", icon: "🫗", color: "glass-secondary", gradient: "gradient-secondary" },
+    { name: "Coconut Water", icon: "🥤", color: "glass-accent", gradient: "gradient-accent" },
+    { name: "Dried Products", icon: "🌰", color: "glass-success", gradient: "gradient-success" },
+  ];
+
+  const stats = [
+    { value: "10K+", label: "Happy Customers", icon: Users, color: "text-primary" },
+    { value: "500+", label: "Products Sold", icon: Package, color: "text-secondary" },
+    { value: "4.9", label: "Average Rating", icon: Star, color: "text-accent" },
+    { value: "100%", label: "Organic", icon: Leaf, color: "text-success" },
+  ];
+
+  const testimonials = [
+    {
+      name: "Sarah Johnson",
+      role: "Health Enthusiast",
+      content: "The quality of coconuts from Krishna's Grove is exceptional! Fresh, organic, and delivered right to my door.",
+      rating: 5,
+      avatar: "SJ"
+    },
+    {
+      name: "Michael Chen",
+      role: "Chef",
+      content: "As a professional chef, I demand the best ingredients. These coconuts never disappoint - perfect for my recipes!",
+      rating: 5,
+      avatar: "MC"
+    },
+    {
+      name: "Priya Sharma",
+      role: "Wellness Coach",
+      content: "I recommend Krishna's Grove to all my clients. Their commitment to organic farming and sustainability is admirable.",
+      rating: 5,
+      avatar: "PS"
+    },
+  ];
+
   return (
     <div className="flex flex-col">
+      {/* Hero Section */}
       <HeroCarousel />
 
-      <section className="py-20 gradient-mesh relative overflow-hidden">
-        <div className="absolute inset-0 pattern-dots opacity-30"></div>
+      {/* Stats Section */}
+      <section className="py-16 relative overflow-hidden">
+        <div className="absolute inset-0 gradient-animated opacity-10"></div>
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <Card className="border-none shadow-soft hover-lift glass-primary">
-              <CardContent className="pt-8 pb-6 text-center">
-                <div className="w-16 h-16 gradient-success rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-glow-secondary">
-                  <Leaf className="h-8 w-8 text-success-foreground" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            {stats.map((stat, index) => (
+              <Card key={index} className="border-none shadow-soft hover-lift glass-card text-center">
+                <CardContent className="pt-8 pb-6">
+                  <stat.icon className={`h-10 w-10 mx-auto mb-4 ${stat.color}`} />
+                  <div className="text-4xl font-bold gradient-text mb-2">{stat.value}</div>
+                  <div className="text-sm text-muted-foreground">{stat.label}</div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-20 gradient-mesh relative overflow-hidden">
+        <div className="absolute inset-0 pattern-dots opacity-20"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl xl:text-5xl font-bold mb-4">
+              <span className="gradient-text">Why Choose Us</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Experience the difference with our premium organic coconuts
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <Card className="border-none shadow-soft hover-lift glass-primary group">
+              <CardContent className="pt-10 pb-8 text-center">
+                <div className="w-20 h-20 gradient-success rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-glow-secondary group-hover:scale-110 transition-transform">
+                  <Leaf className="h-10 w-10 text-success-foreground" />
                 </div>
-                <h3 className="font-bold text-xl mb-3 gradient-text-success">100% Natural</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Pure coconut products with no artificial additives or preservatives
+                <h3 className="font-bold text-2xl mb-4 gradient-text-success">100% Organic</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Certified organic coconuts grown without chemicals, pesticides, or artificial fertilizers
                 </p>
               </CardContent>
             </Card>
-            <Card className="border-none shadow-soft hover-lift glass-secondary">
-              <CardContent className="pt-8 pb-6 text-center">
-                <div className="w-16 h-16 gradient-accent rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-glow-accent">
-                  <Shield className="h-8 w-8 text-accent-foreground" />
+
+            <Card className="border-none shadow-soft hover-lift glass-secondary group">
+              <CardContent className="pt-10 pb-8 text-center">
+                <div className="w-20 h-20 gradient-accent rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-glow-accent group-hover:scale-110 transition-transform">
+                  <Shield className="h-10 w-10 text-accent-foreground" />
                 </div>
-                <h3 className="font-bold text-xl mb-3 gradient-text">Quality Assured</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Rigorous quality control ensures premium products every time
+                <h3 className="font-bold text-2xl mb-4 gradient-text">Premium Quality</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Every coconut undergoes strict quality checks to ensure you receive only the finest products
                 </p>
               </CardContent>
             </Card>
-            <Card className="border-none shadow-soft hover-lift glass-accent">
-              <CardContent className="pt-8 pb-6 text-center">
-                <div className="w-16 h-16 gradient-secondary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-glow-primary">
-                  <Truck className="h-8 w-8 text-secondary-foreground" />
+
+            <Card className="border-none shadow-soft hover-lift glass-accent group">
+              <CardContent className="pt-10 pb-8 text-center">
+                <div className="w-20 h-20 gradient-secondary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-glow-primary group-hover:scale-110 transition-transform">
+                  <Truck className="h-10 w-10 text-secondary-foreground" />
                 </div>
-                <h3 className="font-bold text-xl mb-3 gradient-text-secondary">Fast Delivery</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Quick and reliable shipping to bring freshness to your door
+                <h3 className="font-bold text-2xl mb-4 gradient-text-secondary">Fast Delivery</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Quick and reliable shipping ensures your coconuts arrive fresh at your doorstep
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-none shadow-soft hover-lift glass-success group">
+              <CardContent className="pt-10 pb-8 text-center">
+                <div className="w-20 h-20 gradient-primary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-glow-primary group-hover:scale-110 transition-transform">
+                  <Award className="h-10 w-10 text-primary-foreground" />
+                </div>
+                <h3 className="font-bold text-2xl mb-4 gradient-text">Award Winning</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Recognized for excellence in sustainable farming and premium quality products
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-none shadow-soft hover-lift glass-primary group">
+              <CardContent className="pt-10 pb-8 text-center">
+                <div className="w-20 h-20 gradient-secondary rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-glow-secondary group-hover:scale-110 transition-transform">
+                  <Heart className="h-10 w-10 text-secondary-foreground" />
+                </div>
+                <h3 className="font-bold text-2xl mb-4 gradient-text-secondary">Sustainable</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Committed to eco-friendly practices that protect our planet for future generations
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-none shadow-soft hover-lift glass-secondary group">
+              <CardContent className="pt-10 pb-8 text-center">
+                <div className="w-20 h-20 gradient-accent rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-glow-accent group-hover:scale-110 transition-transform">
+                  <TrendingUp className="h-10 w-10 text-accent-foreground" />
+                </div>
+                <h3 className="font-bold text-2xl mb-4 gradient-text">Health Benefits</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Rich in nutrients, vitamins, and minerals that support your overall health and wellness
                 </p>
               </CardContent>
             </Card>
@@ -119,25 +224,56 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Categories Section */}
       <section className="py-20 relative">
         <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl xl:text-5xl font-bold mb-4">
+              <span className="gradient-text-secondary">Shop by Category</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Discover our wide range of premium coconut products
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            {categories.map((category, index) => (
+              <Link key={index} to="/products">
+                <Card className={`border-none shadow-soft hover-lift ${category.color} group cursor-pointer`}>
+                  <CardContent className="pt-10 pb-8 text-center">
+                    <div className={`text-6xl mb-4 group-hover:scale-125 transition-transform`}>
+                      {category.icon}
+                    </div>
+                    <h3 className="font-bold text-lg">{category.name}</h3>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products Section */}
+      <section className="py-20 gradient-mesh relative overflow-hidden">
+        <div className="absolute inset-0 pattern-grid opacity-20"></div>
+        <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl xl:text-5xl font-bold mb-4">
               <span className="gradient-text">Featured Products</span>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Explore our handpicked selection of premium coconut products
+              Handpicked selection of our finest organic coconuts and products
             </p>
           </div>
           
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[...Array(4)].map((_, i) => (
-                <Card key={i} className="animate-pulse">
-                  <div className="aspect-square bg-muted" />
-                  <CardContent className="p-4 space-y-2">
-                    <div className="h-4 bg-muted rounded" />
-                    <div className="h-3 bg-muted rounded w-2/3" />
+                <Card key={i} className="border-none shadow-soft glass-card">
+                  <div className="aspect-square bg-muted animate-pulse"></div>
+                  <CardContent className="p-4 space-y-3">
+                    <div className="h-4 bg-muted rounded animate-pulse"></div>
+                    <div className="h-3 bg-muted rounded animate-pulse w-2/3"></div>
                   </CardContent>
                 </Card>
               ))}
@@ -156,128 +292,90 @@ export default function Home() {
           )}
 
           <div className="text-center mt-12">
-            <Button asChild size="lg" variant="outline">
-              <Link to="/products">View All Products</Link>
+            <Button asChild size="lg" className="gradient-primary border-none shadow-lg hover:shadow-glow-primary">
+              <Link to="/products">
+                View All Products
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* Farm Direct Section */}
-      <section className="py-20 bg-gradient-to-br from-secondary/10 via-background to-primary/10">
+      {/* Testimonials Section */}
+      <section className="py-20 relative">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
-            <div className="order-2 xl:order-1">
-              <div className="inline-flex items-center gap-2 bg-secondary/20 px-4 py-2 rounded-full mb-6">
-                <Leaf className="w-4 h-4 text-secondary" />
-                <span className="text-sm font-medium text-secondary">New Program</span>
-              </div>
-              <h2 className="text-4xl xl:text-5xl font-bold mb-6">
-                Fresh Coconuts Directly from Farms
-              </h2>
-              <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                Connect with certified organic coconut farms and order fresh coconuts in bulk. 
-                Support sustainable farming while enjoying premium quality at wholesale prices.
-              </p>
-              <div className="space-y-4 mb-8">
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-secondary/10 rounded-lg mt-1">
-                    <Shield className="w-5 h-5 text-secondary" />
+          <div className="text-center mb-16">
+            <h2 className="text-4xl xl:text-5xl font-bold mb-4">
+              <span className="gradient-text-success">What Our Customers Say</span>
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Real experiences from our satisfied customers
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {testimonials.map((testimonial, index) => (
+              <Card key={index} className="border-none shadow-soft hover-lift glass-card">
+                <CardContent className="pt-8 pb-6">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-14 h-14 rounded-full gradient-animated flex items-center justify-center text-primary-foreground font-bold text-lg shadow-lg">
+                      {testimonial.avatar}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg">{testimonial.name}</h4>
+                      <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">Certified Organic Farms</h3>
-                    <p className="text-sm text-muted-foreground">
-                      All farms are certified and follow sustainable practices
-                    </p>
+                  <div className="flex gap-1 mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-warning text-warning" />
+                    ))}
                   </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-secondary/10 rounded-lg mt-1">
-                    <Truck className="w-5 h-5 text-secondary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">Direct Delivery</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Fresh coconuts harvested on order and delivered to your door
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-secondary/10 rounded-lg mt-1">
-                    <Leaf className="w-5 h-5 text-secondary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1">Wholesale Prices</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Get the best prices by ordering directly from the source
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <Button asChild size="lg" className="group">
-                <Link to="/farms">
-                  Explore Farms
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-            </div>
-            <div className="order-1 xl:order-2">
-              <div className="relative">
-                <div className="aspect-square rounded-2xl overflow-hidden shadow-2xl">
-                  <img
-                    src="https://miaoda-site-img.s3cdn.medo.dev/images/5b2e6576-f1e0-4e29-b1a3-b7856053138b.jpg"
-                    alt="Coconut Farm"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-6 -left-6 bg-background p-6 rounded-xl shadow-xl border max-w-xs">
-                  <p className="text-sm text-muted-foreground mb-2">Starting from</p>
-                  <p className="text-3xl font-bold text-primary">$3.20<span className="text-lg text-muted-foreground">/kg</span></p>
-                  <p className="text-sm text-muted-foreground mt-1">Minimum 10kg order</p>
-                </div>
-              </div>
-            </div>
+                  <p className="text-muted-foreground leading-relaxed italic">
+                    "{testimonial.content}"
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-primary text-primary-foreground">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-3xl xl:text-4xl font-bold mb-4">Our Story</h2>
-            <p className="text-lg mb-6 opacity-90">
-              At Thenga Coco, we're passionate about bringing you the finest coconut products. 
-              Sourced sustainably from trusted farms, our products embody our commitment to 
-              quality, health, and environmental responsibility.
+      {/* Newsletter Section */}
+      <section className="py-20 gradient-animated relative overflow-hidden">
+        <div className="absolute inset-0 pattern-dots opacity-30"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-4xl xl:text-5xl font-bold mb-6 text-primary-foreground">
+              Join Our Community
+            </h2>
+            <p className="text-lg text-primary-foreground/90 mb-8">
+              Subscribe to our newsletter for exclusive offers, health tips, and delicious coconut recipes!
             </p>
-            <Button asChild variant="secondary" size="lg">
-              <Link to="/about">Learn More About Us</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="max-w-xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-4">Stay Updated</h2>
-            <p className="text-muted-foreground mb-6">
-              Subscribe to our newsletter for exclusive offers and coconut wellness tips
-            </p>
-            <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
+            <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
               <Input
                 type="email"
-                placeholder="Enter your email"
+                placeholder="Enter your email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={subscribing}
-                className="flex-1"
+                className="flex-1 h-14 glass-card border-none text-foreground placeholder:text-muted-foreground"
               />
-              <Button type="submit" disabled={subscribing}>
-                Subscribe
+              <Button 
+                type="submit" 
+                size="lg" 
+                disabled={subscribing}
+                className="h-14 px-8 bg-background text-foreground hover:bg-background/90 shadow-lg"
+              >
+                {subscribing ? "Subscribing..." : "Subscribe"}
+                <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </form>
+            <p className="text-sm text-primary-foreground/70 mt-6">
+              Join 10,000+ subscribers. Unsubscribe anytime.
+            </p>
           </div>
         </div>
       </section>
