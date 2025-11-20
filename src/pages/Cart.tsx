@@ -19,12 +19,33 @@ export default function Cart() {
 
   const handleCheckout = async () => {
     if (!user) {
+      toast({
+        title: "Login Required",
+        description: "Please login to proceed with checkout",
+        variant: "destructive",
+      });
       navigate("/login", { state: { from: { pathname: "/cart" } } });
       return;
     }
 
+    if (items.length === 0) {
+      toast({
+        title: "Cart is Empty",
+        description: "Please add items to your cart before checkout",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setLoading(true);
+    console.log('Starting checkout process...');
+    
     try {
+      // Check if Razorpay script is loaded
+      if (typeof (window as any).Razorpay === 'undefined') {
+        throw new Error('Razorpay script not loaded. Please refresh the page and try again.');
+      }
+
       const checkoutItems = items.map(item => ({
         name: item.product.name,
         price: item.product.price,
@@ -33,10 +54,19 @@ export default function Cart() {
         product_id: item.product.id,
       }));
 
+      console.log('Creating Razorpay order with items:', checkoutItems);
+
       const result = await createRazorpayOrder(checkoutItems, 'INR');
+      
+      console.log('Razorpay order created:', result);
       
       if (!result.orderId || !result.keyId) {
         throw new Error('Invalid order response from server');
+      }
+
+      // Check if using placeholder keys
+      if (result.keyId.includes('placeholder') || result.keyId === 'rzp_test_placeholder') {
+        throw new Error('Razorpay API keys not configured. Please add your actual Razorpay keys in Supabase Edge Functions.');
       }
 
       const options = {
@@ -47,6 +77,7 @@ export default function Cart() {
         description: 'Premium Coconut Products',
         order_id: result.orderId,
         handler: async (response: any) => {
+          console.log('Payment completed:', response);
           try {
             await verifyRazorpayPayment(
               response.razorpay_order_id,
@@ -77,23 +108,28 @@ export default function Cart() {
         },
         modal: {
           ondismiss: () => {
+            console.log('Payment modal dismissed');
             setLoading(false);
             toast({
               title: "Payment Cancelled",
               description: "You cancelled the payment process",
-              variant: "destructive",
             });
           },
         },
       };
 
+      console.log('Opening Razorpay modal...');
       const razorpay = new (window as any).Razorpay(options);
       razorpay.open();
+      
+      // Don't set loading to false here - let the modal handlers do it
     } catch (error) {
       console.error('Checkout error:', error);
+      const errorMessage = error instanceof Error ? error.message : "Unable to process checkout";
+      
       toast({
         title: "Checkout Failed",
-        description: error instanceof Error ? error.message : "Unable to process checkout",
+        description: errorMessage,
         variant: "destructive",
       });
       setLoading(false);

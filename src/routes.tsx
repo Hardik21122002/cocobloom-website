@@ -17,6 +17,7 @@ import FarmDetail from "./pages/FarmDetail";
 import Blog from "./pages/Blog";
 import BlogDetail from "./pages/BlogDetail";
 import FAQ from "./pages/FAQ";
+import SystemStatus from "./pages/SystemStatus";
 import type { ReactNode } from "react";
 
 export interface RouteConfig {
@@ -132,6 +133,12 @@ const routes: RouteConfig[] = [
     name: "Admin",
     path: "/admin",
     element: <Admin />,
+    visible: false,
+  },
+  {
+    name: "System Status",
+    path: "/system-status",
+    element: <SystemStatus />,
     visible: false,
   },
 ];

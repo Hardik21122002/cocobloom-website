@@ -16,8 +16,14 @@ Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 
+    console.log('Razorpay Key ID:', razorpayKeyId ? `${razorpayKeyId.substring(0, 10)}...` : 'NOT SET');
+
     if (!razorpayKeyId || !razorpayKeySecret) {
-      throw new Error('Razorpay credentials not configured');
+      throw new Error('Razorpay credentials not configured in Edge Functions');
+    }
+
+    if (razorpayKeyId.includes('placeholder') || razorpayKeySecret.includes('placeholder')) {
+      throw new Error('Please replace placeholder Razorpay keys with actual keys from https://razorpay.com/');
     }
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
