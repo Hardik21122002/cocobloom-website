@@ -12,8 +12,13 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCardProps) => {
+  const gradients = ['gradient-primary', 'gradient-secondary', 'gradient-accent', 'gradient-success'];
+  const glassStyles = ['glass-primary', 'glass-secondary', 'glass-accent'];
+  const randomGradient = gradients[Math.floor(Math.random() * gradients.length)];
+  const randomGlass = glassStyles[Math.floor(Math.random() * glassStyles.length)];
+  
   return (
-    <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-2 hover:border-primary/20">
+    <Card className="group overflow-hidden hover-lift shadow-soft border-none relative">
       <Link to={`/products/${product.slug}`}>
         <div className="aspect-square overflow-hidden bg-gradient-to-br from-muted to-muted/50 relative">
           <img
@@ -21,32 +26,33 @@ export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCa
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           {product.featured && (
-            <Badge className="absolute top-3 right-3 bg-primary shadow-lg">
+            <Badge className={`absolute top-3 right-3 ${randomGradient} shadow-lg border-none`}>
               Featured
             </Badge>
           )}
           {product.stock === 0 && (
-            <div className="absolute inset-0 bg-background/80 flex items-center justify-center">
-              <Badge variant="destructive" className="text-lg px-4 py-2">
+            <div className="absolute inset-0 glass-card flex items-center justify-center">
+              <Badge variant="destructive" className="text-lg px-4 py-2 shadow-lg">
                 Out of Stock
               </Badge>
             </div>
           )}
         </div>
       </Link>
-      <CardContent className="p-4 space-y-3">
+      <CardContent className="p-5 space-y-3">
         <Link to={`/products/${product.slug}`}>
-          <h3 className="font-semibold text-lg mb-1 line-clamp-1 group-hover:text-primary transition-colors">
+          <h3 className="font-bold text-lg mb-1 line-clamp-1 group-hover:gradient-text transition-all">
             {product.name}
           </h3>
         </Link>
-        <p className="text-sm text-muted-foreground line-clamp-2 min-h-[40px]">
+        <p className="text-sm text-muted-foreground line-clamp-2 min-h-[40px] leading-relaxed">
           {product.description}
         </p>
         <div className="flex items-center justify-between pt-2">
           <div>
-            <span className="text-2xl font-bold text-primary">
+            <span className="text-2xl font-bold gradient-text">
               ${product.price.toFixed(2)}
             </span>
             {product.size && (
@@ -54,15 +60,15 @@ export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCa
             )}
           </div>
           {product.stock > 0 && product.stock < 10 && (
-            <Badge variant="outline" className="text-xs border-orange-500 text-orange-500">
+            <Badge className={`text-xs ${randomGlass} border-none`}>
               Only {product.stock} left
             </Badge>
           )}
         </div>
       </CardContent>
-      <CardFooter className="p-4 pt-0 flex gap-2">
+      <CardFooter className="p-5 pt-0 flex gap-2">
         <Button
-          className="flex-1 shadow-md hover:shadow-lg transition-shadow"
+          className="flex-1 shadow-lg hover:shadow-glow-primary transition-all"
           onClick={() => onAddToCart?.(product)}
           disabled={product.stock === 0}
         >
@@ -73,7 +79,7 @@ export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCa
           variant="outline"
           size="icon"
           onClick={() => onAddToWishlist?.(product)}
-          className="hover:bg-primary/10 hover:text-primary hover:border-primary transition-colors"
+          className={`${randomGlass} hover:shadow-glow-secondary transition-all border-none`}
         >
           <Heart className="h-4 w-4" />
         </Button>

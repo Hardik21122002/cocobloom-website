@@ -33,15 +33,15 @@ export default function About() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          <Card>
-            <CardContent className="pt-6">
+          <Card className="border-none shadow-soft hover-lift glass-primary">
+            <CardContent className="pt-8 pb-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Leaf className="h-6 w-6 text-secondary" />
+                <div className="w-14 h-14 gradient-success rounded-2xl flex items-center justify-center flex-shrink-0 shadow-glow-secondary">
+                  <Leaf className="h-7 w-7 text-success-foreground" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">Sustainable Sourcing</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <h3 className="font-bold text-xl mb-3 gradient-text-success">Sustainable Sourcing</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     We partner with eco-friendly farms that prioritize environmental conservation and sustainable practices.
                   </p>
                 </div>
@@ -49,15 +49,15 @@ export default function About() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardContent className="pt-6">
+          <Card className="border-none shadow-soft hover-lift glass-secondary">
+            <CardContent className="pt-8 pb-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Award className="h-6 w-6 text-secondary" />
+                <div className="w-14 h-14 gradient-accent rounded-2xl flex items-center justify-center flex-shrink-0 shadow-glow-accent">
+                  <Award className="h-7 w-7 text-accent-foreground" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">Premium Quality</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <h3 className="font-bold text-xl mb-3 gradient-text">Premium Quality</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     Every product undergoes rigorous quality control to ensure you receive only the best coconut products.
                   </p>
                 </div>
@@ -65,15 +65,15 @@ export default function About() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardContent className="pt-6">
+          <Card className="border-none shadow-soft hover-lift glass-accent">
+            <CardContent className="pt-8 pb-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Heart className="h-6 w-6 text-secondary" />
+                <div className="w-14 h-14 gradient-secondary rounded-2xl flex items-center justify-center flex-shrink-0 shadow-glow-primary">
+                  <Heart className="h-7 w-7 text-secondary-foreground" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">Health & Wellness</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <h3 className="font-bold text-xl mb-3 gradient-text-secondary">Health & Wellness</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     We're committed to promoting natural health and wellness through the power of coconut nutrition.
                   </p>
                 </div>
@@ -81,15 +81,15 @@ export default function About() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardContent className="pt-6">
+          <Card className="border-none shadow-soft hover-lift glass-primary">
+            <CardContent className="pt-8 pb-6">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Users className="h-6 w-6 text-secondary" />
+                <div className="w-14 h-14 gradient-primary rounded-2xl flex items-center justify-center flex-shrink-0 shadow-glow-primary">
+                  <Users className="h-7 w-7 text-primary-foreground" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-2">Community Focus</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <h3 className="font-bold text-xl mb-3 gradient-text">Community Focus</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     We support local farming communities and contribute to their economic development and well-being.
                   </p>
                 </div>
@@ -98,9 +98,10 @@ export default function About() {
           </Card>
         </div>
 
-        <Card className="bg-primary text-primary-foreground">
-          <CardContent className="p-8 text-center">
-            <h2 className="text-2xl font-bold mb-4">Our Commitment</h2>
+        <Card className="gradient-animated text-primary-foreground border-none shadow-soft relative overflow-hidden">
+          <div className="absolute inset-0 pattern-dots opacity-20"></div>
+          <CardContent className="p-8 xl:p-12 text-center relative z-10">
+            <h2 className="text-3xl xl:text-4xl font-bold mb-6">Our Commitment</h2>
             <p className="text-lg opacity-90">
               We believe in transparency, sustainability, and delivering products that make a positive impact 
               on your health and the environment. Every purchase supports sustainable farming practices and 

@@ -78,37 +78,38 @@ export default function Home() {
     <div className="flex flex-col">
       <HeroCarousel />
 
-      <section className="py-20 bg-gradient-hero">
-        <div className="container mx-auto px-4">
+      <section className="py-20 gradient-mesh relative overflow-hidden">
+        <div className="absolute inset-0 pattern-dots opacity-30"></div>
+        <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
+            <Card className="border-none shadow-soft hover-lift glass-primary">
               <CardContent className="pt-8 pb-6 text-center">
-                <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-md">
-                  <Leaf className="h-8 w-8 text-primary-foreground" />
+                <div className="w-16 h-16 gradient-success rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-glow-secondary">
+                  <Leaf className="h-8 w-8 text-success-foreground" />
                 </div>
-                <h3 className="font-bold text-xl mb-3">100% Natural</h3>
+                <h3 className="font-bold text-xl mb-3 gradient-text-success">100% Natural</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Pure coconut products with no artificial additives or preservatives
                 </p>
               </CardContent>
             </Card>
-            <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
+            <Card className="border-none shadow-soft hover-lift glass-secondary">
               <CardContent className="pt-8 pb-6 text-center">
-                <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-md">
-                  <Shield className="h-8 w-8 text-primary-foreground" />
+                <div className="w-16 h-16 gradient-accent rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-glow-accent">
+                  <Shield className="h-8 w-8 text-accent-foreground" />
                 </div>
-                <h3 className="font-bold text-xl mb-3">Quality Assured</h3>
+                <h3 className="font-bold text-xl mb-3 gradient-text">Quality Assured</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Rigorous quality control ensures premium products every time
                 </p>
               </CardContent>
             </Card>
-            <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
+            <Card className="border-none shadow-soft hover-lift glass-accent">
               <CardContent className="pt-8 pb-6 text-center">
-                <div className="w-16 h-16 gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-md">
-                  <Truck className="h-8 w-8 text-primary-foreground" />
+                <div className="w-16 h-16 gradient-secondary rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-glow-primary">
+                  <Truck className="h-8 w-8 text-secondary-foreground" />
                 </div>
-                <h3 className="font-bold text-xl mb-3">Fast Delivery</h3>
+                <h3 className="font-bold text-xl mb-3 gradient-text-secondary">Fast Delivery</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   Quick and reliable shipping to bring freshness to your door
                 </p>
@@ -118,7 +119,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="py-20 relative">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl xl:text-5xl font-bold mb-4">

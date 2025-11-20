@@ -6,13 +6,14 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-muted/30 border-t">
-      <div className="container mx-auto py-16 px-4">
+    <footer className="gradient-mesh border-t relative overflow-hidden">
+      <div className="absolute inset-0 pattern-grid opacity-20"></div>
+      <div className="container mx-auto py-16 px-4 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand Section */}
           <div className="space-y-4 md:col-span-1">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-12 h-12 gradient-animated rounded-xl flex items-center justify-center shadow-lg">
                 <span className="text-primary-foreground font-bold text-2xl">🌴</span>
               </div>
               <div>
@@ -24,14 +25,14 @@ const Footer: React.FC = () => {
               Premium organic coconuts sourced directly from sustainable farms. Experience nature's finest.
             </p>
             <div className="flex gap-3 pt-2">
-              <a href="#" className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-all hover:scale-110">
+              <a href="#" className="w-10 h-10 rounded-lg glass-primary flex items-center justify-center hover:shadow-glow-primary transition-all hover:scale-110">
                 <Facebook className="w-4 h-4 text-primary" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-all hover:scale-110">
-                <Instagram className="w-4 h-4 text-primary" />
+              <a href="#" className="w-10 h-10 rounded-lg glass-secondary flex items-center justify-center hover:shadow-glow-secondary transition-all hover:scale-110">
+                <Instagram className="w-4 h-4 text-secondary" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-all hover:scale-110">
-                <Twitter className="w-4 h-4 text-primary" />
+              <a href="#" className="w-10 h-10 rounded-lg glass-accent flex items-center justify-center hover:shadow-glow-accent transition-all hover:scale-110">
+                <Twitter className="w-4 h-4 text-accent" />
               </a>
             </div>
           </div>

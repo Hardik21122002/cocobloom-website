@@ -23,11 +23,11 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-background/95 backdrop-blur-md border-b sticky top-0 z-50 shadow-sm">
+    <header className="glass-card sticky top-0 z-50 border-b">
       <nav className="container mx-auto px-4">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 gradient-primary rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-all duration-300 group-hover:scale-105">
+            <div className="w-11 h-11 gradient-animated rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-glow-primary transition-all duration-300 group-hover:scale-105">
               <span className="text-primary-foreground font-bold text-2xl">🌴</span>
             </div>
             <div className="hidden sm:block">
