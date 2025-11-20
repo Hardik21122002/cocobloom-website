@@ -18,7 +18,7 @@ export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCa
   const randomGlass = glassStyles[Math.floor(Math.random() * glassStyles.length)];
   
   return (
-    <Card className="group overflow-hidden hover-lift shadow-soft border-none relative">
+    <Card className="group overflow-hidden hover-tilt shadow-soft border-none relative spotlight">
       <Link to={`/products/${product.slug}`}>
         <div className="aspect-square overflow-hidden bg-gradient-to-br from-muted to-muted/50 relative">
           <img
@@ -26,14 +26,14 @@ export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCa
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
           {product.featured && (
-            <Badge className={`absolute top-3 right-3 ${randomGradient} shadow-lg border-none`}>
+            <Badge className={`absolute top-3 right-3 ${randomGradient} shadow-lg border-none pulse-glow`}>
               Featured
             </Badge>
           )}
           {product.stock === 0 && (
-            <div className="absolute inset-0 glass-card flex items-center justify-center">
+            <div className="absolute inset-0 glass-card flex items-center justify-center backdrop-blur-md">
               <Badge variant="destructive" className="text-lg px-4 py-2 shadow-lg">
                 Out of Stock
               </Badge>
@@ -41,7 +41,7 @@ export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCa
           )}
         </div>
       </Link>
-      <CardContent className="p-5 space-y-3">
+      <CardContent className="p-5 space-y-3 bg-gradient-to-b from-background to-muted/20">
         <Link to={`/products/${product.slug}`}>
           <h3 className="font-bold text-lg mb-1 line-clamp-1 group-hover:gradient-text transition-all">
             {product.name}
@@ -66,9 +66,9 @@ export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCa
           )}
         </div>
       </CardContent>
-      <CardFooter className="p-5 pt-0 flex gap-2">
+      <CardFooter className="p-5 pt-0 flex gap-2 bg-gradient-to-t from-muted/20 to-transparent">
         <Button
-          className="flex-1 shadow-lg hover:shadow-glow-primary transition-all"
+          className="flex-1 shadow-lg hover:shadow-glow-primary transition-all hover:scale-105"
           onClick={() => onAddToCart?.(product)}
           disabled={product.stock === 0}
         >
@@ -79,7 +79,7 @@ export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCa
           variant="outline"
           size="icon"
           onClick={() => onAddToWishlist?.(product)}
-          className={`${randomGlass} hover:shadow-glow-secondary transition-all border-none`}
+          className={`${randomGlass} hover:shadow-glow-secondary transition-all border-none hover:scale-110`}
         >
           <Heart className="h-4 w-4" />
         </Button>
