@@ -3,6 +3,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart, Heart } from "lucide-react";
+import { formatPrice } from "@/lib/currency";
 import type { Product } from "@/types/types";
 
 interface ProductCardProps {
@@ -53,7 +54,7 @@ export const ProductCard = ({ product, onAddToCart, onAddToWishlist }: ProductCa
         <div className="flex items-center justify-between pt-2">
           <div>
             <span className="text-2xl font-bold gradient-text">
-              ${product.price.toFixed(2)}
+              {formatPrice(product.price)}
             </span>
             {product.size && (
               <p className="text-xs text-muted-foreground mt-1">{product.size}</p>

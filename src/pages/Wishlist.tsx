@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Heart, ShoppingCart, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { formatPrice } from "@/lib/currency";
 import type { WishlistItemWithProduct } from "@/types/types";
 
 export default function Wishlist() {
@@ -93,7 +94,7 @@ export default function Wishlist() {
                 </h3>
               </Link>
               <p className="text-2xl font-bold text-primary mb-4">
-                ${item.product.price.toFixed(2)}
+                {formatPrice(item.product.price)}
               </p>
               <div className="flex gap-2">
                 <Button

@@ -863,3 +863,50 @@ export const getDashboardStats = async () => {
     totalRevenue,
   };
 };
+
+// Payment API
+export const createStripeCheckout = async (items: any[], currency = 'inr') => {
+  const { data: { session } } = await supabase.auth.getSession();
+  
+  const { data, error } = await supabase.functions.invoke('create_stripe_checkout', {
+    body: {
+      items,
+      currency,
+      payment_method_types: ['card'],
+    },
+    headers: session?.access_token ? {
+      Authorization: `Bearer ${session.access_token}`,
+    } : {},
+  });
+
+  if (error) {
+    const errorMsg = await error?.context?.text?.();
+    throw new Error(errorMsg || 'Failed to create checkout session');
+  }
+
+  return data;
+};
+
+export const verifyStripePayment = async (sessionId: string) => {
+  const { data, error } = await supabase.functions.invoke('verify_stripe_payment', {
+    body: { sessionId },
+  });
+
+  if (error) {
+    const errorMsg = await error?.context?.text?.();
+    throw new Error(errorMsg || 'Failed to verify payment');
+  }
+
+  return data;
+};
+
+export const getOrderBySessionId = async (sessionId: string): Promise<Order | null> => {
+  const { data, error } = await supabase
+    .from('orders')
+    .select('*')
+    .eq('stripe_session_id', sessionId)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};

@@ -28,6 +28,7 @@ export interface Product {
   slug: string;
   description: string | null;
   price: number;
+  currency: string;
   image_url: string | null;
   images: string[];
   stock: number;
@@ -58,6 +59,7 @@ export interface Order {
   stripe_payment_intent_id: string | null;
   customer_email: string | null;
   customer_name: string | null;
+  customer_phone: string | null;
   shipping_address: Record<string, any> | null;
   completed_at: string | null;
   created_at: string;

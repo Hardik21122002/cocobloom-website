@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
 import { ShoppingCart, Heart, ArrowLeft } from "lucide-react";
+import { formatPrice } from "@/lib/currency";
 import type { Product } from "@/types/types";
 
 export default function ProductDetail() {
@@ -95,7 +96,7 @@ export default function ProductDetail() {
           <h1 className="text-4xl font-bold mb-4">{product.name}</h1>
           <div className="flex items-center gap-4 mb-6">
             <span className="text-4xl font-bold text-primary">
-              ${product.price.toFixed(2)}
+              {formatPrice(product.price)}
             </span>
             {product.size && (
               <Badge variant="secondary">{product.size}</Badge>

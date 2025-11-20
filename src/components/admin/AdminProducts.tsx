@@ -22,6 +22,7 @@ import {
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Upload } from "lucide-react";
 import { getProducts, createProduct, updateProduct, deleteProduct, uploadImage } from "@/db/api";
+import { formatPrice } from "@/lib/currency";
 import type { Product } from "@/types/types";
 
 export function AdminProducts() {
@@ -349,7 +350,7 @@ export function AdminProducts() {
                       />
                     </TableCell>
                     <TableCell className="font-medium">{product.name}</TableCell>
-                    <TableCell>${product.price.toFixed(2)}</TableCell>
+                    <TableCell>{formatPrice(product.price)}</TableCell>
                     <TableCell>{product.stock}</TableCell>
                     <TableCell>{product.featured ? "Yes" : "No"}</TableCell>
                     <TableCell>

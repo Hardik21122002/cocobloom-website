@@ -4,6 +4,7 @@ import { getOrders } from "@/db/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
+import { formatPrice } from "@/lib/currency";
 import type { Order } from "@/types/types";
 
 export default function Orders() {
@@ -64,12 +65,12 @@ export default function Orders() {
                   {order.items.map((item, idx) => (
                     <div key={idx} className="flex justify-between text-sm">
                       <span>{item.name} x {item.quantity}</span>
-                      <span>${(item.price * item.quantity).toFixed(2)}</span>
+                      <span>{formatPrice((item.price * item.quantity) / 100)}</span>
                     </div>
                   ))}
                   <div className="border-t pt-2 flex justify-between font-bold">
                     <span>Total</span>
-                    <span className="text-primary">${order.total_amount.toFixed(2)}</span>
+                    <span className="text-primary">{formatPrice(order.total_amount)}</span>
                   </div>
                 </div>
               </CardContent>

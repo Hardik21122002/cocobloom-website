@@ -1,22 +1,55 @@
 import { Link, useNavigate } from "react-router";
+import { useState } from "react";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingBag, Loader2 } from "lucide-react";
+import { formatPrice } from "@/lib/currency";
+import { createStripeCheckout } from "@/db/api";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Cart() {
   const { items, updateQuantity, removeItem, getTotal } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (!user) {
-      navigate("/login", { state: { from: { pathname: "/checkout" } } });
+      navigate("/login", { state: { from: { pathname: "/cart" } } });
       return;
     }
-    navigate("/checkout");
+
+    setLoading(true);
+    try {
+      const checkoutItems = items.map(item => ({
+        name: item.product.name,
+        price: item.product.price,
+        quantity: item.quantity,
+        image_url: item.product.image_url || '',
+        product_id: item.product.id,
+      }));
+
+      const result = await createStripeCheckout(checkoutItems, 'inr');
+      
+      if (result.data?.url) {
+        window.location.href = result.data.url;
+      } else {
+        throw new Error('No checkout URL received');
+      }
+    } catch (error) {
+      console.error('Checkout error:', error);
+      toast({
+        title: "Checkout Failed",
+        description: error instanceof Error ? error.message : "Unable to process checkout",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (items.length === 0) {
@@ -64,7 +97,7 @@ export default function Cart() {
                       {item.product.size}
                     </p>
                     <p className="text-lg font-bold text-primary mt-2">
-                      ${item.product.price.toFixed(2)}
+                      {formatPrice(item.product.price)}
                     </p>
                   </div>
                   <div className="flex flex-col items-end justify-between">
@@ -115,7 +148,7 @@ export default function Cart() {
               <div className="space-y-2 mb-4">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Subtotal</span>
-                  <span className="font-semibold">${getTotal().toFixed(2)}</span>
+                  <span className="font-semibold">{formatPrice(getTotal())}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Shipping</span>
@@ -125,11 +158,23 @@ export default function Cart() {
               <div className="border-t pt-4 mb-6">
                 <div className="flex justify-between text-lg font-bold">
                   <span>Total</span>
-                  <span className="text-primary">${getTotal().toFixed(2)}</span>
+                  <span className="text-primary">{formatPrice(getTotal())}</span>
                 </div>
               </div>
-              <Button className="w-full" size="lg" onClick={handleCheckout}>
-                Proceed to Checkout
+              <Button 
+                className="w-full" 
+                size="lg" 
+                onClick={handleCheckout}
+                disabled={loading}
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Processing...
+                  </>
+                ) : (
+                  'Proceed to Checkout'
+                )}
               </Button>
               <Button asChild variant="outline" className="w-full mt-2">
                 <Link to="/products">Continue Shopping</Link>
