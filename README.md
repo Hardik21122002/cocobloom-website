@@ -1,92 +1,216 @@
-# Welcome to Your Miaoda Project
+# Thenga Coco - Premium Coconut Products E-commerce Platform
 
-## Project Info
+A modern, full-featured e-commerce website specializing in premium coconut-based products. Built with React, TypeScript, Tailwind CSS, and Supabase.
 
-## Project Directory
+## Features
 
-```
-├── README.md # Documentation
-├── components.json # Component library configuration
-├── eslint.config.js # ESLint configuration
-├── index.html # Entry file
-├── package.json # Package management
-├── postcss.config.js # PostCSS configuration
-├── public # Static resources directory
-│   ├── favicon.png # Icon
-│   └── images # Image resources
-├── src # Source code directory
-│   ├── App.tsx # Entry file
-│   ├── components # Components directory
-│   ├── context # Context directory
-│   ├── db # Database configuration directory
-│   ├── hooks # Common hooks directory
-│   ├── index.css # Global styles
-│   ├── layout # Layout directory
-│   ├── lib # Utility library directory
-│   ├── main.tsx # Entry file
-│   ├── routes.tsx # Routing configuration
-│   ├── pages # Pages directory
-│   ├── services # Database interaction directory
-│   ├── types # Type definitions directory
-├── tsconfig.app.json # TypeScript frontend configuration file
-├── tsconfig.json # TypeScript configuration file
-├── tsconfig.node.json # TypeScript Node.js configuration file
-└── vite.config.ts # Vite configuration file
-```
+### Customer Features
+- **Product Catalog**: Browse coconut products across multiple categories (Beverages, Oils, Snacks, Beauty Products, Gift Sets)
+- **Product Search & Filter**: Filter products by category and view detailed product information
+- **Shopping Cart**: Add products to cart with quantity management
+- **Wishlist**: Save favorite products for later (requires login)
+- **User Authentication**: Email/password login and Google SSO
+- **Order Management**: View order history and track purchases
+- **Secure Checkout**: Stripe payment integration for secure transactions
+- **Newsletter Subscription**: Stay updated with latest products and offers
+
+### Admin Features
+- **Admin Dashboard**: Manage orders and view customer information
+- **First User Auto-Admin**: The first registered user automatically becomes an admin
+- **Order Management**: View all orders and their status
+
+### Technical Features
+- **Responsive Design**: Mobile-first design that works on all devices
+- **Real-time Updates**: Supabase real-time subscriptions
+- **Type Safety**: Full TypeScript implementation
+- **Modern UI**: shadcn/ui components with Tailwind CSS
+- **Secure Backend**: Row Level Security (RLS) policies
+- **Edge Functions**: Serverless functions for payment processing
 
 ## Tech Stack
 
-Vite, TypeScript, React, Supabase
+- **Frontend**: React 19, TypeScript, Vite
+- **Styling**: Tailwind CSS, shadcn/ui
+- **Backend**: Supabase (PostgreSQL, Authentication, Edge Functions)
+- **Payment**: Stripe
+- **State Management**: React Context API
+- **Routing**: React Router v7
+- **Icons**: Lucide React
 
-## Development Guidelines
+## Getting Started
 
-### How to edit code locally?
+### Prerequisites
+- Node.js 18+ and pnpm
+- Supabase account
+- Stripe account (for payment processing)
 
-You can choose [VSCode](https://code.visualstudio.com/Download) or any IDE you prefer. The only requirement is to have Node.js and npm installed.
+### Installation
 
-### Environment Requirements
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   pnpm install
+   ```
 
-```
-# Node.js ≥ 20
-# npm ≥ 10
-Example:
-# node -v   # v20.18.3
-# npm -v    # 10.8.2
-```
+3. Environment variables are already configured in `.env`:
+   - `VITE_SUPABASE_URL`: Your Supabase project URL
+   - `VITE_SUPABASE_ANON_KEY`: Your Supabase anonymous key
+   - `VITE_APP_ID`: Application identifier
+   - `VITE_LOGIN_TYPE`: Authentication type (gmail)
 
-### Installing Node.js on Windows
+4. **Configure Stripe Secret Key**:
+   - Go to your Supabase Dashboard
+   - Navigate to Edge Functions → Secrets
+   - Update `STRIPE_SECRET_KEY` with your Stripe test key (starts with `sk_test_`)
 
-```
-# Step 1: Visit the Node.js official website: https://nodejs.org/, click download. The website will automatically suggest a suitable version (32-bit or 64-bit) for your system.
-# Step 2: Run the installer: Double-click the downloaded installer to run it.
-# Step 3: Complete the installation: Follow the installation wizard to complete the process.
-# Step 4: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
+### Running the Application
 
-### Installing Node.js on macOS
-
-```
-# Step 1: Using Homebrew (Recommended method): Open Terminal. Type the command `brew install node` and press Enter. If Homebrew is not installed, you need to install it first by running the following command in Terminal:
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-Alternatively, use the official installer: Visit the Node.js official website. Download the macOS .pkg installer. Open the downloaded .pkg file and follow the prompts to complete the installation.
-# Step 2: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
-
-### After installation, follow these steps:
-
-```
-# Step 1: Download the code package
-# Step 2: Extract the code package
-# Step 3: Open the code package with your IDE and navigate into the code directory
-# Step 4: In the IDE terminal, run the command to install dependencies: npm i
-# Step 5: In the IDE terminal, run the command to start the development server: npm run dev -- --host 127.0.0.1
-# Step 6: if step 5 failed, try this command to start the development server: npx vite --host 127.0.0.1
+```bash
+pnpm run dev
 ```
 
-### How to develop backend services?
+The application will be available at the URL provided by your deployment platform.
 
-Configure environment variables and install relevant dependencies.If you need to use a database, please use the official version of Supabase.
+## Database Schema
 
-## Learn More
+The application uses the following main tables:
 
-You can also check the help documentation: Download and Building the app（ [https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en](https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en)）to learn more detailed content.
+- **profiles**: User profiles with role-based access control
+- **categories**: Product categories
+- **products**: Product catalog with pricing and inventory
+- **orders**: Customer orders with Stripe integration
+- **cart_items**: Shopping cart items
+- **wishlist**: User wishlist items
+- **reviews**: Product reviews and ratings
+- **newsletter_subscribers**: Newsletter email list
+
+## Authentication
+
+- **Email/Password**: Standard authentication with email verification disabled
+- **Google SSO**: One-click Google sign-in
+- **First User Admin**: The first registered user automatically receives admin privileges
+- **Role-Based Access**: Admin and user roles with appropriate permissions
+
+## Payment Flow
+
+1. Customer adds products to cart
+2. Proceeds to checkout and enters shipping information
+3. Stripe Checkout session is created via Edge Function
+4. Customer completes payment on Stripe
+5. Payment verification via Edge Function
+6. Order status updated to "completed"
+
+## Sample Data
+
+The database includes 10 sample products across 5 categories:
+
+**Beverages**
+- Pure Coconut Water
+- Organic Coconut Milk
+
+**Oils**
+- Virgin Coconut Oil
+- Coconut Cooking Oil
+
+**Snacks**
+- Toasted Coconut Chips
+- Dried Coconut Flakes
+
+**Beauty Products**
+- Coconut Hair Oil
+- Coconut Body Butter
+
+**Gift Sets**
+- Coconut Essentials Gift Set
+- Beauty & Wellness Bundle
+
+To remove sample data, run:
+```sql
+DELETE FROM products;
+DELETE FROM categories;
+```
+
+## Design System
+
+The application uses a monochromatic color scheme based on coconut brown:
+
+- **Primary Color**: Coconut Brown (#8B6F47 / HSL 30 30% 41%)
+- **Secondary Color**: Fresh Green (#7CB342 / HSL 95 45% 48%)
+- **Background**: Clean White with subtle muted tones
+- **Typography**: Modern sans-serif with clear hierarchy
+- **Components**: Rounded corners (8-12px) with soft shadows
+
+## Project Structure
+
+```
+src/
+ components/
+   ├── auth/          # Authentication components
+   ├── common/        # Shared components (Header, Footer)
+   ├── product/       # Product-related components
+   └── ui/            # shadcn/ui components
+ contexts/          # React contexts (Auth)
+ db/                # Database client and API functions
+ hooks/             # Custom hooks (useCart)
+ pages/             # Page components
+ types/             # TypeScript type definitions
+ routes.tsx         # Route configuration
+
+supabase/
+ functions/         # Edge Functions
+   ├── create_stripe_checkout/
+   └── verify_stripe_payment/
+ migrations/        # Database migrations
+```
+
+## API Functions
+
+All database operations are encapsulated in `src/db/api.ts`:
+
+- **Products**: getProducts, getProductBySlug, createProduct, updateProduct
+- **Categories**: getCategories, createCategory
+- **Cart**: getCartItems, addToCart, updateCartItem, removeFromCart
+- **Wishlist**: getWishlistItems, addToWishlist, removeFromWishlist
+- **Orders**: getOrders, getAllOrders, createOrder, updateOrderStatus
+- **Reviews**: getProductReviews, createReview
+- **Newsletter**: subscribeToNewsletter
+- **Profiles**: getProfile, getAllProfiles, updateProfile
+
+## Security
+
+- Row Level Security (RLS) enabled on all tables
+- Admin-only access for sensitive operations
+- Secure payment processing via Stripe
+- Environment variables for sensitive keys
+- CORS headers configured for Edge Functions
+
+## Deployment
+
+The application is designed to be deployed on modern hosting platforms that support:
+- Node.js/Vite applications
+- Environment variables
+- Supabase integration
+
+## Contributing
+
+This is a production-ready e-commerce platform. When adding new features:
+
+1. Follow the existing code structure
+2. Maintain TypeScript type safety
+3. Use shadcn/ui components for consistency
+4. Update database migrations for schema changes
+5. Test payment flows thoroughly
+
+## License
+
+2025 Thenga Coco
+
+## Support
+
+For issues or questions:
+- Email: support@thengacoco.com
+- Phone: +1 (555) 123-4567
+
+---
+
+Built with ❤️ using React, TypeScript, and Supabase
