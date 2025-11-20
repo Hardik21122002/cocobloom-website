@@ -211,6 +211,13 @@ All colors MUST be HSL.
     border: 1px solid hsl(var(--accent) / 0.2);
   }
 
+  .glass-success {
+    background: hsl(var(--success) / 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--success) / 0.2);
+  }
+
   /* Neumorphism Effects */
   .neuro-card {
     background: hsl(var(--background));
