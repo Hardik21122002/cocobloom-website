@@ -865,14 +865,13 @@ export const getDashboardStats = async () => {
 };
 
 // Payment API
-export const createStripeCheckout = async (items: any[], currency = 'inr') => {
+export const createRazorpayOrder = async (items: any[], currency = 'INR') => {
   const { data: { session } } = await supabase.auth.getSession();
   
-  const { data, error } = await supabase.functions.invoke('create_stripe_checkout', {
+  const { data, error } = await supabase.functions.invoke('create_razorpay_order', {
     body: {
       items,
       currency,
-      payment_method_types: ['card'],
     },
     headers: session?.access_token ? {
       Authorization: `Bearer ${session.access_token}`,
@@ -881,15 +880,28 @@ export const createStripeCheckout = async (items: any[], currency = 'inr') => {
 
   if (error) {
     const errorMsg = await error?.context?.text?.();
-    throw new Error(errorMsg || 'Failed to create checkout session');
+    throw new Error(errorMsg || 'Failed to create Razorpay order');
   }
 
   return data;
 };
 
-export const verifyStripePayment = async (sessionId: string) => {
-  const { data, error } = await supabase.functions.invoke('verify_stripe_payment', {
-    body: { sessionId },
+export const verifyRazorpayPayment = async (
+  razorpay_order_id: string,
+  razorpay_payment_id: string,
+  razorpay_signature: string
+) => {
+  const { data: { session } } = await supabase.auth.getSession();
+  
+  const { data, error } = await supabase.functions.invoke('verify_razorpay_payment', {
+    body: {
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+    },
+    headers: session?.access_token ? {
+      Authorization: `Bearer ${session.access_token}`,
+    } : {},
   });
 
   if (error) {
@@ -900,11 +912,11 @@ export const verifyStripePayment = async (sessionId: string) => {
   return data;
 };
 
-export const getOrderBySessionId = async (sessionId: string): Promise<Order | null> => {
+export const getOrderByRazorpayOrderId = async (orderId: string): Promise<Order | null> => {
   const { data, error } = await supabase
     .from('orders')
     .select('*')
-    .eq('stripe_session_id', sessionId)
+    .eq('razorpay_order_id', orderId)
     .maybeSingle();
 
   if (error) throw error;

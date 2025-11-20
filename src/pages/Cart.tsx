@@ -7,11 +7,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Minus, Plus, Trash2, ShoppingBag, Loader2 } from "lucide-react";
 import { formatPrice } from "@/lib/currency";
-import { createStripeCheckout } from "@/db/api";
+import { createRazorpayOrder, verifyRazorpayPayment } from "@/db/api";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Cart() {
-  const { items, updateQuantity, removeItem, getTotal } = useCart();
+  const { items, updateQuantity, removeItem, getTotal, clearCart } = useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -33,13 +33,62 @@ export default function Cart() {
         product_id: item.product.id,
       }));
 
-      const result = await createStripeCheckout(checkoutItems, 'inr');
+      const result = await createRazorpayOrder(checkoutItems, 'INR');
       
-      if (result.data?.url) {
-        window.location.href = result.data.url;
-      } else {
-        throw new Error('No checkout URL received');
+      if (!result.orderId || !result.keyId) {
+        throw new Error('Invalid order response from server');
       }
+
+      const options = {
+        key: result.keyId,
+        amount: result.amount,
+        currency: result.currency,
+        name: 'Thenga Coco',
+        description: 'Premium Coconut Products',
+        order_id: result.orderId,
+        handler: async (response: any) => {
+          try {
+            await verifyRazorpayPayment(
+              response.razorpay_order_id,
+              response.razorpay_payment_id,
+              response.razorpay_signature
+            );
+            
+            clearCart();
+            toast({
+              title: "Payment Successful!",
+              description: "Your order has been placed successfully.",
+            });
+            navigate('/payment-success?order_id=' + response.razorpay_order_id);
+          } catch (error) {
+            console.error('Payment verification error:', error);
+            toast({
+              title: "Payment Verification Failed",
+              description: error instanceof Error ? error.message : "Please contact support",
+              variant: "destructive",
+            });
+          }
+        },
+        prefill: {
+          email: user.email || '',
+        },
+        theme: {
+          color: '#8B6F47',
+        },
+        modal: {
+          ondismiss: () => {
+            setLoading(false);
+            toast({
+              title: "Payment Cancelled",
+              description: "You cancelled the payment process",
+              variant: "destructive",
+            });
+          },
+        },
+      };
+
+      const razorpay = new (window as any).Razorpay(options);
+      razorpay.open();
     } catch (error) {
       console.error('Checkout error:', error);
       toast({
@@ -47,7 +96,6 @@ export default function Cart() {
         description: error instanceof Error ? error.message : "Unable to process checkout",
         variant: "destructive",
       });
-    } finally {
       setLoading(false);
     }
   };
