@@ -11,6 +11,14 @@ import type {
   Review,
   ReviewWithProfile,
   NewsletterSubscriber,
+  Farm,
+  FarmReview,
+  FarmReviewWithProfile,
+  FarmOrder,
+  FarmOrderWithFarm,
+  BlogPost,
+  BlogPostWithAuthor,
+  RecentlyViewedWithProduct,
 } from "@/types/types";
 
 // Profile API
@@ -364,4 +372,224 @@ export const getNewsletterSubscribers = async (): Promise<NewsletterSubscriber[]
   
   if (error) throw error;
   return Array.isArray(data) ? data : [];
+};
+
+// Farm API
+export const getFarms = async (featured?: boolean): Promise<Farm[]> => {
+  let query = supabase
+    .from("farms")
+    .select("*")
+    .eq("is_active", true);
+  
+  if (featured !== undefined) {
+    query = query.eq("featured", featured);
+  }
+  
+  const { data, error } = await query.order("created_at", { ascending: false });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getFarmBySlug = async (slug: string): Promise<Farm | null> => {
+  const { data, error } = await supabase
+    .from("farms")
+    .select("*")
+    .eq("slug", slug)
+    .eq("is_active", true)
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const createFarm = async (farm: Partial<Farm>): Promise<Farm | null> => {
+  const { data, error } = await supabase
+    .from("farms")
+    .insert(farm)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const updateFarm = async (id: string, updates: Partial<Farm>): Promise<Farm | null> => {
+  const { data, error } = await supabase
+    .from("farms")
+    .update(updates)
+    .eq("id", id)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+// Farm Review API
+export const getFarmReviews = async (farmId: string): Promise<FarmReviewWithProfile[]> => {
+  const { data, error } = await supabase
+    .from("farm_reviews")
+    .select(`
+      *,
+      profile:profiles(*)
+    `)
+    .eq("farm_id", farmId)
+    .order("created_at", { ascending: false });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const createFarmReview = async (review: Partial<FarmReview>): Promise<FarmReview | null> => {
+  const { data, error } = await supabase
+    .from("farm_reviews")
+    .insert(review)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+// Farm Order API
+export const getFarmOrders = async (userId: string): Promise<FarmOrderWithFarm[]> => {
+  const { data, error } = await supabase
+    .from("farm_orders")
+    .select(`
+      *,
+      farm:farms(*)
+    `)
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getAllFarmOrders = async (): Promise<FarmOrderWithFarm[]> => {
+  const { data, error } = await supabase
+    .from("farm_orders")
+    .select(`
+      *,
+      farm:farms(*)
+    `)
+    .order("created_at", { ascending: false });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const createFarmOrder = async (order: Partial<FarmOrder>): Promise<FarmOrder | null> => {
+  const { data, error } = await supabase
+    .from("farm_orders")
+    .insert(order)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const updateFarmOrderStatus = async (
+  orderId: string,
+  status: string,
+  paymentIntentId?: string
+): Promise<FarmOrder | null> => {
+  const updates: any = { status };
+  
+  if (status === 'completed' || status === 'delivered') {
+    updates.completed_at = new Date().toISOString();
+  }
+  
+  if (paymentIntentId) {
+    updates.stripe_payment_intent_id = paymentIntentId;
+  }
+  
+  const { data, error } = await supabase
+    .from("farm_orders")
+    .update(updates)
+    .eq("id", orderId)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+// Blog API
+export const getBlogPosts = async (published?: boolean): Promise<BlogPost[]> => {
+  let query = supabase.from("blog_posts").select("*");
+  
+  if (published !== undefined) {
+    query = query.eq("published", published);
+  }
+  
+  const { data, error } = await query.order("published_at", { ascending: false });
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getBlogPostBySlug = async (slug: string): Promise<BlogPostWithAuthor | null> => {
+  const { data, error } = await supabase
+    .from("blog_posts")
+    .select(`
+      *,
+      author:profiles(*)
+    `)
+    .eq("slug", slug)
+    .eq("published", true)
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const createBlogPost = async (post: Partial<BlogPost>): Promise<BlogPost | null> => {
+  const { data, error } = await supabase
+    .from("blog_posts")
+    .insert(post)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const updateBlogPost = async (id: string, updates: Partial<BlogPost>): Promise<BlogPost | null> => {
+  const { data, error } = await supabase
+    .from("blog_posts")
+    .update(updates)
+    .eq("id", id)
+    .select()
+    .maybeSingle();
+  
+  if (error) throw error;
+  return data;
+};
+
+// Recently Viewed API
+export const getRecentlyViewed = async (userId: string): Promise<RecentlyViewedWithProduct[]> => {
+  const { data, error } = await supabase
+    .from("recently_viewed")
+    .select(`
+      *,
+      product:products(*)
+    `)
+    .eq("user_id", userId)
+    .order("viewed_at", { ascending: false })
+    .limit(10);
+  
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const trackProductView = async (userId: string, productId: string): Promise<void> => {
+  const { error } = await supabase.rpc("track_product_view", {
+    p_user_id: userId,
+    p_product_id: productId,
+  });
+  
+  if (error) throw error;
 };

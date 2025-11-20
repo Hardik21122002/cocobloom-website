@@ -180,6 +180,84 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Farm Direct Section */}
+      <section className="py-20 bg-gradient-to-br from-secondary/10 via-background to-primary/10">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
+            <div className="order-2 xl:order-1">
+              <div className="inline-flex items-center gap-2 bg-secondary/20 px-4 py-2 rounded-full mb-6">
+                <Leaf className="w-4 h-4 text-secondary" />
+                <span className="text-sm font-medium text-secondary">New Program</span>
+              </div>
+              <h2 className="text-4xl xl:text-5xl font-bold mb-6">
+                Fresh Coconuts Directly from Farms
+              </h2>
+              <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
+                Connect with certified organic coconut farms and order fresh coconuts in bulk. 
+                Support sustainable farming while enjoying premium quality at wholesale prices.
+              </p>
+              <div className="space-y-4 mb-8">
+                <div className="flex items-start gap-3">
+                  <div className="p-2 bg-secondary/10 rounded-lg mt-1">
+                    <Shield className="w-5 h-5 text-secondary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">Certified Organic Farms</h3>
+                    <p className="text-sm text-muted-foreground">
+                      All farms are certified and follow sustainable practices
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="p-2 bg-secondary/10 rounded-lg mt-1">
+                    <Truck className="w-5 h-5 text-secondary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">Direct Delivery</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Fresh coconuts harvested on order and delivered to your door
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="p-2 bg-secondary/10 rounded-lg mt-1">
+                    <Leaf className="w-5 h-5 text-secondary" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold mb-1">Wholesale Prices</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Get the best prices by ordering directly from the source
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <Button asChild size="lg" className="group">
+                <Link to="/farms">
+                  Explore Farms
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+            </div>
+            <div className="order-1 xl:order-2">
+              <div className="relative">
+                <div className="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+                  <img
+                    src="https://miaoda-site-img.s3cdn.medo.dev/images/5b2e6576-f1e0-4e29-b1a3-b7856053138b.jpg"
+                    alt="Coconut Farm"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-6 -left-6 bg-background p-6 rounded-xl shadow-xl border max-w-xs">
+                  <p className="text-sm text-muted-foreground mb-2">Starting from</p>
+                  <p className="text-3xl font-bold text-primary">$3.20<span className="text-lg text-muted-foreground">/kg</span></p>
+                  <p className="text-sm text-muted-foreground mt-1">Minimum 10kg order</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-16 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center">

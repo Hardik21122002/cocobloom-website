@@ -107,3 +107,97 @@ export interface NewsletterSubscriber {
   email: string;
   subscribed_at: string;
 }
+
+export type FarmOrderStatus = 'pending' | 'confirmed' | 'processing' | 'shipped' | 'delivered' | 'cancelled';
+
+export interface Farm {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  location: string | null;
+  country: string | null;
+  image_url: string | null;
+  cover_image_url: string | null;
+  certifications: string[];
+  rating: number;
+  total_reviews: number;
+  minimum_order_kg: number;
+  price_per_kg: number;
+  available_stock_kg: number;
+  is_active: boolean;
+  featured: boolean;
+  established_year: number | null;
+  farm_size_hectares: number | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface FarmReview {
+  id: string;
+  farm_id: string;
+  user_id: string;
+  rating: number;
+  comment: string | null;
+  created_at: string;
+}
+
+export interface FarmReviewWithProfile extends FarmReview {
+  profile: Profile;
+}
+
+export interface FarmOrder {
+  id: string;
+  farm_id: string | null;
+  user_id: string | null;
+  quantity_kg: number;
+  total_amount: number;
+  status: FarmOrderStatus;
+  shipping_address: Record<string, any> | null;
+  customer_email: string | null;
+  customer_name: string | null;
+  stripe_session_id: string | null;
+  stripe_payment_intent_id: string | null;
+  completed_at: string | null;
+  created_at: string;
+}
+
+export interface FarmOrderWithFarm extends FarmOrder {
+  farm: Farm;
+}
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  content: string;
+  image_url: string | null;
+  author_id: string | null;
+  published: boolean;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BlogPostWithAuthor extends BlogPost {
+  author: Profile | null;
+}
+
+export interface ProductComparison {
+  id: string;
+  user_id: string;
+  product_ids: string[];
+  created_at: string;
+}
+
+export interface RecentlyViewed {
+  id: string;
+  user_id: string;
+  product_id: string;
+  viewed_at: string;
+}
+
+export interface RecentlyViewedWithProduct extends RecentlyViewed {
+  product: Product;
+}

@@ -12,6 +12,11 @@ import Wishlist from "./pages/Wishlist";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Admin from "./pages/Admin";
+import Farms from "./pages/Farms";
+import FarmDetail from "./pages/FarmDetail";
+import Blog from "./pages/Blog";
+import BlogDetail from "./pages/BlogDetail";
+import FAQ from "./pages/FAQ";
 import type { ReactNode } from "react";
 
 export interface RouteConfig {
@@ -39,9 +44,36 @@ const routes: RouteConfig[] = [
     visible: false,
   },
   {
+    name: "Farms",
+    path: "/farms",
+    element: <Farms />,
+  },
+  {
+    name: "Farm Detail",
+    path: "/farms/:slug",
+    element: <FarmDetail />,
+    visible: false,
+  },
+  {
+    name: "Blog",
+    path: "/blog",
+    element: <Blog />,
+  },
+  {
+    name: "Blog Post",
+    path: "/blog/:slug",
+    element: <BlogDetail />,
+    visible: false,
+  },
+  {
     name: "About",
     path: "/about",
     element: <About />,
+  },
+  {
+    name: "FAQ",
+    path: "/faq",
+    element: <FAQ />,
   },
   {
     name: "Contact",
