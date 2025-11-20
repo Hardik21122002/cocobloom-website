@@ -6,22 +6,29 @@ export default function About() {
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">About Thenga Coco</h1>
+          <h1 className="text-4xl xl:text-5xl font-bold mb-4">
+            <span className="gradient-text">About Krishna Coconut Farm</span>
+          </h1>
           <p className="text-lg text-muted-foreground">
-            Bringing you the finest coconut products since 2020
+            Bringing you the finest organic coconuts since 2015
           </p>
         </div>
 
         <div className="prose prose-lg max-w-none mb-12">
           <p className="text-muted-foreground leading-relaxed">
-            At Thenga Coco, we're passionate about bringing you the finest coconut products nature has to offer. 
-            Our journey began with a simple mission: to share the incredible health benefits and versatility of 
-            coconuts with people around the world.
+            At Krishna Coconut Farm, we're passionate about bringing you the finest coconut products nature has to offer. 
+            Our journey began with a simple mission: to share the incredible health benefits and divine taste of 
+            naturally grown coconuts with people around the world.
           </p>
           <p className="text-muted-foreground leading-relaxed mt-4">
-            We work directly with sustainable coconut farms, ensuring that every product meets our high standards 
-            for quality, purity, and environmental responsibility. From our refreshing coconut water to our premium 
-            virgin coconut oil, each item is carefully selected and processed to preserve its natural goodness.
+            We work directly with certified organic coconut farms in Kerala, ensuring that every product meets our high standards 
+            for quality, purity, and environmental responsibility. From our refreshing tender coconuts to our premium 
+            mature coconuts, each item is carefully selected and harvested to preserve its natural goodness.
+          </p>
+          <p className="text-muted-foreground leading-relaxed mt-4">
+            Named after Lord Krishna, our farm embodies the principles of purity, sustainability, and divine quality. 
+            We believe in traditional farming methods combined with modern sustainable practices to bring you the best 
+            coconuts while caring for our planet.
           </p>
         </div>
 

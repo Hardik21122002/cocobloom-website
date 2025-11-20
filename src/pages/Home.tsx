@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ProductCard } from "@/components/product/ProductCard";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { getProducts, subscribeToNewsletter } from "@/db/api";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/contexts/AuthContext";
@@ -75,28 +76,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-20 xl:py-32">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl xl:text-6xl font-bold mb-6 text-foreground">
-              Pure Coconut Goodness
-            </h1>
-            <p className="text-lg xl:text-xl text-muted-foreground mb-8">
-              Discover our premium selection of natural coconut products, sustainably sourced and crafted with care for your health and wellness.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg" className="text-lg">
-                <Link to="/products">
-                  Shop Now <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="text-lg">
-                <Link to="/about">Learn More</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroCarousel />
 
       <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">

@@ -27,10 +27,10 @@ const Header = () => {
       <nav className="container mx-auto px-4">
         <div className="flex justify-between items-center h-16">
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-xl">TC</span>
+            <div className="w-10 h-10 gradient-primary rounded-full flex items-center justify-center shadow-lg">
+              <span className="text-primary-foreground font-bold text-xl">🥥</span>
             </div>
-            <span className="text-xl font-bold text-primary">Thenga Coco</span>
+            <span className="text-xl font-bold gradient-text">Krishna Coconut Farm</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-6">

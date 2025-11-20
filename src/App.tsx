@@ -5,6 +5,7 @@ import { CartProvider } from "@/hooks/useCart";
 import { ScrollToTop } from "@/components/auth/ScrollToTop";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
+import { FloatingCartButton } from "@/components/common/FloatingCartButton";
 import routes from "./routes";
 
 const App = () => {
@@ -25,6 +26,7 @@ const App = () => {
               </Routes>
             </main>
             <Footer />
+            <FloatingCartButton />
           </div>
         </CartProvider>
       </AuthProvider>
