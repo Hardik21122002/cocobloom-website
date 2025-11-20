@@ -75,11 +75,18 @@ export function AdminNewsletter() {
   };
 
   return (
-    <Card className="border-none shadow-soft glass-card">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="gradient-text">Newsletter Subscribers</CardTitle>
-        <Button onClick={handleExport} className="gradient-primary border-none">
-          <Download className="mr-2 h-4 w-4" />
+    <Card className="border-none shadow-glow glass-card relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary/5 to-transparent rounded-full blur-3xl" />
+      <CardHeader className="flex flex-row items-center justify-between relative z-10">
+        <div>
+          <CardTitle className="gradient-text text-2xl mb-1">Newsletter Subscribers</CardTitle>
+          <p className="text-sm text-muted-foreground">Manage your email subscribers list</p>
+        </div>
+        <Button 
+          onClick={handleExport} 
+          className="gradient-primary border-none shadow-glow hover:shadow-primary/50 hover:scale-105 transition-all duration-300 group"
+        >
+          <Download className="mr-2 h-4 w-4 group-hover:translate-y-1 transition-transform duration-300" />
           Export CSV
         </Button>
       </CardHeader>
@@ -106,6 +113,7 @@ export function AdminNewsletter() {
                         variant="outline"
                         size="icon"
                         onClick={() => handleDelete(subscriber.id)}
+                        className="hover:bg-destructive/10 hover:text-destructive hover:border-destructive/50 transition-all duration-300 hover:scale-110"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>

@@ -132,16 +132,20 @@ export function AdminHeroSlides() {
   };
 
   return (
-    <Card className="border-none shadow-soft glass-card">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="gradient-text">Hero Slides Management</CardTitle>
+    <Card className="border-none shadow-glow glass-card relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-secondary/5 to-transparent rounded-full blur-3xl" />
+      <CardHeader className="flex flex-row items-center justify-between relative z-10">
+        <div>
+          <CardTitle className="gradient-text text-2xl mb-1">Hero Slides Management</CardTitle>
+          <p className="text-sm text-muted-foreground">Manage homepage carousel slides and banners</p>
+        </div>
         <Dialog open={dialogOpen} onOpenChange={(open) => {
           setDialogOpen(open);
           if (!open) resetForm();
         }}>
           <DialogTrigger asChild>
-            <Button className="gradient-primary border-none">
-              <Plus className="mr-2 h-4 w-4" />
+            <Button className="gradient-secondary border-none shadow-glow hover:shadow-secondary/50 hover:scale-105 transition-all duration-300 group">
+              <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform duration-300" />
               Add Hero Slide
             </Button>
           </DialogTrigger>
@@ -229,16 +233,28 @@ export function AdminHeroSlides() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2">
+              <div className="flex justify-end gap-2 pt-4">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setDialogOpen(false)}
+                  className="hover:bg-muted transition-all duration-300"
                 >
                   Cancel
                 </Button>
-                <Button type="submit" disabled={uploading} className="gradient-primary border-none">
-                  {uploading ? "Saving..." : editingSlide ? "Update" : "Create"}
+                <Button 
+                  type="submit" 
+                  disabled={uploading} 
+                  className="gradient-secondary border-none shadow-glow hover:shadow-secondary/50 hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:hover:scale-100"
+                >
+                  {uploading ? (
+                    <>
+                      <span className="animate-spin mr-2">⏳</span>
+                      Saving...
+                    </>
+                  ) : (
+                    <>{editingSlide ? "Update Slide" : "Create Slide"}</>
+                  )}
                 </Button>
               </div>
             </form>
@@ -285,6 +301,7 @@ export function AdminHeroSlides() {
                           variant="outline"
                           size="icon"
                           onClick={() => handleEdit(slide)}
+                          className="hover:bg-secondary/10 hover:text-secondary hover:border-secondary/50 transition-all duration-300 hover:scale-110"
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -292,6 +309,7 @@ export function AdminHeroSlides() {
                           variant="outline"
                           size="icon"
                           onClick={() => handleDelete(slide.id)}
+                          className="hover:bg-destructive/10 hover:text-destructive hover:border-destructive/50 transition-all duration-300 hover:scale-110"
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>

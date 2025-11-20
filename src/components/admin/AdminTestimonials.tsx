@@ -111,16 +111,20 @@ export function AdminTestimonials() {
   };
 
   return (
-    <Card className="border-none shadow-soft glass-card">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="gradient-text">Testimonials Management</CardTitle>
+    <Card className="border-none shadow-glow glass-card relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-accent/5 to-transparent rounded-full blur-3xl" />
+      <CardHeader className="flex flex-row items-center justify-between relative z-10">
+        <div>
+          <CardTitle className="gradient-text text-2xl mb-1">Testimonials Management</CardTitle>
+          <p className="text-sm text-muted-foreground">Manage customer reviews and testimonials</p>
+        </div>
         <Dialog open={dialogOpen} onOpenChange={(open) => {
           setDialogOpen(open);
           if (!open) resetForm();
         }}>
           <DialogTrigger asChild>
-            <Button className="gradient-primary border-none">
-              <Plus className="mr-2 h-4 w-4" />
+            <Button className="bg-gradient-to-r from-accent to-accent/80 text-accent-foreground border-none shadow-glow hover:shadow-accent/50 hover:scale-105 transition-all duration-300 group">
+              <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform duration-300" />
               Add Testimonial
             </Button>
           </DialogTrigger>
@@ -200,16 +204,20 @@ export function AdminTestimonials() {
                 </label>
               </div>
 
-              <div className="flex justify-end gap-2">
+              <div className="flex justify-end gap-2 pt-4">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setDialogOpen(false)}
+                  className="hover:bg-muted transition-all duration-300"
                 >
                   Cancel
                 </Button>
-                <Button type="submit" className="gradient-primary border-none">
-                  {editingTestimonial ? "Update" : "Create"}
+                <Button 
+                  type="submit" 
+                  className="bg-gradient-to-r from-accent to-accent/80 text-accent-foreground border-none shadow-glow hover:shadow-accent/50 hover:scale-105 transition-all duration-300"
+                >
+                  {editingTestimonial ? "Update Testimonial" : "Create Testimonial"}
                 </Button>
               </div>
             </form>

@@ -85,11 +85,13 @@ export function AdminSettings() {
 
   return (
     <div className="space-y-6">
-      <Card className="border-none shadow-soft glass-card">
-        <CardHeader>
-          <CardTitle className="gradient-text">Contact Information</CardTitle>
+      <Card className="border-none shadow-glow glass-card relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/5 to-transparent rounded-full blur-3xl" />
+        <CardHeader className="relative z-10">
+          <CardTitle className="gradient-text text-2xl mb-1">Contact Information</CardTitle>
+          <p className="text-sm text-muted-foreground">Update your business contact details</p>
         </CardHeader>
-        <CardContent>
+        <CardContent className="relative z-10">
           <form onSubmit={handleSaveContactInfo} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="phone">Phone Number</Label>
@@ -98,6 +100,7 @@ export function AdminSettings() {
                 value={contactInfo.phone}
                 onChange={(e) => setContactInfo({ ...contactInfo, phone: e.target.value })}
                 placeholder="+1 (234) 567-890"
+                className="border-primary/20 focus:border-primary/50 transition-colors"
               />
             </div>
             <div className="space-y-2">
@@ -108,6 +111,7 @@ export function AdminSettings() {
                 value={contactInfo.email}
                 onChange={(e) => setContactInfo({ ...contactInfo, email: e.target.value })}
                 placeholder="info@example.com"
+                className="border-primary/20 focus:border-primary/50 transition-colors"
               />
             </div>
             <div className="space-y-2">
@@ -117,20 +121,26 @@ export function AdminSettings() {
                 value={contactInfo.address}
                 onChange={(e) => setContactInfo({ ...contactInfo, address: e.target.value })}
                 placeholder="123 Main Street, City, Country"
+                className="border-primary/20 focus:border-primary/50 transition-colors"
               />
             </div>
-            <Button type="submit" className="gradient-primary border-none">
-              Save Contact Information
+            <Button 
+              type="submit" 
+              className="gradient-primary border-none shadow-glow hover:shadow-primary/50 hover:scale-105 transition-all duration-300"
+            >
+              💾 Save Contact Information
             </Button>
           </form>
         </CardContent>
       </Card>
 
-      <Card className="border-none shadow-soft glass-card">
-        <CardHeader>
-          <CardTitle className="gradient-text">Social Media Links</CardTitle>
+      <Card className="border-none shadow-glow glass-card relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-secondary/5 to-transparent rounded-full blur-3xl" />
+        <CardHeader className="relative z-10">
+          <CardTitle className="gradient-text text-2xl mb-1">Social Media Links</CardTitle>
+          <p className="text-sm text-muted-foreground">Connect your social media profiles</p>
         </CardHeader>
-        <CardContent>
+        <CardContent className="relative z-10">
           <form onSubmit={handleSaveSocialMedia} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -140,6 +150,7 @@ export function AdminSettings() {
                   value={socialMedia.facebook}
                   onChange={(e) => setSocialMedia({ ...socialMedia, facebook: e.target.value })}
                   placeholder="https://facebook.com/yourpage"
+                  className="border-secondary/20 focus:border-secondary/50 transition-colors"
                 />
               </div>
               <div className="space-y-2">
@@ -149,6 +160,7 @@ export function AdminSettings() {
                   value={socialMedia.instagram}
                   onChange={(e) => setSocialMedia({ ...socialMedia, instagram: e.target.value })}
                   placeholder="https://instagram.com/yourpage"
+                  className="border-secondary/20 focus:border-secondary/50 transition-colors"
                 />
               </div>
               <div className="space-y-2">
@@ -158,6 +170,7 @@ export function AdminSettings() {
                   value={socialMedia.twitter}
                   onChange={(e) => setSocialMedia({ ...socialMedia, twitter: e.target.value })}
                   placeholder="https://twitter.com/yourpage"
+                  className="border-secondary/20 focus:border-secondary/50 transition-colors"
                 />
               </div>
               <div className="space-y-2">
@@ -167,21 +180,27 @@ export function AdminSettings() {
                   value={socialMedia.youtube}
                   onChange={(e) => setSocialMedia({ ...socialMedia, youtube: e.target.value })}
                   placeholder="https://youtube.com/yourchannel"
+                  className="border-secondary/20 focus:border-secondary/50 transition-colors"
                 />
               </div>
             </div>
-            <Button type="submit" className="gradient-primary border-none">
-              Save Social Media Links
+            <Button 
+              type="submit" 
+              className="gradient-secondary border-none shadow-glow hover:shadow-secondary/50 hover:scale-105 transition-all duration-300"
+            >
+              🔗 Save Social Media Links
             </Button>
           </form>
         </CardContent>
       </Card>
 
-      <Card className="border-none shadow-soft glass-card">
-        <CardHeader>
-          <CardTitle className="gradient-text">Business Hours</CardTitle>
+      <Card className="border-none shadow-glow glass-card relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-success/5 to-transparent rounded-full blur-3xl" />
+        <CardHeader className="relative z-10">
+          <CardTitle className="gradient-text text-2xl mb-1">Business Hours</CardTitle>
+          <p className="text-sm text-muted-foreground">Set your operating hours</p>
         </CardHeader>
-        <CardContent>
+        <CardContent className="relative z-10">
           <form onSubmit={handleSaveBusinessHours} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="monday_friday">Monday - Friday</Label>
@@ -190,6 +209,7 @@ export function AdminSettings() {
                 value={businessHours.monday_friday}
                 onChange={(e) => setBusinessHours({ ...businessHours, monday_friday: e.target.value })}
                 placeholder="9:00 AM - 6:00 PM"
+                className="border-success/20 focus:border-success/50 transition-colors"
               />
             </div>
             <div className="space-y-2">
@@ -199,6 +219,7 @@ export function AdminSettings() {
                 value={businessHours.saturday}
                 onChange={(e) => setBusinessHours({ ...businessHours, saturday: e.target.value })}
                 placeholder="10:00 AM - 4:00 PM"
+                className="border-success/20 focus:border-success/50 transition-colors"
               />
             </div>
             <div className="space-y-2">
@@ -208,10 +229,14 @@ export function AdminSettings() {
                 value={businessHours.sunday}
                 onChange={(e) => setBusinessHours({ ...businessHours, sunday: e.target.value })}
                 placeholder="Closed"
+                className="border-success/20 focus:border-success/50 transition-colors"
               />
             </div>
-            <Button type="submit" className="gradient-primary border-none">
-              Save Business Hours
+            <Button 
+              type="submit" 
+              className="bg-gradient-to-r from-success to-success/80 text-white border-none shadow-glow hover:shadow-success/50 hover:scale-105 transition-all duration-300"
+            >
+              ⏰ Save Business Hours
             </Button>
           </form>
         </CardContent>
