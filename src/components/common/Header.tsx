@@ -23,14 +23,19 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-background border-b sticky top-0 z-50">
+    <header className="bg-background/95 backdrop-blur-md border-b sticky top-0 z-50 shadow-sm">
       <nav className="container mx-auto px-4">
         <div className="flex justify-between items-center h-16">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 gradient-primary rounded-full flex items-center justify-center shadow-lg">
-              <span className="text-primary-foreground font-bold text-xl">🥥</span>
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-11 h-11 gradient-primary rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-all duration-300 group-hover:scale-105">
+              <span className="text-primary-foreground font-bold text-2xl">🌴</span>
             </div>
-            <span className="text-xl font-bold gradient-text">Krishna Coconut Farm</span>
+            <div className="hidden sm:block">
+              <span className="text-xl font-bold gradient-text block leading-tight">
+                Krishna's Grove
+              </span>
+              <span className="text-[10px] text-muted-foreground tracking-wide">PREMIUM COCONUTS</span>
+            </div>
           </Link>
 
           <div className="hidden md:flex items-center gap-6">

@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const slides = [
   {
     image: "https://miaoda-site-img.s3cdn.medo.dev/images/94f91640-2eff-408a-9e5e-8005a591688f.jpg",
-    title: "Fresh from Krishna's Farms",
+    title: "Welcome to Krishna's Grove",
     subtitle: "Premium Organic Coconuts",
-    description: "Experience the divine taste of naturally grown coconuts from our certified organic farms",
+    description: "Experience nature's finest coconuts from our certified organic farms",
     cta: "Shop Now",
     link: "/products"
   },
@@ -16,15 +16,15 @@ const slides = [
     image: "https://miaoda-site-img.s3cdn.medo.dev/images/e0182deb-37fc-46ba-9b78-21fc44c15bcc.jpg",
     title: "Sustainable Farming",
     subtitle: "Nature's Best, Delivered Fresh",
-    description: "Supporting local farmers while bringing you the finest coconut products",
-    cta: "Explore Farms",
+    description: "Supporting local farmers while bringing you premium quality",
+    cta: "Explore",
     link: "/farms"
   },
   {
     image: "https://miaoda-site-img.s3cdn.medo.dev/images/0f12ad64-04fc-48db-93aa-e2c7bfefd58c.jpg",
     title: "Pure & Natural",
     subtitle: "Handpicked with Care",
-    description: "Every coconut is carefully selected to ensure premium quality and freshness",
+    description: "Every coconut carefully selected for premium quality",
     cta: "Learn More",
     link: "/about"
   },
@@ -32,7 +32,7 @@ const slides = [
     image: "https://miaoda-site-img.s3cdn.medo.dev/images/28135fd4-a1d8-45f5-aa00-f5cef2a8a25f.jpg",
     title: "Traditional Methods",
     subtitle: "Heritage & Quality",
-    description: "Preserving ancient farming wisdom while embracing modern sustainability",
+    description: "Ancient farming wisdom meets modern sustainability",
     cta: "Our Story",
     link: "/about"
   },
@@ -40,7 +40,7 @@ const slides = [
     image: "https://miaoda-site-img.s3cdn.medo.dev/images/49f369ba-ef89-4240-84dc-c1882ba59351.jpg",
     title: "Farm to Your Door",
     subtitle: "Direct from Source",
-    description: "Skip the middleman and get fresh coconuts delivered straight from our farms",
+    description: "Fresh coconuts delivered straight from our farms",
     cta: "Order Now",
     link: "/products"
   }
@@ -75,8 +75,7 @@ export function HeroCarousel() {
   };
 
   return (
-    <div className="relative h-[600px] xl:h-[700px] overflow-hidden bg-background">
-      {/* Slides */}
+    <div className="relative h-[500px] xl:h-[600px] overflow-hidden bg-muted/20">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -86,37 +85,34 @@ export function HeroCarousel() {
               : "opacity-0 scale-105"
           }`}
         >
-          {/* Background Image */}
           <div className="absolute inset-0">
             <img
               src={slide.image}
               alt={slide.title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/60 to-background/30"></div>
           </div>
 
-          {/* Content */}
           <div className="relative h-full container mx-auto px-4 flex items-center">
-            <div className="max-w-2xl space-y-6 animate-in fade-in slide-in-from-left-8 duration-700">
-              <div className="inline-flex items-center gap-2 bg-primary/10 backdrop-blur-sm px-4 py-2 rounded-full border border-primary/20">
-                <Sparkles className="w-4 h-4 text-primary" />
-                <span className="text-sm font-medium text-primary">{slide.subtitle}</span>
+            <div className="max-w-2xl space-y-6">
+              <div className="inline-flex items-center gap-2 bg-primary/10 backdrop-blur-md px-4 py-2 rounded-full border border-primary/20">
+                <span className="text-sm font-semibold text-primary tracking-wide">{slide.subtitle}</span>
               </div>
               
-              <h1 className="text-5xl xl:text-7xl font-bold leading-tight">
-                <span className="gradient-text">{slide.title}</span>
+              <h1 className="text-4xl xl:text-6xl font-bold leading-tight text-foreground">
+                {slide.title}
               </h1>
               
-              <p className="text-lg xl:text-xl text-muted-foreground max-w-xl">
+              <p className="text-base xl:text-lg text-muted-foreground max-w-xl leading-relaxed">
                 {slide.description}
               </p>
               
-              <div className="flex gap-4 pt-4">
-                <Button asChild size="lg" className="shadow-lg hover:shadow-xl transition-shadow">
+              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                <Button asChild size="lg" className="shadow-lg hover:shadow-xl transition-all">
                   <Link to={slide.link}>{slide.cta}</Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="backdrop-blur-sm">
+                <Button asChild size="lg" variant="outline" className="backdrop-blur-sm bg-background/50">
                   <Link to="/contact">Contact Us</Link>
                 </Button>
               </div>
@@ -125,25 +121,23 @@ export function HeroCarousel() {
         </div>
       ))}
 
-      {/* Navigation Arrows */}
       <button
         onClick={prevSlide}
-        className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-background/80 backdrop-blur-sm border border-border hover:bg-background transition-all hover:scale-110 z-10"
+        className="absolute left-4 xl:left-8 top-1/2 -translate-y-1/2 p-2 xl:p-3 rounded-lg bg-background/90 backdrop-blur-md border hover:bg-background transition-all hover:scale-110 z-10 shadow-lg"
         aria-label="Previous slide"
       >
-        <ChevronLeft className="w-6 h-6" />
+        <ChevronLeft className="w-5 h-5 xl:w-6 xl:h-6" />
       </button>
       
       <button
         onClick={nextSlide}
-        className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-background/80 backdrop-blur-sm border border-border hover:bg-background transition-all hover:scale-110 z-10"
+        className="absolute right-4 xl:right-8 top-1/2 -translate-y-1/2 p-2 xl:p-3 rounded-lg bg-background/90 backdrop-blur-md border hover:bg-background transition-all hover:scale-110 z-10 shadow-lg"
         aria-label="Next slide"
       >
-        <ChevronRight className="w-6 h-6" />
+        <ChevronRight className="w-5 h-5 xl:w-6 xl:h-6" />
       </button>
 
-      {/* Dots Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+      <div className="absolute bottom-6 xl:bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10">
         {slides.map((_, index) => (
           <button
             key={index}
@@ -151,7 +145,7 @@ export function HeroCarousel() {
             className={`h-2 rounded-full transition-all ${
               index === currentSlide
                 ? "w-8 bg-primary"
-                : "w-2 bg-background/50 hover:bg-background/80"
+                : "w-2 bg-primary/30 hover:bg-primary/50"
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />

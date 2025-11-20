@@ -6,28 +6,31 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-card border-t">
-      <div className="container mx-auto py-12 px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-muted/30 border-t">
+      <div className="container mx-auto py-16 px-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand Section */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 gradient-primary rounded-full flex items-center justify-center shadow-lg">
-                <span className="text-primary-foreground font-bold text-xl">🥥</span>
+          <div className="space-y-4 md:col-span-1">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 gradient-primary rounded-xl flex items-center justify-center shadow-lg">
+                <span className="text-primary-foreground font-bold text-2xl">🌴</span>
               </div>
-              <span className="text-lg font-bold gradient-text">Krishna Coconut Farm</span>
+              <div>
+                <span className="text-lg font-bold gradient-text block leading-tight">Krishna's Grove</span>
+                <span className="text-[10px] text-muted-foreground tracking-wide">PREMIUM COCONUTS</span>
+              </div>
             </div>
-            <p className="text-sm text-muted-foreground">
-              Premium organic coconuts sourced directly from sustainable farms. Experience the divine taste of nature's finest.
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Premium organic coconuts sourced directly from sustainable farms. Experience nature's finest.
             </p>
-            <div className="flex gap-3">
-              <a href="#" className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors">
+            <div className="flex gap-3 pt-2">
+              <a href="#" className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-all hover:scale-110">
                 <Facebook className="w-4 h-4 text-primary" />
               </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors">
+              <a href="#" className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-all hover:scale-110">
                 <Instagram className="w-4 h-4 text-primary" />
               </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors">
+              <a href="#" className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-all hover:scale-110">
                 <Twitter className="w-4 h-4 text-primary" />
               </a>
             </div>
@@ -97,7 +100,7 @@ const Footer: React.FC = () => {
         {/* Copyright Section */}
         <div className="mt-12 pt-8 border-t text-center">
           <p className="text-sm text-muted-foreground">
-            {currentYear} Krishna Coconut Farm
+            {currentYear} Krishna's Grove
           </p>
         </div>
       </div>
