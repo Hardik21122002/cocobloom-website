@@ -250,33 +250,6 @@ export function AdminSettings() {
           </form>
         </CardContent>
       </Card>
-
-      {/* Help Card */}
-      <Card className="border-none shadow-glow glass-card bg-primary/5">
-        <CardContent className="pt-6">
-          <div className="space-y-3">
-            <h3 className="font-semibold text-lg gradient-text">💡 Important Tips</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-0.5">•</span>
-                <span>After saving any setting, <strong>refresh the page (F5)</strong> to see changes in header and footer</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-0.5">•</span>
-                <span>Each section has its own save button - update them separately as needed</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-0.5">•</span>
-                <span>For multi-line addresses, press Enter to create new lines in the address field</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-0.5">•</span>
-                <span>Check browser console (F12) for detailed logs if something doesn't work</span>
-              </li>
-            </ul>
-          </div>
-        </CardContent>
-      </Card>
     </div>
   );
 }

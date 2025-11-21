@@ -218,7 +218,7 @@ export default function FAQ() {
                     Contact Support
                   </Button>
                 </Link>
-                <a href="mailto:support@thengacoco.com">
+                <a href="mailto:info@cocobloom.com">
                   <Button size="lg" variant="outline" className="w-full xl:w-auto">
                     Email Us
                   </Button>
