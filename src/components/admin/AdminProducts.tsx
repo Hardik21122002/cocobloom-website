@@ -102,6 +102,7 @@ export function AdminProducts() {
         nutritional_info: null,
         ingredients: null,
         farm_id: formData.farm_id || null,
+        currency: 'INR',
       };
 
       if (editingProduct) {
@@ -132,12 +133,13 @@ export function AdminProducts() {
       price: product.price.toString(),
       stock: product.stock.toString(),
       size: product.size || "",
-      category: product.category_id || "",
+      category: "",
       farm_id: product.farm_id || "",
       featured: product.featured,
       active: product.active,
       image_url: product.image_url || "",
     });
+    setImageFile(null);
     setDialogOpen(true);
   };
 
@@ -197,152 +199,228 @@ export function AdminProducts() {
               Add Product
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
-              <DialogTitle>
-                {editingProduct ? "Edit Product" : "Add New Product"}
+              <DialogTitle className="gradient-text text-2xl">
+                {editingProduct ? "✏️ Edit Product" : "➕ Add New Product"}
               </DialogTitle>
+              <p className="text-sm text-muted-foreground">
+                {editingProduct ? "Update product information" : "Fill in the details to create a new product"}
+              </p>
             </DialogHeader>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Basic Information */}
+              <div className="space-y-4">
+                <h3 className="text-sm font-semibold text-primary border-b pb-2">📝 Basic Information</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="name" className="text-sm font-medium">
+                      Product Name <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      id="name"
+                      value={formData.name}
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value, slug: generateSlug(e.target.value) });
+                      }}
+                      placeholder="e.g., Organic Coconut Oil"
+                      required
+                      className="border-primary/20 focus:border-primary"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="slug" className="text-sm font-medium">
+                      URL Slug <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      id="slug"
+                      value={formData.slug}
+                      onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
+                      placeholder="organic-coconut-oil"
+                      required
+                      className="border-primary/20 focus:border-primary"
+                    />
+                  </div>
+                </div>
+
                 <div className="space-y-2">
-                  <Label htmlFor="name">Product Name *</Label>
-                  <Input
-                    id="name"
-                    value={formData.name}
-                    onChange={(e) => {
-                      setFormData({ ...formData, name: e.target.value, slug: generateSlug(e.target.value) });
-                    }}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="slug">Slug *</Label>
-                  <Input
-                    id="slug"
-                    value={formData.slug}
-                    onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
-                    required
+                  <Label htmlFor="description" className="text-sm font-medium">Description</Label>
+                  <Textarea
+                    id="description"
+                    value={formData.description}
+                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                    rows={3}
+                    placeholder="Describe your product..."
+                    className="border-primary/20 focus:border-primary resize-none"
                   />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
-                <Textarea
-                  id="description"
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  rows={3}
-                />
-              </div>
-
-              <div className="grid grid-cols-3 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="price">Price ($) *</Label>
-                  <Input
-                    id="price"
-                    type="number"
-                    step="0.01"
-                    value={formData.price}
-                    onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                    required
-                  />
+              {/* Pricing & Inventory */}
+              <div className="space-y-4">
+                <h3 className="text-sm font-semibold text-primary border-b pb-2">💰 Pricing & Inventory</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="price" className="text-sm font-medium">
+                      Price (₹) <span className="text-destructive">*</span>
+                    </Label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₹</span>
+                      <Input
+                        id="price"
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        value={formData.price}
+                        onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                        placeholder="0.00"
+                        required
+                        className="pl-8 border-primary/20 focus:border-primary"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="stock" className="text-sm font-medium">
+                      Stock Quantity <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      id="stock"
+                      type="number"
+                      min="0"
+                      value={formData.stock}
+                      onChange={(e) => setFormData({ ...formData, stock: e.target.value })}
+                      placeholder="0"
+                      required
+                      className="border-primary/20 focus:border-primary"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="size" className="text-sm font-medium">Package Size</Label>
+                    <Input
+                      id="size"
+                      value={formData.size}
+                      onChange={(e) => setFormData({ ...formData, size: e.target.value })}
+                      placeholder="e.g., 500ml, 1kg"
+                      className="border-primary/20 focus:border-primary"
+                    />
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="stock">Stock *</Label>
-                  <Input
-                    id="stock"
-                    type="number"
-                    value={formData.stock}
-                    onChange={(e) => setFormData({ ...formData, stock: e.target.value })}
-                    required
-                  />
+              </div>
+
+              {/* Category & Farm */}
+              <div className="space-y-4">
+                <h3 className="text-sm font-semibold text-primary border-b pb-2">🏷️ Classification</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="category" className="text-sm font-medium">Category</Label>
+                    <Input
+                      id="category"
+                      value={formData.category}
+                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                      placeholder="e.g., Coconut Oil, Coconut Water"
+                      className="border-primary/20 focus:border-primary"
+                    />
+                    <p className="text-xs text-muted-foreground">Product category for filtering</p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="farm" className="text-sm font-medium">Associated Farm</Label>
+                    <Select
+                      value={formData.farm_id}
+                      onValueChange={(value) => setFormData({ ...formData, farm_id: value === "none" ? "" : value })}
+                    >
+                      <SelectTrigger className="border-primary/20 focus:border-primary">
+                        <SelectValue placeholder="Select a farm (optional)" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="none">
+                          <span className="text-muted-foreground">No Farm</span>
+                        </SelectItem>
+                        {farms.map((farm) => (
+                          <SelectItem key={farm.id} value={farm.id}>
+                            🌴 {farm.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-muted-foreground">Link product to a specific farm</p>
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="size">Size</Label>
-                  <Input
-                    id="size"
-                    value={formData.size}
-                    onChange={(e) => setFormData({ ...formData, size: e.target.value })}
-                    placeholder="e.g., 500ml"
-                  />
+              </div>
+
+              {/* Product Image */}
+              <div className="space-y-4">
+                <h3 className="text-sm font-semibold text-primary border-b pb-2">🖼️ Product Image</h3>
+                <div className="space-y-3">
+                  <Label htmlFor="image" className="text-sm font-medium">Upload Image</Label>
+                  <div className="flex items-center gap-4">
+                    <div className="flex-1">
+                      <Input
+                        id="image"
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => setImageFile(e.target.files?.[0] || null)}
+                        className="border-primary/20 focus:border-primary cursor-pointer"
+                      />
+                    </div>
+                    {formData.image_url && (
+                      <div className="relative group">
+                        <img 
+                          src={formData.image_url} 
+                          alt="Preview" 
+                          className="h-16 w-16 object-cover rounded-lg border-2 border-primary/20 shadow-sm"
+                        />
+                        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                          <span className="text-white text-xs">Current</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {imageFile ? `Selected: ${imageFile.name}` : "Upload a new image or keep the existing one"}
+                  </p>
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="category">Category</Label>
-                <Input
-                  id="category"
-                  value={formData.category}
-                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  placeholder="e.g., Coconut Oil"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="farm">Farm (Optional)</Label>
-                <Select
-                  value={formData.farm_id}
-                  onValueChange={(value) => setFormData({ ...formData, farm_id: value })}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a farm" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="none">No Farm</SelectItem>
-                    {farms.map((farm) => (
-                      <SelectItem key={farm.id} value={farm.id}>
-                        {farm.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <p className="text-xs text-muted-foreground">
-                  Link this product to a specific farm
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="image">Product Image</Label>
-                <div className="flex gap-2">
-                  <Input
-                    id="image"
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-                  />
-                  {formData.image_url && (
-                    <img src={formData.image_url} alt="Preview" className="h-10 w-10 object-cover rounded" />
-                  )}
+              {/* Status Options */}
+              <div className="space-y-4">
+                <h3 className="text-sm font-semibold text-primary border-b pb-2">⚙️ Status & Visibility</h3>
+                <div className="flex items-center gap-6">
+                  <label className="flex items-center gap-3 cursor-pointer group">
+                    <div className="relative">
+                      <input
+                        type="checkbox"
+                        checked={formData.featured}
+                        onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
+                        className="peer sr-only"
+                      />
+                      <div className="w-11 h-6 bg-muted rounded-full peer-checked:bg-primary transition-colors"></div>
+                      <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+                    </div>
+                    <span className="text-sm font-medium group-hover:text-primary transition-colors">
+                      ⭐ Featured Product
+                    </span>
+                  </label>
+                  <label className="flex items-center gap-3 cursor-pointer group">
+                    <div className="relative">
+                      <input
+                        type="checkbox"
+                        checked={formData.active}
+                        onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
+                        className="peer sr-only"
+                      />
+                      <div className="w-11 h-6 bg-muted rounded-full peer-checked:bg-success transition-colors"></div>
+                      <div className="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+                    </div>
+                    <span className="text-sm font-medium group-hover:text-success transition-colors">
+                      ✓ Active
+                    </span>
+                  </label>
                 </div>
-                <p className="text-xs text-muted-foreground">
-                  Upload a new image or keep the existing one
-                </p>
               </div>
 
-              <div className="flex items-center gap-4">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={formData.featured}
-                    onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
-                    className="rounded"
-                  />
-                  <span className="text-sm">Featured Product</span>
-                </label>
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={formData.active}
-                    onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
-                    className="rounded"
-                  />
-                  <span className="text-sm">Active</span>
-                </label>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-4">
+              {/* Action Buttons */}
+              <div className="flex justify-end gap-3 pt-6 border-t">
                 <Button
                   type="button"
                   variant="outline"
