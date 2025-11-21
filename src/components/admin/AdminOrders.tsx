@@ -32,8 +32,9 @@ export function AdminOrders() {
     try {
       const data = await getAllOrders();
       setOrders(data);
-    } catch (error) {
-      toast.error("Failed to load orders");
+    } catch (error: any) {
+      console.error("Error loading orders:", error);
+      toast.error(error?.message || "Failed to load orders");
     } finally {
       setLoading(false);
     }
@@ -42,10 +43,11 @@ export function AdminOrders() {
   const handleStatusChange = async (orderId: string, status: OrderStatus) => {
     try {
       await updateOrderStatus(orderId, status);
-      toast.success("Order status updated");
+      toast.success("Order status updated successfully");
       loadOrders();
-    } catch (error) {
-      toast.error("Failed to update order status");
+    } catch (error: any) {
+      console.error("Error updating order status:", error);
+      toast.error(error?.message || "Failed to update order status");
     }
   };
 

@@ -31,8 +31,9 @@ export function AdminUsers() {
     try {
       const data = await getAllUsers();
       setUsers(data);
-    } catch (error) {
-      toast.error("Failed to load users");
+    } catch (error: any) {
+      console.error("Error loading users:", error);
+      toast.error(error?.message || "Failed to load users");
     } finally {
       setLoading(false);
     }
@@ -41,10 +42,11 @@ export function AdminUsers() {
   const handleRoleChange = async (userId: string, role: UserRole) => {
     try {
       await updateUserRole(userId, role);
-      toast.success("User role updated");
+      toast.success("User role updated successfully");
       loadUsers();
-    } catch (error) {
-      toast.error("Failed to update user role");
+    } catch (error: any) {
+      console.error("Error updating user role:", error);
+      toast.error(error?.message || "Failed to update user role");
     }
   };
 

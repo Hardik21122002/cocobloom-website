@@ -49,8 +49,9 @@ export function AdminHeroSlides() {
     try {
       const data = await getHeroSlides(false);
       setSlides(data);
-    } catch (error) {
-      toast.error("Failed to load hero slides");
+    } catch (error: any) {
+      console.error("Error loading hero slides:", error);
+      toast.error(error?.message || "Failed to load hero slides");
     } finally {
       setLoading(false);
     }
@@ -85,7 +86,8 @@ export function AdminHeroSlides() {
       resetForm();
       loadSlides();
     } catch (error: any) {
-      toast.error(error.message || "Failed to save hero slide");
+      console.error("Error saving hero slide:", error);
+      toast.error(error?.message || "Failed to save hero slide");
     } finally {
       setUploading(false);
     }
@@ -112,8 +114,9 @@ export function AdminHeroSlides() {
       await deleteHeroSlide(id);
       toast.success("Hero slide deleted successfully");
       loadSlides();
-    } catch (error) {
-      toast.error("Failed to delete hero slide");
+    } catch (error: any) {
+      console.error("Error deleting hero slide:", error);
+      toast.error(error?.message || "Failed to delete hero slide");
     }
   };
 

@@ -53,8 +53,9 @@ export function AdminProducts() {
     try {
       const data = await getProducts({});
       setProducts(data);
-    } catch (error) {
-      toast.error("Failed to load products");
+    } catch (error: any) {
+      console.error("Error loading products:", error);
+      toast.error(error?.message || "Failed to load products");
     } finally {
       setLoading(false);
     }
@@ -95,7 +96,8 @@ export function AdminProducts() {
       resetForm();
       loadProducts();
     } catch (error: any) {
-      toast.error(error.message || "Failed to save product");
+      console.error("Error saving product:", error);
+      toast.error(error?.message || "Failed to save product");
     } finally {
       setUploading(false);
     }
@@ -125,8 +127,9 @@ export function AdminProducts() {
       await deleteProduct(id);
       toast.success("Product deleted successfully");
       loadProducts();
-    } catch (error) {
-      toast.error("Failed to delete product");
+    } catch (error: any) {
+      console.error("Error deleting product:", error);
+      toast.error(error?.message || "Failed to delete product");
     }
   };
 

@@ -26,8 +26,9 @@ export function AdminNewsletter() {
     try {
       const data = await getAllNewsletterSubscribers();
       setSubscribers(data);
-    } catch (error) {
-      toast.error("Failed to load newsletter subscribers");
+    } catch (error: any) {
+      console.error("Error loading newsletter subscribers:", error);
+      toast.error(error?.message || "Failed to load newsletter subscribers");
     } finally {
       setLoading(false);
     }
@@ -40,8 +41,9 @@ export function AdminNewsletter() {
       await deleteNewsletterSubscriber(id);
       toast.success("Subscriber deleted successfully");
       loadSubscribers();
-    } catch (error) {
-      toast.error("Failed to delete subscriber");
+    } catch (error: any) {
+      console.error("Error deleting subscriber:", error);
+      toast.error(error?.message || "Failed to delete subscriber");
     }
   };
 

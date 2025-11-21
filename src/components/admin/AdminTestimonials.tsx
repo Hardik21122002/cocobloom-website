@@ -46,8 +46,9 @@ export function AdminTestimonials() {
     try {
       const data = await getTestimonials(false);
       setTestimonials(data);
-    } catch (error) {
-      toast.error("Failed to load testimonials");
+    } catch (error: any) {
+      console.error("Error loading testimonials:", error);
+      toast.error(error?.message || "Failed to load testimonials");
     } finally {
       setLoading(false);
     }
@@ -69,7 +70,8 @@ export function AdminTestimonials() {
       resetForm();
       loadTestimonials();
     } catch (error: any) {
-      toast.error(error.message || "Failed to save testimonial");
+      console.error("Error saving testimonial:", error);
+      toast.error(error?.message || "Failed to save testimonial");
     }
   };
 
@@ -93,8 +95,9 @@ export function AdminTestimonials() {
       await deleteTestimonial(id);
       toast.success("Testimonial deleted successfully");
       loadTestimonials();
-    } catch (error) {
-      toast.error("Failed to delete testimonial");
+    } catch (error: any) {
+      console.error("Error deleting testimonial:", error);
+      toast.error(error?.message || "Failed to delete testimonial");
     }
   };
 
