@@ -8,21 +8,15 @@ import { getSiteSettings, updateSiteSetting } from "@/db/api";
 
 export function AdminSettings() {
   const [loading, setLoading] = useState(true);
-  const [contactInfo, setContactInfo] = useState({
-    phone: "",
-    email: "",
-    address: "",
-  });
-  const [socialMedia, setSocialMedia] = useState({
-    facebook: "",
-    instagram: "",
-    twitter: "",
-    youtube: "",
-  });
-  const [businessHours, setBusinessHours] = useState({
-    monday_friday: "",
-    saturday: "",
-    sunday: "",
+  const [saving, setSaving] = useState(false);
+  const [settings, setSettings] = useState({
+    site_name: "CocoBloom",
+    contact_phone: "+91 1234567890",
+    contact_email: "info@cocobloom.com",
+    contact_address: "123 Coconut Lane, Kerala, India",
+    facebook_url: "https://facebook.com/cocobloom",
+    instagram_url: "https://instagram.com/cocobloom",
+    twitter_url: "https://twitter.com/cocobloom",
   });
 
   useEffect(() => {
@@ -30,55 +24,70 @@ export function AdminSettings() {
   }, []);
 
   const loadSettings = async () => {
+    console.log("📥 Loading settings...");
     try {
-      const settings = await getSiteSettings();
+      const data = await getSiteSettings();
+      console.log("✅ Loaded settings:", data);
       
-      settings.forEach((setting) => {
-        if (setting.key === 'contact_info') {
-          setContactInfo(setting.value as any);
-        } else if (setting.key === 'social_media') {
-          setSocialMedia(setting.value as any);
-        } else if (setting.key === 'business_hours') {
-          setBusinessHours(setting.value as any);
-        }
+      const settingsMap: Record<string, string> = {};
+      data.forEach((setting) => {
+        // Handle JSONB values - they might be strings or objects
+        const value = typeof setting.value === 'string' 
+          ? setting.value 
+          : JSON.stringify(setting.value).replace(/^"|"$/g, '');
+        settingsMap[setting.key] = value;
       });
+      
+      setSettings((prev) => ({ ...prev, ...settingsMap }));
+      console.log("✅ Settings state updated:", settingsMap);
     } catch (error) {
+      console.error("❌ Error loading settings:", error);
       toast.error("Failed to load settings");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleSaveContactInfo = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleUpdateSetting = async (key: string, value: string) => {
+    setSaving(true);
+    console.log(`📤 Updating setting: ${key} = ${value}`);
     try {
-      await updateSiteSetting('contact_info', contactInfo);
-      toast.success("Contact information updated successfully");
+      // Store as JSON string
+      await updateSiteSetting(key, JSON.parse(`"${value}"`));
+      console.log(`✅ Setting ${key} updated successfully`);
+      toast.success(`${key.replace(/_/g, ' ')} updated successfully`);
+      
+      // Reload settings to verify
+      await loadSettings();
     } catch (error: any) {
-      console.error("Error updating contact info:", error);
-      toast.error(error?.message || "Failed to update contact information");
+      console.error(`❌ Error updating ${key}:`, error);
+      toast.error(error?.message || `Failed to update ${key.replace(/_/g, ' ')}`);
+    } finally {
+      setSaving(false);
     }
   };
 
-  const handleSaveSocialMedia = async (e: React.FormEvent) => {
+  const handleSaveAll = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSaving(true);
+    console.log("📤 Saving all settings...", settings);
+    
     try {
-      await updateSiteSetting('social_media', socialMedia);
-      toast.success("Social media links updated successfully");
+      // Update each setting individually
+      for (const [key, value] of Object.entries(settings)) {
+        await updateSiteSetting(key, JSON.parse(`"${value}"`));
+      }
+      
+      console.log("✅ All settings saved successfully");
+      toast.success("All settings updated successfully! Refresh the page to see changes.");
+      
+      // Reload settings to verify
+      await loadSettings();
     } catch (error: any) {
-      console.error("Error updating social media:", error);
-      toast.error(error?.message || "Failed to update social media links");
-    }
-  };
-
-  const handleSaveBusinessHours = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      await updateSiteSetting('business_hours', businessHours);
-      toast.success("Business hours updated successfully");
-    } catch (error: any) {
-      console.error("Error updating business hours:", error);
-      toast.error(error?.message || "Failed to update business hours");
+      console.error("❌ Error saving settings:", error);
+      toast.error(error?.message || "Failed to save settings");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -91,156 +100,121 @@ export function AdminSettings() {
       <Card className="border-none shadow-glow glass-card relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/5 to-transparent rounded-full blur-3xl" />
         <CardHeader className="relative z-10">
-          <CardTitle className="gradient-text text-2xl mb-1">Contact Information</CardTitle>
-          <p className="text-sm text-muted-foreground">Update your business contact details</p>
+          <CardTitle className="gradient-text text-2xl mb-1">🌐 Site Settings</CardTitle>
+          <p className="text-sm text-muted-foreground">Update your website name and branding</p>
         </CardHeader>
         <CardContent className="relative z-10">
-          <form onSubmit={handleSaveContactInfo} className="space-y-4">
+          <form onSubmit={handleSaveAll} className="space-y-6">
+            {/* Site Name */}
             <div className="space-y-2">
-              <Label htmlFor="phone">Phone Number</Label>
+              <Label htmlFor="site_name" className="text-base font-semibold">Website Name</Label>
               <Input
-                id="phone"
-                value={contactInfo.phone}
-                onChange={(e) => setContactInfo({ ...contactInfo, phone: e.target.value })}
-                placeholder="+1 (234) 567-890"
-                className="border-primary/20 focus:border-primary/50 transition-colors"
+                id="site_name"
+                value={settings.site_name}
+                onChange={(e) => setSettings({ ...settings, site_name: e.target.value })}
+                placeholder="CocoBloom"
+                className="border-primary/20 focus:border-primary/50 transition-colors text-lg"
               />
+              <p className="text-xs text-muted-foreground">This name appears in the header, footer, and page titles</p>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email Address</Label>
-              <Input
-                id="email"
-                type="email"
-                value={contactInfo.email}
-                onChange={(e) => setContactInfo({ ...contactInfo, email: e.target.value })}
-                placeholder="info@example.com"
-                className="border-primary/20 focus:border-primary/50 transition-colors"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="address">Physical Address</Label>
-              <Input
-                id="address"
-                value={contactInfo.address}
-                onChange={(e) => setContactInfo({ ...contactInfo, address: e.target.value })}
-                placeholder="123 Main Street, City, Country"
-                className="border-primary/20 focus:border-primary/50 transition-colors"
-              />
-            </div>
-            <Button 
-              type="submit" 
-              className="gradient-primary border-none shadow-glow hover:shadow-primary/50 hover:scale-105 transition-all duration-300"
-            >
-              💾 Save Contact Information
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
 
-      <Card className="border-none shadow-glow glass-card relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-secondary/5 to-transparent rounded-full blur-3xl" />
-        <CardHeader className="relative z-10">
-          <CardTitle className="gradient-text text-2xl mb-1">Social Media Links</CardTitle>
-          <p className="text-sm text-muted-foreground">Connect your social media profiles</p>
-        </CardHeader>
-        <CardContent className="relative z-10">
-          <form onSubmit={handleSaveSocialMedia} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="facebook">Facebook URL</Label>
-                <Input
-                  id="facebook"
-                  value={socialMedia.facebook}
-                  onChange={(e) => setSocialMedia({ ...socialMedia, facebook: e.target.value })}
-                  placeholder="https://facebook.com/yourpage"
-                  className="border-secondary/20 focus:border-secondary/50 transition-colors"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="instagram">Instagram URL</Label>
-                <Input
-                  id="instagram"
-                  value={socialMedia.instagram}
-                  onChange={(e) => setSocialMedia({ ...socialMedia, instagram: e.target.value })}
-                  placeholder="https://instagram.com/yourpage"
-                  className="border-secondary/20 focus:border-secondary/50 transition-colors"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="twitter">Twitter URL</Label>
-                <Input
-                  id="twitter"
-                  value={socialMedia.twitter}
-                  onChange={(e) => setSocialMedia({ ...socialMedia, twitter: e.target.value })}
-                  placeholder="https://twitter.com/yourpage"
-                  className="border-secondary/20 focus:border-secondary/50 transition-colors"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="youtube">YouTube URL</Label>
-                <Input
-                  id="youtube"
-                  value={socialMedia.youtube}
-                  onChange={(e) => setSocialMedia({ ...socialMedia, youtube: e.target.value })}
-                  placeholder="https://youtube.com/yourchannel"
-                  className="border-secondary/20 focus:border-secondary/50 transition-colors"
-                />
+            <div className="border-t pt-6">
+              <h3 className="text-lg font-semibold mb-4 gradient-text">📞 Contact Information</h3>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="contact_phone">Phone Number</Label>
+                  <Input
+                    id="contact_phone"
+                    value={settings.contact_phone}
+                    onChange={(e) => setSettings({ ...settings, contact_phone: e.target.value })}
+                    placeholder="+91 1234567890"
+                    className="border-primary/20 focus:border-primary/50 transition-colors"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="contact_email">Email Address</Label>
+                  <Input
+                    id="contact_email"
+                    type="email"
+                    value={settings.contact_email}
+                    onChange={(e) => setSettings({ ...settings, contact_email: e.target.value })}
+                    placeholder="info@cocobloom.com"
+                    className="border-primary/20 focus:border-primary/50 transition-colors"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="contact_address">Physical Address</Label>
+                  <Input
+                    id="contact_address"
+                    value={settings.contact_address}
+                    onChange={(e) => setSettings({ ...settings, contact_address: e.target.value })}
+                    placeholder="123 Coconut Lane, Kerala, India"
+                    className="border-primary/20 focus:border-primary/50 transition-colors"
+                  />
+                </div>
               </div>
             </div>
-            <Button 
-              type="submit" 
-              className="gradient-secondary border-none shadow-glow hover:shadow-secondary/50 hover:scale-105 transition-all duration-300"
-            >
-              🔗 Save Social Media Links
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
 
-      <Card className="border-none shadow-glow glass-card relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-success/5 to-transparent rounded-full blur-3xl" />
-        <CardHeader className="relative z-10">
-          <CardTitle className="gradient-text text-2xl mb-1">Business Hours</CardTitle>
-          <p className="text-sm text-muted-foreground">Set your operating hours</p>
-        </CardHeader>
-        <CardContent className="relative z-10">
-          <form onSubmit={handleSaveBusinessHours} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="monday_friday">Monday - Friday</Label>
-              <Input
-                id="monday_friday"
-                value={businessHours.monday_friday}
-                onChange={(e) => setBusinessHours({ ...businessHours, monday_friday: e.target.value })}
-                placeholder="9:00 AM - 6:00 PM"
-                className="border-success/20 focus:border-success/50 transition-colors"
-              />
+            <div className="border-t pt-6">
+              <h3 className="text-lg font-semibold mb-4 gradient-text-secondary">🔗 Social Media Links</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="facebook_url">Facebook URL</Label>
+                  <Input
+                    id="facebook_url"
+                    value={settings.facebook_url}
+                    onChange={(e) => setSettings({ ...settings, facebook_url: e.target.value })}
+                    placeholder="https://facebook.com/cocobloom"
+                    className="border-secondary/20 focus:border-secondary/50 transition-colors"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="instagram_url">Instagram URL</Label>
+                  <Input
+                    id="instagram_url"
+                    value={settings.instagram_url}
+                    onChange={(e) => setSettings({ ...settings, instagram_url: e.target.value })}
+                    placeholder="https://instagram.com/cocobloom"
+                    className="border-secondary/20 focus:border-secondary/50 transition-colors"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="twitter_url">Twitter URL</Label>
+                  <Input
+                    id="twitter_url"
+                    value={settings.twitter_url}
+                    onChange={(e) => setSettings({ ...settings, twitter_url: e.target.value })}
+                    placeholder="https://twitter.com/cocobloom"
+                    className="border-secondary/20 focus:border-secondary/50 transition-colors"
+                  />
+                </div>
+              </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="saturday">Saturday</Label>
-              <Input
-                id="saturday"
-                value={businessHours.saturday}
-                onChange={(e) => setBusinessHours({ ...businessHours, saturday: e.target.value })}
-                placeholder="10:00 AM - 4:00 PM"
-                className="border-success/20 focus:border-success/50 transition-colors"
-              />
+
+            <div className="flex gap-4 pt-4">
+              <Button 
+                type="submit" 
+                disabled={saving}
+                className="gradient-primary border-none shadow-glow hover:shadow-primary/50 hover:scale-105 transition-all duration-300 flex-1"
+              >
+                {saving ? "💾 Saving..." : "💾 Save All Settings"}
+              </Button>
+              <Button 
+                type="button"
+                variant="outline"
+                onClick={loadSettings}
+                disabled={saving}
+                className="border-primary/20 hover:border-primary/50"
+              >
+                🔄 Reload
+              </Button>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="sunday">Sunday</Label>
-              <Input
-                id="sunday"
-                value={businessHours.sunday}
-                onChange={(e) => setBusinessHours({ ...businessHours, sunday: e.target.value })}
-                placeholder="Closed"
-                className="border-success/20 focus:border-success/50 transition-colors"
-              />
+            
+            <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 mt-4">
+              <p className="text-sm text-muted-foreground">
+                💡 <strong>Tip:</strong> After saving settings, refresh the page to see changes in the header and footer.
+              </p>
             </div>
-            <Button 
-              type="submit" 
-              className="bg-gradient-to-r from-success to-success/80 text-white border-none shadow-glow hover:shadow-success/50 hover:scale-105 transition-all duration-300"
-            >
-              ⏰ Save Business Hours
-            </Button>
           </form>
         </CardContent>
       </Card>

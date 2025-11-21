@@ -12,8 +12,8 @@ import { getSiteSettings } from "@/db/api";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [settings, setSettings] = useState({
-    site_name: "Thenga Coco",
-    contact_email: "info@thengacoco.com",
+    site_name: "CocoBloom",
+    contact_email: "info@cocobloom.com",
     contact_phone: "+91 1234567890",
   });
   const location = useLocation();

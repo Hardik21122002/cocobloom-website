@@ -11,8 +11,8 @@ const Footer = () => {
   const [email, setEmail] = useState("");
   const [subscribing, setSubscribing] = useState(false);
   const [settings, setSettings] = useState({
-    site_name: "Thenga Coco",
-    contact_email: "info@thengacoco.com",
+    site_name: "CocoBloom",
+    contact_email: "info@cocobloom.com",
     contact_phone: "+91 1234567890",
     contact_address: "123 Coconut Lane, Kerala, India",
     facebook_url: "https://facebook.com",
