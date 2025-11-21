@@ -976,11 +976,12 @@ export const getBlogs = async (filters?: {
   status?: string;
   author_id?: string;
   limit?: number;
+  offset?: number;
 }): Promise<Blog[]> => {
   let query = supabase
     .from("blogs")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("published_at", { ascending: false });
 
   if (filters?.status) {
     query = query.eq("status", filters.status);
@@ -994,10 +995,36 @@ export const getBlogs = async (filters?: {
     query = query.limit(filters.limit);
   }
 
+  if (filters?.offset) {
+    query = query.range(filters.offset, filters.offset + (filters.limit || 10) - 1);
+  }
+
   const { data, error } = await query;
 
   if (error) throw error;
   return Array.isArray(data) ? data : [];
+};
+
+export const getBlogsCount = async (filters?: {
+  status?: string;
+  author_id?: string;
+}): Promise<number> => {
+  let query = supabase
+    .from("blogs")
+    .select("*", { count: "exact", head: true });
+
+  if (filters?.status) {
+    query = query.eq("status", filters.status);
+  }
+
+  if (filters?.author_id) {
+    query = query.eq("author_id", filters.author_id);
+  }
+
+  const { count, error } = await query;
+
+  if (error) throw error;
+  return count || 0;
 };
 
 export const getBlogBySlug = async (slug: string): Promise<Blog | null> => {

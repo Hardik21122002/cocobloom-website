@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { getBlogs } from "@/db/api";
+import { getBlogs, getBlogsCount } from "@/db/api";
 import type { Blog } from "@/types/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -9,26 +9,46 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { BookOpen, Calendar, ArrowRight, Eye } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import Pagination from "@/components/common/Pagination";
+
+const POSTS_PER_PAGE = 9;
 
 export default function Blog() {
   const [posts, setPosts] = useState<Blog[]>([]);
   const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPosts, setTotalPosts] = useState(0);
 
   useEffect(() => {
     loadPosts();
-  }, []);
+  }, [currentPage]);
 
   const loadPosts = async () => {
     try {
       setLoading(true);
-      const data = await getBlogs({ status: 'published' });
+      const [data, count] = await Promise.all([
+        getBlogs({ 
+          status: 'published',
+          limit: POSTS_PER_PAGE,
+          offset: (currentPage - 1) * POSTS_PER_PAGE
+        }),
+        getBlogsCount({ status: 'published' })
+      ]);
       setPosts(data);
+      setTotalPosts(count);
     } catch (error) {
       console.error("Error loading blog posts:", error);
       toast.error("Failed to load blog posts");
     } finally {
       setLoading(false);
     }
+  };
+
+  const totalPages = Math.ceil(totalPosts / POSTS_PER_PAGE);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -188,6 +208,17 @@ export default function Blog() {
                       </CardContent>
                     </Card>
                   ))}
+                </div>
+              )}
+
+              {/* Pagination */}
+              {!loading && totalPages > 1 && (
+                <div className="mt-12">
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={handlePageChange}
+                  />
                 </div>
               )}
             </>

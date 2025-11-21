@@ -1,8 +1,10 @@
+import { useState, useEffect } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router";
 import { HelpCircle, Package, Truck, CreditCard, RefreshCw, Shield, MessageCircle } from "lucide-react";
+import { getSiteSetting } from "@/db/api";
 
 const faqs = [
   {
@@ -140,6 +142,23 @@ const faqs = [
 ];
 
 export default function FAQ() {
+  const [contactEmail, setContactEmail] = useState("info@cocobloom.com");
+
+  useEffect(() => {
+    loadContactEmail();
+  }, []);
+
+  const loadContactEmail = async () => {
+    try {
+      const settings = await getSiteSetting("contact_info");
+      if (settings?.value?.email) {
+        setContactEmail(settings.value.email);
+      }
+    } catch (error) {
+      console.error("Error loading contact email:", error);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-background via-muted/10 to-background">
       {/* Hero Section */}
@@ -218,7 +237,7 @@ export default function FAQ() {
                     Contact Support
                   </Button>
                 </Link>
-                <a href="mailto:info@cocobloom.com">
+                <a href={`mailto:${contactEmail}`}>
                   <Button size="lg" variant="outline" className="w-full xl:w-auto">
                     Email Us
                   </Button>

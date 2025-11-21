@@ -122,68 +122,74 @@ export default function Farms() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
               {farms.map((farm) => (
-                <Card key={farm.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 group">
-                  <div className="relative h-48 overflow-hidden bg-muted">
+                <Card key={farm.id} className="overflow-hidden hover:shadow-2xl transition-all duration-300 group border-none shadow-soft">
+                  <div className="relative h-56 overflow-hidden bg-gradient-to-br from-primary/10 to-secondary/10">
                     {farm.cover_image_url || farm.image_url ? (
                       <img
                         src={farm.cover_image_url || farm.image_url || ""}
                         alt={farm.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
-                        <Leaf className="w-16 h-16 text-primary/40" />
+                      <div className="w-full h-full flex items-center justify-center">
+                        <Leaf className="w-20 h-20 text-primary/30" />
                       </div>
                     )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     {farm.featured && (
-                      <Badge className="absolute top-4 right-4 bg-secondary text-secondary-foreground">
+                      <Badge className="absolute top-4 right-4 bg-secondary text-secondary-foreground shadow-lg">
                         <CheckCircle className="w-3 h-3 mr-1" />
                         Featured
                       </Badge>
                     )}
                     {farm.certifications && farm.certifications.length > 0 && (
-                      <Badge className="absolute top-4 left-4 bg-success text-white">
-                        <CheckCircle className="w-3 h-3 mr-1" />
+                      <Badge className="absolute top-4 left-4 bg-green-600 text-white shadow-lg">
+                        <Award className="w-3 h-3 mr-1" />
                         Certified
                       </Badge>
                     )}
                   </div>
-                  <CardHeader>
-                    <CardTitle className="text-xl">{farm.name}</CardTitle>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-xl group-hover:text-primary transition-colors">
+                      {farm.name}
+                    </CardTitle>
                     {farm.location && (
-                      <CardDescription className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4" />
-                        {farm.location}{farm.country ? `, ${farm.country}` : ""}
+                      <CardDescription className="flex items-center gap-1 text-sm">
+                        <MapPin className="w-4 h-4 flex-shrink-0" />
+                        <span className="line-clamp-1">
+                          {farm.location}{farm.country ? `, ${farm.country}` : ""}
+                        </span>
                       </CardDescription>
                     )}
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-sm text-muted-foreground line-clamp-3">
+                    <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                       {farm.description || "Fresh coconuts directly from the farm"}
                     </p>
 
-                    <div className="pt-4 border-t space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Min. order:</span>
-                        <span className="font-semibold">{farm.minimum_order_kg} kg</span>
+                    <div className="pt-3 border-t space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-muted-foreground">Min. Order</span>
+                        <span className="font-semibold text-primary">{farm.minimum_order_kg} kg</span>
                       </div>
-                      <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Price per kg:</span>
-                        <span className="font-semibold">{formatPrice(farm.price_per_kg)}</span>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-muted-foreground">Price per kg</span>
+                        <span className="font-bold text-lg">{formatPrice(farm.price_per_kg)}</span>
                       </div>
                       {farm.certifications && farm.certifications.length > 0 && (
-                        <div className="flex items-center gap-2 text-sm text-success">
-                          <CheckCircle className="w-4 h-4" />
-                          <span>{farm.certifications[0]}</span>
+                        <div className="flex items-center gap-2 text-sm text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/30 px-3 py-2 rounded-lg">
+                          <CheckCircle className="w-4 h-4 flex-shrink-0" />
+                          <span className="font-medium">{farm.certifications[0]}</span>
                         </div>
                       )}
                     </div>
 
-                    <Link to={`/farms/${farm.slug}`}>
-                      <Button className="w-full" size="lg">
-                        View Farm & Products
+                    <Link to={`/farms/${farm.slug}`} className="block">
+                      <Button className="w-full group/btn shadow-md hover:shadow-lg transition-all" size="lg">
+                        <span>View Farm Details</span>
+                        <Leaf className="w-4 h-4 ml-2 group-hover/btn:rotate-12 transition-transform" />
                       </Button>
                     </Link>
                   </CardContent>
