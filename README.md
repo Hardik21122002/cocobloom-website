@@ -1,4 +1,4 @@
-# Thenga Coco - Premium Coconut Products E-commerce Platform
+# CocoFarms - Premium Coconut Products E-commerce Platform
 
 A modern, full-featured e-commerce website specializing in premium coconut-based products. Built with React, TypeScript, Tailwind CSS, and Supabase.
 

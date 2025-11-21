@@ -62,9 +62,9 @@ const Header = () => {
               </div>
               <div>
                 <span className="text-2xl font-bold gradient-text block leading-tight">
-                  Krishna's Grove
+                  CocoFarms
                 </span>
-                <span className="text-[10px] text-muted-foreground tracking-widest uppercase">Premium Organic Coconuts</span>
+                <span className="text-[10px] text-muted-foreground tracking-widest uppercase">Premium Coconut Products</span>
               </div>
             </Link>
 
@@ -153,8 +153,8 @@ const Header = () => {
                         <span className="text-primary-foreground font-bold text-2xl">🌴</span>
                       </div>
                       <div>
-                        <span className="text-lg font-bold gradient-text block">Krishna's Grove</span>
-                        <span className="text-[9px] text-muted-foreground">PREMIUM COCONUTS</span>
+                        <span className="text-lg font-bold gradient-text block">CocoFarms</span>
+                        <span className="text-[9px] text-muted-foreground">PREMIUM COCONUT PRODUCTS</span>
                       </div>
                     </div>
                     {navigation.map((item) => (

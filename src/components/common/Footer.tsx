@@ -172,7 +172,7 @@ const Footer = () => {
           <div className="container mx-auto px-4 py-6">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <p className="text-sm text-muted-foreground text-center md:text-left">
-                {currentYear} Krishna's Grove
+                {currentYear} CocoFarms
               </p>
               <div className="flex flex-wrap justify-center gap-6 text-xs text-muted-foreground">
                 <Link to="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>
