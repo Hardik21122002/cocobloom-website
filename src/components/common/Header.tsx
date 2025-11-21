@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -7,15 +7,42 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useCart } from "@/hooks/useCart";
 import { ShoppingCart, User, Menu, Heart, LogOut, Phone, Mail } from "lucide-react";
 import routes from "../../routes";
+import { getSiteSettings } from "@/db/api";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [settings, setSettings] = useState({
+    site_name: "Thenga Coco",
+    contact_email: "info@thengacoco.com",
+    contact_phone: "+91 1234567890",
+  });
   const location = useLocation();
   const navigate = useNavigate();
   const { user, profile, signOut } = useAuth();
   const { getItemCount } = useCart();
   const navigation = routes.filter((route) => route.visible !== false);
   const cartItemCount = getItemCount();
+
+  useEffect(() => {
+    loadSettings();
+  }, []);
+
+  const loadSettings = async () => {
+    try {
+      const data = await getSiteSettings();
+      const settingsMap: Record<string, string> = {};
+      data.forEach((setting) => {
+        // Handle JSONB values - they might be strings or objects
+        const value = typeof setting.value === 'string' 
+          ? setting.value 
+          : JSON.stringify(setting.value).replace(/^"|"$/g, '');
+        settingsMap[setting.key] = value;
+      });
+      setSettings((prev) => ({ ...prev, ...settingsMap }));
+    } catch (error) {
+      console.error("Error loading header settings:", error);
+    }
+  };
 
   const handleSignOut = async () => {
     await signOut();
@@ -29,18 +56,18 @@ const Header = () => {
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center text-sm">
             <div className="flex items-center gap-6">
-              <a href="tel:+1234567890" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <a href={`tel:${settings.contact_phone}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
                 <Phone className="h-3.5 w-3.5" />
-                <span>+1 (234) 567-890</span>
+                <span>{settings.contact_phone}</span>
               </a>
-              <a href="mailto:info@krishnasgrove.com" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <a href={`mailto:${settings.contact_email}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
                 <Mail className="h-3.5 w-3.5" />
-                <span>info@krishnasgrove.com</span>
+                <span>{settings.contact_email}</span>
               </a>
             </div>
             <div className="flex items-center gap-4">
               <span className="text-xs opacity-90">🌿 100% Organic & Sustainable</span>
-              <span className="text-xs opacity-90">🚚 Free Shipping on Orders $50+</span>
+              <span className="text-xs opacity-90">🚚 Free Shipping on Orders ₹500+</span>
             </div>
           </div>
         </div>
@@ -54,7 +81,7 @@ const Header = () => {
             <Link to="/" className="flex items-center gap-3 group">
               <div className="relative">
                 <div className="w-14 h-14 gradient-animated rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-glow-primary transition-all duration-300 group-hover:scale-105">
-                  <span className="text-primary-foreground font-bold text-3xl">🌴</span>
+                  <span className="text-primary-foreground font-bold text-3xl">🥥</span>
                 </div>
                 <div className="absolute -bottom-1 -right-1 w-5 h-5 bg-success rounded-full border-2 border-background flex items-center justify-center">
                   <span className="text-[10px]">✓</span>
@@ -62,7 +89,7 @@ const Header = () => {
               </div>
               <div>
                 <span className="text-2xl font-bold gradient-text block leading-tight">
-                  CocoFarms
+                  {settings.site_name}
                 </span>
                 <span className="text-[10px] text-muted-foreground tracking-widest uppercase">Premium Coconut Products</span>
               </div>
