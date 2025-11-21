@@ -49,10 +49,10 @@ export default function Contact() {
                   <Phone className="h-8 w-8 text-primary-foreground" />
                 </div>
                 <h3 className="font-bold text-lg mb-2 gradient-text">Call Us</h3>
-                <a href="tel:+1234567890" className="text-muted-foreground hover:text-primary transition-colors">
-                  +1 (234) 567-890
+                <a href="tel:+919876543210" className="text-muted-foreground hover:text-primary transition-colors">
+                  +91 98765 43210
                 </a>
-                <p className="text-xs text-muted-foreground mt-2">Mon-Fri 9am-6pm</p>
+                <p className="text-xs text-muted-foreground mt-2">Mon-Fri 9am-6pm IST</p>
               </CardContent>
             </Card>
 
@@ -62,8 +62,8 @@ export default function Contact() {
                   <Mail className="h-8 w-8 text-secondary-foreground" />
                 </div>
                 <h3 className="font-bold text-lg mb-2 gradient-text-secondary">Email Us</h3>
-                <a href="mailto:info@krishnasgrove.com" className="text-muted-foreground hover:text-secondary transition-colors">
-                  info@krishnasgrove.com
+                <a href="mailto:info@cocobloom.com" className="text-muted-foreground hover:text-secondary transition-colors">
+                  info@cocobloom.com
                 </a>
                 <p className="text-xs text-muted-foreground mt-2">24/7 Support</p>
               </CardContent>
@@ -76,7 +76,7 @@ export default function Contact() {
                 </div>
                 <h3 className="font-bold text-lg mb-2 gradient-text">Visit Us</h3>
                 <p className="text-muted-foreground text-sm">
-                  123 Coconut Lane<br />Kerala, India
+                  Coconut Grove Estate<br />Kochi, Kerala 682001<br />India
                 </p>
               </CardContent>
             </Card>

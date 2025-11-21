@@ -14,7 +14,8 @@ import {
   MessageSquare,
   Settings,
   Tractor,
-  Tag
+  Tag,
+  FileText
 } from "lucide-react";
 import { AdminProducts } from "@/components/admin/AdminProducts";
 import { AdminOrders } from "@/components/admin/AdminOrders";
@@ -25,6 +26,7 @@ import { AdminSettings } from "@/components/admin/AdminSettings";
 import { AdminNewsletter } from "@/components/admin/AdminNewsletter";
 import { AdminFarms } from "@/components/admin/AdminFarms";
 import AdminCategories from "@/components/admin/AdminCategories";
+import AdminBlogs from "@/components/admin/AdminBlogs";
 import { formatPrice } from "@/lib/currency";
 
 export default function Admin() {
@@ -157,6 +159,13 @@ export default function Admin() {
               >
                 <Mail className="h-4 w-4" />
                 Newsletter
+              </TabsTrigger>
+              <TabsTrigger 
+                value="blogs" 
+                className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-primary data-[state=active]:to-secondary data-[state=active]:text-primary-foreground transition-all duration-300 hover:scale-105"
+              >
+                <FileText className="h-4 w-4" />
+                Blogs
               </TabsTrigger>
               <TabsTrigger 
                 value="settings" 
@@ -348,6 +357,10 @@ export default function Admin() {
 
           <TabsContent value="newsletter">
             <AdminNewsletter />
+          </TabsContent>
+
+          <TabsContent value="blogs">
+            <AdminBlogs />
           </TabsContent>
 
           <TabsContent value="settings">

@@ -193,6 +193,28 @@ export interface FarmOrderWithFarm extends FarmOrder {
   farm: Farm;
 }
 
+export interface Blog {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  content: string;
+  featured_image: string | null;
+  author_id: string | null;
+  status: 'draft' | 'published' | 'archived';
+  published_at: string | null;
+  views: number;
+  tags: string[] | null;
+  meta_title: string | null;
+  meta_description: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BlogWithAuthor extends Blog {
+  author: Profile | null;
+}
+
 export interface BlogPost {
   id: string;
   title: string;

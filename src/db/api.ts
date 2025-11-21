@@ -16,6 +16,8 @@ import type {
   FarmReviewWithProfile,
   FarmOrder,
   FarmOrderWithFarm,
+  Blog,
+  BlogWithAuthor,
   BlogPost,
   BlogPostWithAuthor,
   RecentlyViewedWithProduct,
@@ -966,5 +968,107 @@ export const deleteCategory = async (id: string): Promise<void> => {
     .delete()
     .eq("id", id);
   
+  if (error) throw error;
+};
+
+// Blog Management
+export const getBlogs = async (filters?: {
+  status?: string;
+  author_id?: string;
+  limit?: number;
+}): Promise<Blog[]> => {
+  let query = supabase
+    .from("blogs")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (filters?.status) {
+    query = query.eq("status", filters.status);
+  }
+
+  if (filters?.author_id) {
+    query = query.eq("author_id", filters.author_id);
+  }
+
+  if (filters?.limit) {
+    query = query.limit(filters.limit);
+  }
+
+  const { data, error } = await query;
+
+  if (error) throw error;
+  return Array.isArray(data) ? data : [];
+};
+
+export const getBlogBySlug = async (slug: string): Promise<Blog | null> => {
+  const { data, error } = await supabase
+    .from("blogs")
+    .select("*")
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};
+
+export const createBlog = async (blogData: {
+  title: string;
+  slug: string;
+  excerpt?: string;
+  content: string;
+  featured_image?: string;
+  author_id?: string;
+  status?: string;
+  tags?: string[];
+  meta_title?: string;
+  meta_description?: string;
+}): Promise<Blog> => {
+  const { data, error } = await supabase
+    .from("blogs")
+    .insert([blogData])
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+};
+
+export const updateBlog = async (
+  id: string,
+  blogData: Partial<{
+    title: string;
+    slug: string;
+    excerpt: string;
+    content: string;
+    featured_image: string;
+    status: string;
+    published_at: string;
+    tags: string[];
+    meta_title: string;
+    meta_description: string;
+  }>
+): Promise<void> => {
+  const { error } = await supabase
+    .from("blogs")
+    .update(blogData)
+    .eq("id", id);
+
+  if (error) throw error;
+};
+
+export const deleteBlog = async (id: string): Promise<void> => {
+  const { error } = await supabase
+    .from("blogs")
+    .delete()
+    .eq("id", id);
+
+  if (error) throw error;
+};
+
+export const incrementBlogViews = async (id: string): Promise<void> => {
+  const { error } = await supabase.rpc("increment_blog_views", {
+    blog_id: id,
+  });
+
   if (error) throw error;
 };

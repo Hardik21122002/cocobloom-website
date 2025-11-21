@@ -8,7 +8,7 @@ export default function About() {
         <div className="text-center mb-16 relative">
           <div className="absolute inset-0 gradient-mesh opacity-20 blur-3xl -z-10"></div>
           <h1 className="text-5xl xl:text-6xl font-bold mb-6">
-            <span className="gradient-text">About Krishna's Grove</span>
+            <span className="gradient-text">About CocoBloom</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Where tradition meets sustainability in every coconut
@@ -17,19 +17,19 @@ export default function About() {
 
         <div className="prose prose-lg max-w-none mb-16 space-y-6">
           <p className="text-muted-foreground leading-relaxed text-lg">
-            At Krishna's Grove, we're passionate about bringing you the finest coconut products nature has to offer. 
-            Our journey began with a simple mission: to share the incredible health benefits and divine taste of 
-            naturally grown coconuts with people around the world.
+            At CocoBloom, we're passionate about bringing you the finest coconut products nature has to offer. 
+            Our journey began with a simple mission: to share the incredible health benefits and natural goodness of 
+            sustainably grown coconuts with people around the world.
           </p>
           <p className="text-muted-foreground leading-relaxed text-lg">
-            We work directly with certified organic coconut farms in Kerala, ensuring that every product meets our high standards 
-            for quality, purity, and environmental responsibility. From our refreshing tender coconuts to our premium 
-            mature coconuts, each item is carefully selected and harvested to preserve its natural goodness.
+            We work directly with certified organic coconut farms across India, ensuring that every product meets our high standards 
+            for quality, purity, and environmental responsibility. From refreshing coconut water to premium virgin coconut oil, 
+            each item is carefully selected and processed to preserve its natural goodness and nutritional value.
           </p>
           <p className="text-muted-foreground leading-relaxed text-lg">
-            Named after Lord Krishna, our grove embodies the principles of purity, sustainability, and divine quality. 
-            We believe in traditional farming methods combined with modern sustainable practices to bring you the best 
-            coconuts while caring for our planet.
+            CocoBloom represents the blossoming of nature's perfect fruit. We believe in combining traditional farming wisdom 
+            with modern sustainable practices to bring you the best coconut products while caring for our planet and supporting 
+            local farming communities.
           </p>
         </div>
 
