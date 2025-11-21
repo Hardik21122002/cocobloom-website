@@ -3,12 +3,17 @@
 ## Issues Fixed
 
 ### 1. ✅ Category Field Error
-**Problem:** Category field was causing errors when editing products because it was trying to use `category_id` which doesn't exist in the form state.
+**Problem:** Category field was causing database errors because:
+- The form had a `category` text field
+- But the database only has `category_id` (UUID) column
+- Sending `category` field caused: "Could not find the 'category' column of 'products' in the schema cache"
 
 **Solution:** 
-- Set category to empty string `""` instead of `product.category_id`
-- This prevents undefined value errors
-- Category field now works correctly for both create and edit operations
+- Removed `category` from being sent to the database
+- Changed from spreading `...formData` to explicitly listing fields
+- Category field kept in UI for future use but not saved to database
+- Set category to empty string `""` in form state to prevent undefined errors
+- This prevents database schema errors
 
 ### 2. ✅ Currency Display Changed from $ to ₹
 **Problem:** Price field was showing dollar sign ($) but the system uses Indian Rupees (INR).
@@ -94,23 +99,41 @@ category: "",
 setImageFile(null);  // Also reset image file
 ```
 
-#### 2. Added currency to productData:
+#### 2. Fixed productData to exclude category field:
 ```typescript
+// Before - This caused database error
 const productData = {
-  ...formData,
+  ...formData,  // This included 'category' field
+  price: parseFloat(formData.price),
+  // ...
+};
+
+// After - Explicitly list fields, exclude 'category'
+const productData = {
+  name: formData.name,
+  slug: formData.slug,
+  description: formData.description,
   price: parseFloat(formData.price),
   stock: parseInt(formData.stock),
+  size: formData.size,
   image_url: imageUrl,
   images: imageUrl ? [imageUrl] : [],
   category_id: null,
   nutritional_info: null,
   ingredients: null,
   farm_id: formData.farm_id || null,
-  currency: 'INR',  // ← Added this
+  currency: 'INR',
+  featured: formData.featured,
+  active: formData.active,
 };
 ```
 
-#### 3. Complete form redesign:
+#### 3. Added currency to productData:
+```typescript
+currency: 'INR',  // Always save as INR
+```
+
+#### 4. Complete form redesign:
 - Organized into semantic sections
 - Added visual hierarchy with borders and spacing
 - Improved accessibility with better labels

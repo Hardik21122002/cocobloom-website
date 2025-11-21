@@ -93,9 +93,12 @@ export function AdminProducts() {
       }
 
       const productData = {
-        ...formData,
+        name: formData.name,
+        slug: formData.slug,
+        description: formData.description,
         price: parseFloat(formData.price),
         stock: parseInt(formData.stock),
+        size: formData.size,
         image_url: imageUrl,
         images: imageUrl ? [imageUrl] : [],
         category_id: null,
@@ -103,6 +106,8 @@ export function AdminProducts() {
         ingredients: null,
         farm_id: formData.farm_id || null,
         currency: 'INR',
+        featured: formData.featured,
+        active: formData.active,
       };
 
       if (editingProduct) {
