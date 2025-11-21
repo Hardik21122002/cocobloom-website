@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router";
-import { getBlogPostBySlug } from "@/db/api";
-import type { BlogPostWithAuthor } from "@/types/types";
+import { getBlogBySlug, incrementBlogViews } from "@/db/api";
+import type { Blog } from "@/types/types";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components/ui/separator";
-import { ArrowLeft, Calendar, User, BookOpen } from "lucide-react";
+import { ArrowLeft, Calendar, Eye, BookOpen, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 
 export default function BlogDetail() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const [post, setPost] = useState<BlogPostWithAuthor | null>(null);
+  const [post, setPost] = useState<Blog | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -24,15 +25,28 @@ export default function BlogDetail() {
   const loadPost = async () => {
     try {
       setLoading(true);
-      const data = await getBlogPostBySlug(slug!);
+      const data = await getBlogBySlug(slug!);
       
       if (!data) {
         toast.error("Blog post not found");
         navigate("/blog");
         return;
       }
+
+      if (data.status !== 'published') {
+        toast.error("This blog post is not available");
+        navigate("/blog");
+        return;
+      }
       
       setPost(data);
+      
+      // Increment view count
+      try {
+        await incrementBlogViews(data.id);
+      } catch (error) {
+        console.error("Error incrementing views:", error);
+      }
     } catch (error) {
       console.error("Error loading blog post:", error);
       toast.error("Failed to load blog post");
@@ -88,16 +102,21 @@ export default function BlogDetail() {
                   {format(new Date(post.published_at), "MMMM d, yyyy")}
                 </div>
               )}
-              {post.author && (
-                <>
-                  <span>•</span>
-                  <div className="flex items-center gap-2">
-                    <User className="w-4 h-4" />
-                    {post.author.full_name || "Anonymous"}
-                  </div>
-                </>
-              )}
+              <span>•</span>
+              <div className="flex items-center gap-2">
+                <Eye className="w-4 h-4" />
+                {post.views} views
+              </div>
             </div>
+
+            {/* Tags */}
+            {post.tags && post.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-6">
+                {post.tags.map((tag, idx) => (
+                  <Badge key={idx} variant="secondary">{tag}</Badge>
+                ))}
+              </div>
+            )}
 
             {/* Title */}
             <h1 className="text-4xl xl:text-5xl font-bold mb-6 leading-tight">
@@ -114,10 +133,10 @@ export default function BlogDetail() {
             <Separator className="mb-8" />
 
             {/* Featured Image */}
-            {post.image_url && (
+            {post.featured_image && (
               <div className="relative h-96 xl:h-[500px] rounded-xl overflow-hidden mb-12 shadow-lg">
                 <img
-                  src={post.image_url}
+                  src={post.featured_image}
                   alt={post.title}
                   className="w-full h-full object-cover"
                 />
@@ -125,15 +144,16 @@ export default function BlogDetail() {
             )}
 
             {/* Content */}
-            <div className="prose prose-lg max-w-none">
-              <div className="text-foreground leading-relaxed whitespace-pre-wrap">
-                {post.content}
-              </div>
+            <div className="prose prose-lg max-w-none dark:prose-invert">
+              <div 
+                className="text-foreground leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
             </div>
 
             {/* Footer */}
             <div className="mt-16 pt-8 border-t">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between flex-wrap gap-4">
                 <Link to="/blog">
                   <Button variant="outline">
                     <BookOpen className="w-4 h-4 mr-2" />

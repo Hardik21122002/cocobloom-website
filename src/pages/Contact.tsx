@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,12 +6,37 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Mail, Phone, MapPin } from "lucide-react";
+import { getSiteSetting } from "@/db/api";
 
 export default function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [contactInfo, setContactInfo] = useState({
+    phone: "+91 98765 43210",
+    email: "info@cocobloom.com",
+    address: "Coconut Grove Estate, Kochi, Kerala 682001, India"
+  });
+
+  useEffect(() => {
+    loadContactInfo();
+  }, []);
+
+  const loadContactInfo = async () => {
+    try {
+      const settings = await getSiteSetting("contact_info");
+      if (settings?.value) {
+        setContactInfo({
+          phone: settings.value.phone || contactInfo.phone,
+          email: settings.value.email || contactInfo.email,
+          address: settings.value.address || contactInfo.address
+        });
+      }
+    } catch (error) {
+      console.error("Error loading contact info:", error);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,8 +74,8 @@ export default function Contact() {
                   <Phone className="h-8 w-8 text-primary-foreground" />
                 </div>
                 <h3 className="font-bold text-lg mb-2 gradient-text">Call Us</h3>
-                <a href="tel:+919876543210" className="text-muted-foreground hover:text-primary transition-colors">
-                  +91 98765 43210
+                <a href={`tel:${contactInfo.phone.replace(/\s/g, '')}`} className="text-muted-foreground hover:text-primary transition-colors">
+                  {contactInfo.phone}
                 </a>
                 <p className="text-xs text-muted-foreground mt-2">Mon-Fri 9am-6pm IST</p>
               </CardContent>
@@ -62,8 +87,8 @@ export default function Contact() {
                   <Mail className="h-8 w-8 text-secondary-foreground" />
                 </div>
                 <h3 className="font-bold text-lg mb-2 gradient-text-secondary">Email Us</h3>
-                <a href="mailto:info@cocobloom.com" className="text-muted-foreground hover:text-secondary transition-colors">
-                  info@cocobloom.com
+                <a href={`mailto:${contactInfo.email}`} className="text-muted-foreground hover:text-secondary transition-colors">
+                  {contactInfo.email}
                 </a>
                 <p className="text-xs text-muted-foreground mt-2">24/7 Support</p>
               </CardContent>
@@ -75,8 +100,8 @@ export default function Contact() {
                   <MapPin className="h-8 w-8 text-accent-foreground" />
                 </div>
                 <h3 className="font-bold text-lg mb-2 gradient-text">Visit Us</h3>
-                <p className="text-muted-foreground text-sm">
-                  Coconut Grove Estate<br />Kochi, Kerala 682001<br />India
+                <p className="text-muted-foreground text-sm whitespace-pre-line">
+                  {contactInfo.address}
                 </p>
               </CardContent>
             </Card>

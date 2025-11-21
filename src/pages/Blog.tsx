@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { getBlogPosts } from "@/db/api";
-import type { BlogPost } from "@/types/types";
+import { getBlogs } from "@/db/api";
+import type { Blog } from "@/types/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { BookOpen, Calendar, ArrowRight } from "lucide-react";
+import { BookOpen, Calendar, ArrowRight, Eye } from "lucide-react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 
 export default function Blog() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [posts, setPosts] = useState<Blog[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -21,7 +21,7 @@ export default function Blog() {
   const loadPosts = async () => {
     try {
       setLoading(true);
-      const data = await getBlogPosts(true);
+      const data = await getBlogs({ status: 'published' });
       setPosts(data);
     } catch (error) {
       console.error("Error loading blog posts:", error);
@@ -85,9 +85,9 @@ export default function Blog() {
                 <Card className="mb-12 overflow-hidden hover:shadow-2xl transition-all duration-300 group">
                   <div className="grid grid-cols-1 xl:grid-cols-2">
                     <div className="relative h-96 xl:h-auto overflow-hidden bg-muted">
-                      {posts[0].image_url ? (
+                      {posts[0].featured_image ? (
                         <img
-                          src={posts[0].image_url}
+                          src={posts[0].featured_image}
                           alt={posts[0].title}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                         />
@@ -101,9 +101,15 @@ export default function Blog() {
                       </Badge>
                     </div>
                     <div className="p-8 xl:p-12 flex flex-col justify-center">
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
-                        <Calendar className="w-4 h-4" />
-                        {posts[0].published_at && format(new Date(posts[0].published_at), "MMMM d, yyyy")}
+                      <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4" />
+                          {posts[0].published_at && format(new Date(posts[0].published_at), "MMMM d, yyyy")}
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Eye className="w-4 h-4" />
+                          {posts[0].views} views
+                        </div>
                       </div>
                       <h2 className="text-3xl xl:text-4xl font-bold mb-4 group-hover:text-primary transition-colors">
                         {posts[0].title}
@@ -111,6 +117,13 @@ export default function Blog() {
                       <p className="text-lg text-muted-foreground mb-6 line-clamp-3">
                         {posts[0].excerpt}
                       </p>
+                      {posts[0].tags && posts[0].tags.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mb-6">
+                          {posts[0].tags.slice(0, 3).map((tag, idx) => (
+                            <Badge key={idx} variant="outline">{tag}</Badge>
+                          ))}
+                        </div>
+                      )}
                       <Link to={`/blog/${posts[0].slug}`}>
                         <Button size="lg" className="group/btn">
                           Read Article
@@ -128,9 +141,9 @@ export default function Blog() {
                   {posts.slice(1).map((post) => (
                     <Card key={post.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 group flex flex-col">
                       <div className="relative h-56 overflow-hidden bg-muted">
-                        {post.image_url ? (
+                        {post.featured_image ? (
                           <img
-                            src={post.image_url}
+                            src={post.featured_image}
                             alt={post.title}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                           />
@@ -141,9 +154,15 @@ export default function Blog() {
                         )}
                       </div>
                       <CardHeader className="flex-grow">
-                        <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-                          <Calendar className="w-4 h-4" />
-                          {post.published_at && format(new Date(post.published_at), "MMM d, yyyy")}
+                        <div className="flex items-center gap-4 text-sm text-muted-foreground mb-2">
+                          <div className="flex items-center gap-1">
+                            <Calendar className="w-4 h-4" />
+                            {post.published_at && format(new Date(post.published_at), "MMM d, yyyy")}
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Eye className="w-4 h-4" />
+                            {post.views}
+                          </div>
                         </div>
                         <CardTitle className="text-xl group-hover:text-primary transition-colors line-clamp-2">
                           {post.title}
@@ -151,6 +170,13 @@ export default function Blog() {
                         <CardDescription className="line-clamp-3">
                           {post.excerpt}
                         </CardDescription>
+                        {post.tags && post.tags.length > 0 && (
+                          <div className="flex flex-wrap gap-2 mt-2">
+                            {post.tags.slice(0, 2).map((tag, idx) => (
+                              <Badge key={idx} variant="secondary" className="text-xs">{tag}</Badge>
+                            ))}
+                          </div>
+                        )}
                       </CardHeader>
                       <CardContent>
                         <Link to={`/blog/${post.slug}`}>
