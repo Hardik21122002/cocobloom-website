@@ -134,9 +134,12 @@ const Header = () => {
                       )}
                     </Link>
                   </Button>
-                  <Button variant="ghost" size="icon" asChild className="hover:bg-accent/10 hover:text-accent relative group">
-                    <Link to="/profile">
+                  <Button variant="ghost" asChild className="hover:bg-accent/10 hover:text-accent group">
+                    <Link to="/profile" className="flex items-center gap-2">
                       <User className="h-5 w-5 transition-transform group-hover:scale-110" />
+                      <span className="hidden xl:inline-block font-medium">
+                        {profile?.full_name || "My Account"}
+                      </span>
                     </Link>
                   </Button>
                   {profile?.role === "admin" && (

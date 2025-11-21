@@ -100,116 +100,59 @@ export default function Blog() {
             </div>
           ) : (
             <>
-              {/* Featured Post */}
-              {posts[0] && (
-                <Card className="mb-12 overflow-hidden hover:shadow-2xl transition-all duration-300 group">
-                  <div className="grid grid-cols-1 xl:grid-cols-2">
-                    <div className="relative h-96 xl:h-auto overflow-hidden bg-muted">
-                      {posts[0].featured_image ? (
+              {/* All Posts Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                {posts.map((post) => (
+                  <Card key={post.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 group flex flex-col">
+                    <div className="relative h-56 overflow-hidden bg-muted">
+                      {post.featured_image ? (
                         <img
-                          src={posts[0].featured_image}
-                          alt={posts[0].title}
+                          src={post.featured_image}
+                          alt={post.title}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
-                          <BookOpen className="w-24 h-24 text-primary/40" />
+                          <BookOpen className="w-16 h-16 text-primary/40" />
                         </div>
                       )}
-                      <Badge className="absolute top-4 left-4 bg-secondary text-secondary-foreground">
-                        Featured
-                      </Badge>
                     </div>
-                    <div className="p-8 xl:p-12 flex flex-col justify-center">
-                      <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
-                        <div className="flex items-center gap-2">
+                    <CardHeader className="flex-grow">
+                      <div className="flex items-center gap-4 text-sm text-muted-foreground mb-2">
+                        <div className="flex items-center gap-1">
                           <Calendar className="w-4 h-4" />
-                          {posts[0].published_at && format(new Date(posts[0].published_at), "MMMM d, yyyy")}
+                          {post.published_at && format(new Date(post.published_at), "MMM d, yyyy")}
                         </div>
                         <div className="flex items-center gap-1">
                           <Eye className="w-4 h-4" />
-                          {posts[0].views} views
+                          {post.views}
                         </div>
                       </div>
-                      <h2 className="text-3xl xl:text-4xl font-bold mb-4 group-hover:text-primary transition-colors">
-                        {posts[0].title}
-                      </h2>
-                      <p className="text-lg text-muted-foreground mb-6 line-clamp-3">
-                        {posts[0].excerpt}
-                      </p>
-                      {posts[0].tags && posts[0].tags.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mb-6">
-                          {posts[0].tags.slice(0, 3).map((tag, idx) => (
-                            <Badge key={idx} variant="outline">{tag}</Badge>
+                      <CardTitle className="text-xl group-hover:text-primary transition-colors line-clamp-2">
+                        {post.title}
+                      </CardTitle>
+                      <CardDescription className="line-clamp-3">
+                        {post.excerpt}
+                      </CardDescription>
+                      {post.tags && post.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mt-2">
+                          {post.tags.slice(0, 2).map((tag, idx) => (
+                            <Badge key={idx} variant="secondary" className="text-xs">{tag}</Badge>
                           ))}
                         </div>
                       )}
-                      <Link to={`/blog/${posts[0].slug}`}>
-                        <Button size="lg" className="group/btn">
-                          Read Article
+                    </CardHeader>
+                    <CardContent>
+                      <Link to={`/blog/${post.slug}`}>
+                        <Button variant="outline" className="w-full group/btn">
+                          Read More
                           <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
                         </Button>
                       </Link>
-                    </div>
-                  </div>
-                </Card>
-              )}
-
-              {/* Other Posts */}
-              {posts.length > 1 && (
-                <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-                  {posts.slice(1).map((post) => (
-                    <Card key={post.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 group flex flex-col">
-                      <div className="relative h-56 overflow-hidden bg-muted">
-                        {post.featured_image ? (
-                          <img
-                            src={post.featured_image}
-                            alt={post.title}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/20 to-secondary/20">
-                            <BookOpen className="w-16 h-16 text-primary/40" />
-                          </div>
-                        )}
-                      </div>
-                      <CardHeader className="flex-grow">
-                        <div className="flex items-center gap-4 text-sm text-muted-foreground mb-2">
-                          <div className="flex items-center gap-1">
-                            <Calendar className="w-4 h-4" />
-                            {post.published_at && format(new Date(post.published_at), "MMM d, yyyy")}
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <Eye className="w-4 h-4" />
-                            {post.views}
-                          </div>
-                        </div>
-                        <CardTitle className="text-xl group-hover:text-primary transition-colors line-clamp-2">
-                          {post.title}
-                        </CardTitle>
-                        <CardDescription className="line-clamp-3">
-                          {post.excerpt}
-                        </CardDescription>
-                        {post.tags && post.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-2 mt-2">
-                            {post.tags.slice(0, 2).map((tag, idx) => (
-                              <Badge key={idx} variant="secondary" className="text-xs">{tag}</Badge>
-                            ))}
-                          </div>
-                        )}
-                      </CardHeader>
-                      <CardContent>
-                        <Link to={`/blog/${post.slug}`}>
-                          <Button variant="outline" className="w-full group/btn">
-                            Read More
-                            <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                          </Button>
-                        </Link>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              )}
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
 
               {/* Pagination */}
               {!loading && totalPages > 1 && (

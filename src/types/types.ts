@@ -8,6 +8,13 @@ export interface Profile {
   full_name: string | null;
   phone: string | null;
   role: UserRole;
+  address: string | null;
+  city: string | null;
+  country: string | null;
+  postal_code: string | null;
+  bio: string | null;
+  notification_preference: string | null;
+  marketing_emails: boolean | null;
   created_at: string;
   updated_at: string;
 }
