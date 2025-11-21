@@ -23,6 +23,7 @@ import { formatPrice } from "@/lib/currency";
 export function AdminOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
 
   useEffect(() => {
     loadOrders();
@@ -31,6 +32,7 @@ export function AdminOrders() {
   const loadOrders = async () => {
     try {
       const data = await getAllOrders();
+      console.log("Loaded orders:", data);
       setOrders(data);
     } catch (error: any) {
       console.error("Error loading orders:", error);
@@ -41,13 +43,29 @@ export function AdminOrders() {
   };
 
   const handleStatusChange = async (orderId: string, status: OrderStatus) => {
+    console.log("Updating order:", orderId, "to status:", status);
+    setUpdatingOrderId(orderId);
+    
     try {
-      await updateOrderStatus(orderId, status);
+      const updatedOrder = await updateOrderStatus(orderId, status);
+      console.log("Order updated successfully:", updatedOrder);
+      
+      // Update the local state immediately for instant UI feedback
+      setOrders(prevOrders => 
+        prevOrders.map(order => 
+          order.id === orderId ? { ...order, status } : order
+        )
+      );
+      
       toast.success("Order status updated successfully");
-      loadOrders();
+      
+      // Reload orders to ensure data consistency
+      await loadOrders();
     } catch (error: any) {
       console.error("Error updating order status:", error);
       toast.error(error?.message || "Failed to update order status");
+    } finally {
+      setUpdatingOrderId(null);
     }
   };
 
@@ -110,6 +128,7 @@ export function AdminOrders() {
                       <Select
                         value={order.status}
                         onValueChange={(value) => handleStatusChange(order.id, value as OrderStatus)}
+                        disabled={updatingOrderId === order.id}
                       >
                         <SelectTrigger className="w-32">
                           <SelectValue />
