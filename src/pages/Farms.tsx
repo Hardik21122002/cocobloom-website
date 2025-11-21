@@ -6,24 +6,24 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { MapPin, Star, Leaf, Award, TrendingUp } from "lucide-react";
+import { MapPin, Leaf, Award, TrendingUp, CheckCircle } from "lucide-react";
 import { toast } from "sonner";
 import { formatPrice } from "@/lib/currency";
 
 export default function Farms() {
   const [farms, setFarms] = useState<Farm[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<'all' | 'featured'>('all');
 
   useEffect(() => {
     loadFarms();
-  }, [filter]);
+  }, []);
 
   const loadFarms = async () => {
     try {
       setLoading(true);
-      const data = await getFarms(filter === 'featured' ? true : undefined);
-      setFarms(data);
+      const data = await getFarms();
+      const activeFarms = data.filter(farm => farm.is_active);
+      setFarms(activeFarms);
     } catch (error) {
       console.error("Error loading farms:", error);
       toast.error("Failed to load farms");
@@ -46,29 +46,10 @@ export default function Farms() {
             <h1 className="text-4xl xl:text-6xl font-bold mb-6">
               Fresh Coconuts Directly from Farms
             </h1>
-            <p className="text-lg xl:text-xl text-primary-foreground/90 mb-8">
+            <p className="text-lg xl:text-xl text-primary-foreground/90">
               Connect with certified coconut farms and order fresh coconuts in bulk. 
               Support sustainable farming while enjoying premium quality at wholesale prices.
             </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Button
-                size="lg"
-                variant={filter === 'all' ? 'secondary' : 'outline'}
-                onClick={() => setFilter('all')}
-                className="bg-background text-foreground hover:bg-background/90"
-              >
-                All Farms
-              </Button>
-              <Button
-                size="lg"
-                variant={filter === 'featured' ? 'secondary' : 'outline'}
-                onClick={() => setFilter('featured')}
-                className="bg-background text-foreground hover:bg-background/90"
-              >
-                <Star className="w-4 h-4 mr-2" />
-                Featured Farms
-              </Button>
-            </div>
           </div>
         </div>
       </section>
@@ -137,9 +118,7 @@ export default function Farms() {
               <Leaf className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
               <h3 className="text-xl font-semibold mb-2">No Farms Found</h3>
               <p className="text-muted-foreground">
-                {filter === 'featured' 
-                  ? 'No featured farms available at the moment.'
-                  : 'No farms available at the moment.'}
+                No farms available at the moment. Check back soon!
               </p>
             </div>
           ) : (
@@ -147,9 +126,9 @@ export default function Farms() {
               {farms.map((farm) => (
                 <Card key={farm.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 group">
                   <div className="relative h-48 overflow-hidden bg-muted">
-                    {farm.cover_image_url ? (
+                    {farm.cover_image_url || farm.image_url ? (
                       <img
-                        src={farm.cover_image_url}
+                        src={farm.cover_image_url || farm.image_url || ""}
                         alt={farm.name}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                       />
@@ -160,63 +139,51 @@ export default function Farms() {
                     )}
                     {farm.featured && (
                       <Badge className="absolute top-4 right-4 bg-secondary text-secondary-foreground">
-                        <Star className="w-3 h-3 mr-1" />
+                        <CheckCircle className="w-3 h-3 mr-1" />
                         Featured
+                      </Badge>
+                    )}
+                    {farm.certifications && farm.certifications.length > 0 && (
+                      <Badge className="absolute top-4 left-4 bg-success text-white">
+                        <CheckCircle className="w-3 h-3 mr-1" />
+                        Certified
                       </Badge>
                     )}
                   </div>
                   <CardHeader>
                     <CardTitle className="text-xl">{farm.name}</CardTitle>
-                    <CardDescription className="flex items-center gap-1">
-                      <MapPin className="w-4 h-4" />
-                      {farm.location}, {farm.country}
-                    </CardDescription>
+                    {farm.location && (
+                      <CardDescription className="flex items-center gap-1">
+                        <MapPin className="w-4 h-4" />
+                        {farm.location}{farm.country ? `, ${farm.country}` : ""}
+                      </CardDescription>
+                    )}
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <p className="text-sm text-muted-foreground line-clamp-3">
-                      {farm.description}
+                      {farm.description || "Fresh coconuts directly from the farm"}
                     </p>
-                    
-                    <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-1">
-                        <Star className="w-4 h-4 fill-primary text-primary" />
-                        <span className="font-semibold">{farm.rating.toFixed(1)}</span>
-                      </div>
-                      <span className="text-sm text-muted-foreground">
-                        ({farm.total_reviews} reviews)
-                      </span>
-                    </div>
-
-                    {farm.certifications && farm.certifications.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
-                        {farm.certifications.slice(0, 3).map((cert, idx) => (
-                          <Badge key={idx} variant="outline" className="text-xs">
-                            {cert}
-                          </Badge>
-                        ))}
-                      </div>
-                    )}
 
                     <div className="pt-4 border-t space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Price per kg:</span>
-                        <span className="font-semibold">{formatPrice(farm.price_per_kg)}</span>
-                      </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Min. order:</span>
                         <span className="font-semibold">{farm.minimum_order_kg} kg</span>
                       </div>
                       <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Available:</span>
-                        <span className="font-semibold text-secondary">
-                          {farm.available_stock_kg} kg
-                        </span>
+                        <span className="text-muted-foreground">Price per kg:</span>
+                        <span className="font-semibold">{formatPrice(farm.price_per_kg)}</span>
                       </div>
+                      {farm.certifications && farm.certifications.length > 0 && (
+                        <div className="flex items-center gap-2 text-sm text-success">
+                          <CheckCircle className="w-4 h-4" />
+                          <span>{farm.certifications[0]}</span>
+                        </div>
+                      )}
                     </div>
 
                     <Link to={`/farms/${farm.slug}`}>
                       <Button className="w-full" size="lg">
-                        View Farm Details
+                        View Farm & Products
                       </Button>
                     </Link>
                   </CardContent>

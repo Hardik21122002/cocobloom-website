@@ -21,9 +21,33 @@ export interface Category {
   created_at: string;
 }
 
+export interface Farm {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  location: string | null;
+  country: string | null;
+  image_url: string | null;
+  cover_image_url: string | null;
+  certifications: string[] | null;
+  rating: number;
+  total_reviews: number;
+  minimum_order_kg: number;
+  price_per_kg: number;
+  available_stock_kg: number;
+  is_active: boolean;
+  featured: boolean;
+  established_year: number | null;
+  farm_size_hectares: number | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface Product {
   id: string;
   category_id: string | null;
+  farm_id: string | null;
   name: string;
   slug: string;
   description: string | null;

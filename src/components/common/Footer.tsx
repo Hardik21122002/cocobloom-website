@@ -65,6 +65,7 @@ const Footer = () => {
   const quickLinks = [
     { name: "Home", path: "/" },
     { name: "Products", path: "/products" },
+    { name: "Farms", path: "/farms" },
     { name: "About Us", path: "/about" },
     { name: "Contact", path: "/contact" },
   ];

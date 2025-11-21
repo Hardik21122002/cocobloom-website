@@ -17,6 +17,9 @@ import FarmDetail from "./pages/FarmDetail";
 import Blog from "./pages/Blog";
 import BlogDetail from "./pages/BlogDetail";
 import FAQ from "./pages/FAQ";
+import Shipping from "./pages/Shipping";
+import Returns from "./pages/Returns";
+import Privacy from "./pages/Privacy";
 import SystemStatus from "./pages/SystemStatus";
 import type { ReactNode } from "react";
 
@@ -75,6 +78,24 @@ const routes: RouteConfig[] = [
     name: "FAQ",
     path: "/faq",
     element: <FAQ />,
+  },
+  {
+    name: "Shipping",
+    path: "/shipping",
+    element: <Shipping />,
+    visible: false,
+  },
+  {
+    name: "Returns",
+    path: "/returns",
+    element: <Returns />,
+    visible: false,
+  },
+  {
+    name: "Privacy",
+    path: "/privacy",
+    element: <Privacy />,
+    visible: false,
   },
   {
     name: "Contact",

@@ -12,6 +12,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Table,
   TableBody,
   TableCell,
@@ -21,12 +28,13 @@ import {
 } from "@/components/ui/table";
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Upload } from "lucide-react";
-import { getProducts, createProduct, updateProduct, deleteProduct, uploadImage } from "@/db/api";
+import { getProducts, createProduct, updateProduct, deleteProduct, uploadImage, getFarms } from "@/db/api";
 import { formatPrice } from "@/lib/currency";
-import type { Product } from "@/types/types";
+import type { Product, Farm } from "@/types/types";
 
 export function AdminProducts() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [farms, setFarms] = useState<Farm[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -38,6 +46,7 @@ export function AdminProducts() {
     stock: "",
     size: "",
     category: "",
+    farm_id: "",
     featured: false,
     active: true,
     image_url: "",
@@ -47,6 +56,7 @@ export function AdminProducts() {
 
   useEffect(() => {
     loadProducts();
+    loadFarms();
   }, []);
 
   const loadProducts = async () => {
@@ -58,6 +68,15 @@ export function AdminProducts() {
       toast.error(error?.message || "Failed to load products");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const loadFarms = async () => {
+    try {
+      const data = await getFarms();
+      setFarms(data);
+    } catch (error: any) {
+      console.error("Error loading farms:", error);
     }
   };
 
@@ -82,6 +101,7 @@ export function AdminProducts() {
         category_id: null,
         nutritional_info: null,
         ingredients: null,
+        farm_id: formData.farm_id || null,
       };
 
       if (editingProduct) {
@@ -113,6 +133,7 @@ export function AdminProducts() {
       stock: product.stock.toString(),
       size: product.size || "",
       category: product.category_id || "",
+      farm_id: product.farm_id || "",
       featured: product.featured,
       active: product.active,
       image_url: product.image_url || "",
@@ -143,6 +164,7 @@ export function AdminProducts() {
       stock: "",
       size: "",
       category: "",
+      farm_id: "",
       featured: false,
       active: true,
       image_url: "",
@@ -256,6 +278,29 @@ export function AdminProducts() {
                   onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                   placeholder="e.g., Coconut Oil"
                 />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="farm">Farm (Optional)</Label>
+                <Select
+                  value={formData.farm_id}
+                  onValueChange={(value) => setFormData({ ...formData, farm_id: value })}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a farm" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">No Farm</SelectItem>
+                    {farms.map((farm) => (
+                      <SelectItem key={farm.id} value={farm.id}>
+                        {farm.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <p className="text-xs text-muted-foreground">
+                  Link this product to a specific farm
+                </p>
               </div>
 
               <div className="space-y-2">

@@ -12,7 +12,8 @@ import {
   Mail, 
   Image as ImageIcon,
   MessageSquare,
-  Settings 
+  Settings,
+  Tractor
 } from "lucide-react";
 import { AdminProducts } from "@/components/admin/AdminProducts";
 import { AdminOrders } from "@/components/admin/AdminOrders";
@@ -21,6 +22,7 @@ import { AdminHeroSlides } from "@/components/admin/AdminHeroSlides";
 import { AdminTestimonials } from "@/components/admin/AdminTestimonials";
 import { AdminSettings } from "@/components/admin/AdminSettings";
 import { AdminNewsletter } from "@/components/admin/AdminNewsletter";
+import { AdminFarms } from "@/components/admin/AdminFarms";
 import { formatPrice } from "@/lib/currency";
 
 export default function Admin() {
@@ -104,6 +106,13 @@ export default function Admin() {
               >
                 <Package className="h-4 w-4" />
                 Products
+              </TabsTrigger>
+              <TabsTrigger 
+                value="farms" 
+                className="gap-2 data-[state=active]:bg-gradient-to-r data-[state=active]:from-success data-[state=active]:to-success/80 data-[state=active]:text-white transition-all duration-300 hover:scale-105"
+              >
+                <Tractor className="h-4 w-4" />
+                Farms
               </TabsTrigger>
               <TabsTrigger 
                 value="orders" 
@@ -302,6 +311,10 @@ export default function Admin() {
 
           <TabsContent value="products">
             <AdminProducts />
+          </TabsContent>
+
+          <TabsContent value="farms">
+            <AdminFarms />
           </TabsContent>
 
           <TabsContent value="orders">
