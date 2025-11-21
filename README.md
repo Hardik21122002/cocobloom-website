@@ -228,6 +228,45 @@ The application is designed to be deployed on modern hosting platforms that supp
 - Environment variables
 - Supabase integration
 
+## Troubleshooting
+
+### Admin Settings Not Updating
+
+**Issue:** Contact information or other settings don't save.
+
+**Solution:**
+- Verify you're logged in as admin (first registered user is auto-admin)
+- Check browser console (F12) for error details
+- Ensure Supabase environment variables are set correctly
+- See `ADMIN_FUNCTIONALITY_FIX.md` for detailed fix information
+
+### Currency Shows $ Instead of ₹
+
+**Solution:**
+- Clear browser cache
+- Hard refresh: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)
+- Verify latest code is deployed
+
+### Build Errors
+
+**Solution:**
+- Run `npm run lint` to check for errors
+- Verify all environment variables are set
+- Check Supabase connection
+
+### Payment Issues
+
+**Solution:**
+- Verify Stripe keys are set in Supabase Edge Function secrets
+- Check Stripe dashboard for webhook configuration
+- Ensure test mode is enabled for testing
+
+### For More Help
+
+- **Testing Guide**: See `TESTING_GUIDE.md` for comprehensive testing instructions
+- **Deployment Guide**: See `GITHUB_DEPLOYMENT.md` for deployment steps
+- **Admin Fix Details**: See `ADMIN_FUNCTIONALITY_FIX.md` for recent fixes
+
 ## Contributing
 
 This is a production-ready e-commerce platform. When adding new features:

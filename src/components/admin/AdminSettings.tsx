@@ -54,8 +54,9 @@ export function AdminSettings() {
     try {
       await updateSiteSetting('contact_info', contactInfo);
       toast.success("Contact information updated successfully");
-    } catch (error) {
-      toast.error("Failed to update contact information");
+    } catch (error: any) {
+      console.error("Error updating contact info:", error);
+      toast.error(error?.message || "Failed to update contact information");
     }
   };
 
@@ -64,8 +65,9 @@ export function AdminSettings() {
     try {
       await updateSiteSetting('social_media', socialMedia);
       toast.success("Social media links updated successfully");
-    } catch (error) {
-      toast.error("Failed to update social media links");
+    } catch (error: any) {
+      console.error("Error updating social media:", error);
+      toast.error(error?.message || "Failed to update social media links");
     }
   };
 
@@ -74,8 +76,9 @@ export function AdminSettings() {
     try {
       await updateSiteSetting('business_hours', businessHours);
       toast.success("Business hours updated successfully");
-    } catch (error) {
-      toast.error("Failed to update business hours");
+    } catch (error: any) {
+      console.error("Error updating business hours:", error);
+      toast.error(error?.message || "Failed to update business hours");
     }
   };
 

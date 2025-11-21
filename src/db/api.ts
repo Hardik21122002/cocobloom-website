@@ -724,7 +724,10 @@ export const getSiteSetting = async (key: string) => {
 export const updateSiteSetting = async (key: string, value: Record<string, any>) => {
   const { data, error } = await supabase
     .from('site_settings')
-    .upsert({ key, value })
+    .upsert(
+      { key, value, updated_at: new Date().toISOString() },
+      { onConflict: 'key' }
+    )
     .select()
     .maybeSingle();
   
