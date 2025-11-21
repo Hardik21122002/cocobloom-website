@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MapPin, Star, Leaf, Award, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
+import { formatPrice } from "@/lib/currency";
 
 export default function Farms() {
   const [farms, setFarms] = useState<Farm[]>([]);
@@ -199,7 +200,7 @@ export default function Farms() {
                     <div className="pt-4 border-t space-y-2">
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Price per kg:</span>
-                        <span className="font-semibold">${farm.price_per_kg.toFixed(2)}</span>
+                        <span className="font-semibold">{formatPrice(farm.price_per_kg)}</span>
                       </div>
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Min. order:</span>

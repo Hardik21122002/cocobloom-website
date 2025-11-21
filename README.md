@@ -1,23 +1,33 @@
-# CocoFarms - Premium Coconut Products E-commerce Platform
+# 🥥 Organic Products E-commerce Platform
 
-A modern, full-featured e-commerce website specializing in premium coconut-based products. Built with React, TypeScript, Tailwind CSS, and Supabase.
+A modern, full-featured e-commerce website specializing in premium organic products including coconuts, farms, and sustainable goods. Built with React, TypeScript, Tailwind CSS, and Supabase.
+
+**Currency:** All prices displayed in Indian Rupee (₹)
 
 ## Features
 
 ### Customer Features
-- **Product Catalog**: Browse coconut products across multiple categories (Beverages, Oils, Snacks, Beauty Products, Gift Sets)
-- **Product Search & Filter**: Filter products by category and view detailed product information
+- **Product Catalog**: Browse organic products across multiple categories
+- **Farm Listings**: Explore verified organic farms with detailed information
+- **Product Search & Filter**: Filter products by category and view detailed information
 - **Shopping Cart**: Add products to cart with quantity management
 - **Wishlist**: Save favorite products for later (requires login)
 - **User Authentication**: Email/password login and Google SSO
 - **Order Management**: View order history and track purchases
+- **Farm Reviews**: Read and write reviews for farms
 - **Secure Checkout**: Stripe payment integration for secure transactions
 - **Newsletter Subscription**: Stay updated with latest products and offers
+- **Currency Display**: All prices shown in Indian Rupee (₹)
 
 ### Admin Features
-- **Admin Dashboard**: Manage orders and view customer information
+- **Admin Dashboard**: Comprehensive dashboard with statistics and analytics
+- **Product Management**: Create, edit, and delete products
+- **Order Management**: View and update order status
+- **User Management**: View and manage user accounts
+- **Farm Management**: Manage farm listings and approvals
+- **Content Management**: Update hero slides, testimonials, and site settings
+- **Newsletter Management**: View and manage newsletter subscribers
 - **First User Auto-Admin**: The first registered user automatically becomes an admin
-- **Order Management**: View all orders and their status
 
 ### Technical Features
 - **Responsive Design**: Mobile-first design that works on all devices
@@ -26,6 +36,8 @@ A modern, full-featured e-commerce website specializing in premium coconut-based
 - **Modern UI**: shadcn/ui components with Tailwind CSS
 - **Secure Backend**: Row Level Security (RLS) policies
 - **Edge Functions**: Serverless functions for payment processing
+- **Centralized Currency**: Single source of truth for currency formatting
+- **Performance Optimized**: Fast loading with code splitting and lazy loading
 
 ## Tech Stack
 
@@ -78,11 +90,36 @@ The application uses the following main tables:
 - **profiles**: User profiles with role-based access control
 - **categories**: Product categories
 - **products**: Product catalog with pricing and inventory
+- **farms**: Organic farm listings with details and certifications
+- **farm_orders**: Direct farm orders
+- **farm_reviews**: Farm reviews and ratings
 - **orders**: Customer orders with Stripe integration
 - **cart_items**: Shopping cart items
 - **wishlist**: User wishlist items
 - **reviews**: Product reviews and ratings
+- **testimonials**: Customer testimonials
+- **hero_slides**: Homepage carousel slides
+- **site_settings**: Site-wide configuration
 - **newsletter_subscribers**: Newsletter email list
+
+## Currency System
+
+The application uses a centralized currency formatting system:
+
+**Location:** `src/lib/currency.ts`
+
+```typescript
+export const formatPrice = (price: number): string => {
+  return `₹${price.toFixed(2)}`;
+};
+```
+
+**Usage:** All price displays throughout the application use this function to ensure consistency.
+
+**To change currency:**
+1. Edit `src/lib/currency.ts`
+2. Update the currency symbol (e.g., $ for USD, € for EUR)
+3. All prices will automatically update across the entire application
 
 ## Authentication
 

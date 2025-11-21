@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { format } from "date-fns";
 import { supabase } from "@/db/supabase";
+import { formatPrice } from "@/lib/currency";
 
 interface FarmOrderForm {
   quantity_kg: number;
@@ -453,7 +454,7 @@ export default function FarmDetail() {
                     <div className="flex justify-between items-center p-4 bg-primary/5 rounded-lg">
                       <span className="text-sm font-medium">Price per kg</span>
                       <span className="text-2xl font-bold text-primary">
-                        ${farm.price_per_kg.toFixed(2)}
+                        {formatPrice(farm.price_per_kg)}
                       </span>
                     </div>
                     <div className="flex justify-between text-sm">
@@ -611,12 +612,12 @@ export default function FarmDetail() {
                             </div>
                             <div className="flex justify-between">
                               <span>Price per kg:</span>
-                              <span className="font-semibold">${farm.price_per_kg.toFixed(2)}</span>
+                              <span className="font-semibold">{formatPrice(farm.price_per_kg)}</span>
                             </div>
                             <Separator />
                             <div className="flex justify-between text-lg font-bold">
                               <span>Total:</span>
-                              <span className="text-primary">${totalAmount.toFixed(2)}</span>
+                              <span className="text-primary">{formatPrice(totalAmount)}</span>
                             </div>
                           </div>
 

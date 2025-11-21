@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import { formatPrice } from "@/lib/currency";
 
 export default function Checkout() {
   const { user } = useAuth();
@@ -160,12 +161,12 @@ export default function Checkout() {
                 {items.map((item) => (
                   <div key={item.product.id} className="flex justify-between text-sm">
                     <span>{item.product.name} x {item.quantity}</span>
-                    <span>${(item.product.price * item.quantity).toFixed(2)}</span>
+                    <span>{formatPrice(item.product.price * item.quantity)}</span>
                   </div>
                 ))}
                 <div className="border-t pt-2 flex justify-between font-bold text-lg">
                   <span>Total</span>
-                  <span className="text-primary">${getTotal().toFixed(2)}</span>
+                  <span className="text-primary">{formatPrice(getTotal())}</span>
                 </div>
               </div>
             </CardContent>

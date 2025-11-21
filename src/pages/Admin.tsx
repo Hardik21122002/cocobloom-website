@@ -21,6 +21,7 @@ import { AdminHeroSlides } from "@/components/admin/AdminHeroSlides";
 import { AdminTestimonials } from "@/components/admin/AdminTestimonials";
 import { AdminSettings } from "@/components/admin/AdminSettings";
 import { AdminNewsletter } from "@/components/admin/AdminNewsletter";
+import { formatPrice } from "@/lib/currency";
 
 export default function Admin() {
   const { user, profile } = useAuth();
@@ -216,7 +217,7 @@ export default function Admin() {
                 </CardHeader>
                 <CardContent className="relative z-10">
                   <div className="text-4xl font-bold gradient-text-success mb-1">
-                    {loading ? "..." : `$${stats.totalRevenue.toFixed(2)}`}
+                    {loading ? "..." : formatPrice(stats.totalRevenue)}
                   </div>
                   <p className="text-xs text-muted-foreground">Last month earnings</p>
                 </CardContent>

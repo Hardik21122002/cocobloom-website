@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner";
 import { getAllOrders, updateOrderStatus } from "@/db/api";
 import type { Order, OrderStatus } from "@/types/types";
+import { formatPrice } from "@/lib/currency";
 
 export function AdminOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -91,7 +92,7 @@ export function AdminOrders() {
                     </TableCell>
                     <TableCell>{formatDate(order.created_at)}</TableCell>
                     <TableCell className="font-semibold">
-                      ${order.total_amount.toFixed(2)}
+                      {formatPrice(order.total_amount)}
                     </TableCell>
                     <TableCell>
                       <span className={`px-2 py-1 rounded text-xs ${

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
+import { formatPrice } from "@/lib/currency";
 
 export function FloatingCartButton() {
   const { getItemCount, getTotal } = useCart();
@@ -28,7 +29,7 @@ export function FloatingCartButton() {
         </div>
         <div className="flex flex-col items-start">
           <span className="text-xs opacity-90">View Cart</span>
-          <span className="text-sm font-bold">${totalPrice.toFixed(2)}</span>
+          <span className="text-sm font-bold">{formatPrice(totalPrice)}</span>
         </div>
       </Button>
     </Link>
