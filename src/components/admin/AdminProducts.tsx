@@ -28,13 +28,14 @@ import {
 } from "@/components/ui/table";
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Upload } from "lucide-react";
-import { getProducts, createProduct, updateProduct, deleteProduct, uploadImage, getFarms } from "@/db/api";
+import { getProducts, createProduct, updateProduct, deleteProduct, uploadImage, getFarms, getCategories } from "@/db/api";
 import { formatPrice } from "@/lib/currency";
-import type { Product, Farm } from "@/types/types";
+import type { Product, Farm, Category } from "@/types/types";
 
 export function AdminProducts() {
   const [products, setProducts] = useState<Product[]>([]);
   const [farms, setFarms] = useState<Farm[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -45,7 +46,7 @@ export function AdminProducts() {
     price: "",
     stock: "",
     size: "",
-    category: "",
+    category_id: "",
     farm_id: "",
     featured: false,
     active: true,
@@ -57,6 +58,7 @@ export function AdminProducts() {
   useEffect(() => {
     loadProducts();
     loadFarms();
+    loadCategories();
   }, []);
 
   const loadProducts = async () => {
@@ -77,6 +79,15 @@ export function AdminProducts() {
       setFarms(data);
     } catch (error: any) {
       console.error("Error loading farms:", error);
+    }
+  };
+
+  const loadCategories = async () => {
+    try {
+      const data = await getCategories();
+      setCategories(data);
+    } catch (error: any) {
+      console.error("Error loading categories:", error);
     }
   };
 
@@ -101,7 +112,7 @@ export function AdminProducts() {
         size: formData.size,
         image_url: imageUrl,
         images: imageUrl ? [imageUrl] : [],
-        category_id: null,
+        category_id: formData.category_id || null,
         nutritional_info: null,
         ingredients: null,
         farm_id: formData.farm_id || null,
@@ -138,7 +149,7 @@ export function AdminProducts() {
       price: product.price.toString(),
       stock: product.stock.toString(),
       size: product.size || "",
-      category: "",
+      category_id: product.category_id || "",
       farm_id: product.farm_id || "",
       featured: product.featured,
       active: product.active,
@@ -170,7 +181,7 @@ export function AdminProducts() {
       price: "",
       stock: "",
       size: "",
-      category: "",
+      category_id: "",
       farm_id: "",
       featured: false,
       active: true,
@@ -318,14 +329,27 @@ export function AdminProducts() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="category" className="text-sm font-medium">Category</Label>
-                    <Input
-                      id="category"
-                      value={formData.category}
-                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      placeholder="e.g., Coconut Oil, Coconut Water"
-                      className="border-primary/20 focus:border-primary"
-                    />
-                    <p className="text-xs text-muted-foreground">Product category for filtering</p>
+                    <Select
+                      value={formData.category_id}
+                      onValueChange={(value) => setFormData({ ...formData, category_id: value === "none" ? "" : value })}
+                    >
+                      <SelectTrigger className="border-primary/20 focus:border-primary">
+                        <SelectValue placeholder="Select a category (optional)" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="none">
+                          <span className="text-muted-foreground">No Category</span>
+                        </SelectItem>
+                        {categories.map((category) => (
+                          <SelectItem key={category.id} value={category.id}>
+                            🏷️ {category.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-muted-foreground">
+                      Product category for filtering. Go to Categories tab to manage.
+                    </p>
                   </div>
 
                   <div className="space-y-2">

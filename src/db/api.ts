@@ -925,3 +925,46 @@ export const getOrderByRazorpayOrderId = async (orderId: string): Promise<Order 
   if (error) throw error;
   return data;
 };
+
+// Category Management
+export const createCategory = async (categoryData: {
+  name: string;
+  slug: string;
+  description?: string;
+  image_url?: string;
+}): Promise<Category> => {
+  const { data, error } = await supabase
+    .from("categories")
+    .insert([categoryData])
+    .select()
+    .single();
+  
+  if (error) throw error;
+  return data;
+};
+
+export const updateCategory = async (
+  id: string,
+  categoryData: Partial<{
+    name: string;
+    slug: string;
+    description: string;
+    image_url: string;
+  }>
+): Promise<void> => {
+  const { error } = await supabase
+    .from("categories")
+    .update(categoryData)
+    .eq("id", id);
+  
+  if (error) throw error;
+};
+
+export const deleteCategory = async (id: string): Promise<void> => {
+  const { error } = await supabase
+    .from("categories")
+    .delete()
+    .eq("id", id);
+  
+  if (error) throw error;
+};

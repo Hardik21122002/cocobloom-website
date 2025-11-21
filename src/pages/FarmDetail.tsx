@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MapPin, CheckCircle, Leaf, ArrowLeft, ShoppingCart } from "lucide-react";
 import { toast } from "sonner";
-import { ProductCard } from "@/components/product/ProductCard";
 import { useAuth } from "@/contexts/AuthContext";
 import { addToWishlist } from "@/db/api";
 import { formatPrice } from "@/lib/currency";
@@ -240,14 +239,67 @@ export default function FarmDetail() {
               </div>
             </Card>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {products.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAddToCart={handleAddToCart}
-                  onAddToWishlist={handleAddToWishlist}
-                />
+                <Card key={product.id} className="group hover:shadow-lg transition-all duration-300">
+                  <div className="relative h-48 bg-muted overflow-hidden">
+                    {product.image_url ? (
+                      <img
+                        src={product.image_url}
+                        alt={product.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/10 to-secondary/10">
+                        <Leaf className="w-16 h-16 text-primary/30" />
+                      </div>
+                    )}
+                    {product.featured && (
+                      <Badge className="absolute top-2 right-2 bg-primary">
+                        Featured
+                      </Badge>
+                    )}
+                  </div>
+                  <CardContent className="p-4">
+                    <Link to={`/products/${product.slug}`}>
+                      <h3 className="font-semibold text-lg mb-2 hover:text-primary transition-colors line-clamp-1">
+                        {product.name}
+                      </h3>
+                    </Link>
+                    {product.description && (
+                      <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+                        {product.description}
+                      </p>
+                    )}
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xl font-bold text-primary">
+                        {formatPrice(product.price)}
+                      </span>
+                      {product.size && (
+                        <span className="text-sm text-muted-foreground">
+                          {product.size}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex gap-2">
+                      <Button
+                        onClick={() => handleAddToCart(product)}
+                        className="flex-1"
+                        size="sm"
+                      >
+                        <ShoppingCart className="w-4 h-4 mr-1" />
+                        Add to Cart
+                      </Button>
+                      <Button
+                        onClick={() => handleAddToWishlist(product)}
+                        variant="outline"
+                        size="sm"
+                      >
+                        ♥
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           )}
