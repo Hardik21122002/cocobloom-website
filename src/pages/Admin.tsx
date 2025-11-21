@@ -34,6 +34,7 @@ export default function Admin() {
     totalRevenue: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState("dashboard");
 
   useEffect(() => {
     if (!user) {
@@ -87,7 +88,7 @@ export default function Admin() {
           </p>
         </div>
 
-        <Tabs defaultValue="dashboard" className="space-y-6">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <div className="flex justify-center mb-6">
             <TabsList className="glass-card border border-primary/10 p-2 h-auto flex-wrap justify-center gap-2 shadow-glow">
               <TabsTrigger 
@@ -151,7 +152,10 @@ export default function Admin() {
 
           <TabsContent value="dashboard" className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="border-none shadow-glow glass-primary hover-lift group relative overflow-hidden">
+              <Card 
+                className="border-none shadow-glow glass-primary hover-lift group relative overflow-hidden cursor-pointer"
+                onClick={() => setActiveTab("products")}
+              >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <CardHeader className="flex flex-row items-center justify-between pb-2 relative z-10">
                   <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -169,7 +173,10 @@ export default function Admin() {
                 </CardContent>
               </Card>
 
-              <Card className="border-none shadow-glow glass-secondary hover-lift group relative overflow-hidden">
+              <Card 
+                className="border-none shadow-glow glass-secondary hover-lift group relative overflow-hidden cursor-pointer"
+                onClick={() => setActiveTab("orders")}
+              >
                 <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <CardHeader className="flex flex-row items-center justify-between pb-2 relative z-10">
                   <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -187,7 +194,10 @@ export default function Admin() {
                 </CardContent>
               </Card>
 
-              <Card className="border-none shadow-glow glass-accent hover-lift group relative overflow-hidden">
+              <Card 
+                className="border-none shadow-glow glass-accent hover-lift group relative overflow-hidden cursor-pointer"
+                onClick={() => setActiveTab("users")}
+              >
                 <div className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <CardHeader className="flex flex-row items-center justify-between pb-2 relative z-10">
                   <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -205,7 +215,10 @@ export default function Admin() {
                 </CardContent>
               </Card>
 
-              <Card className="border-none shadow-glow glass-success hover-lift group relative overflow-hidden">
+              <Card 
+                className="border-none shadow-glow glass-success hover-lift group relative overflow-hidden cursor-pointer"
+                onClick={() => setActiveTab("orders")}
+              >
                 <div className="absolute inset-0 bg-gradient-to-br from-success/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <CardHeader className="flex flex-row items-center justify-between pb-2 relative z-10">
                   <CardTitle className="text-sm font-medium text-muted-foreground">
@@ -231,7 +244,10 @@ export default function Admin() {
                 <p className="text-sm text-muted-foreground mt-1">Frequently used management tools</p>
               </CardHeader>
               <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
-                <button className="group p-6 glass-primary rounded-xl hover-lift cursor-pointer border border-primary/20 hover:border-primary/40 transition-all duration-300 text-left relative overflow-hidden">
+                <button 
+                  onClick={() => setActiveTab("products")}
+                  className="group p-6 glass-primary rounded-xl hover-lift cursor-pointer border border-primary/20 hover:border-primary/40 transition-all duration-300 text-left relative overflow-hidden"
+                >
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative z-10">
                     <div className="p-3 rounded-lg bg-primary/10 w-fit mb-3 group-hover:scale-110 transition-transform">
@@ -241,7 +257,10 @@ export default function Admin() {
                     <p className="text-sm text-muted-foreground">Create a new product listing</p>
                   </div>
                 </button>
-                <button className="group p-6 glass-secondary rounded-xl hover-lift cursor-pointer border border-secondary/20 hover:border-secondary/40 transition-all duration-300 text-left relative overflow-hidden">
+                <button 
+                  onClick={() => setActiveTab("hero-slides")}
+                  className="group p-6 glass-secondary rounded-xl hover-lift cursor-pointer border border-secondary/20 hover:border-secondary/40 transition-all duration-300 text-left relative overflow-hidden"
+                >
                   <div className="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative z-10">
                     <div className="p-3 rounded-lg bg-secondary/10 w-fit mb-3 group-hover:scale-110 transition-transform">
@@ -251,7 +270,10 @@ export default function Admin() {
                     <p className="text-sm text-muted-foreground">Create carousel slide</p>
                   </div>
                 </button>
-                <button className="group p-6 glass-accent rounded-xl hover-lift cursor-pointer border border-accent/20 hover:border-accent/40 transition-all duration-300 text-left relative overflow-hidden">
+                <button 
+                  onClick={() => setActiveTab("testimonials")}
+                  className="group p-6 glass-accent rounded-xl hover-lift cursor-pointer border border-accent/20 hover:border-accent/40 transition-all duration-300 text-left relative overflow-hidden"
+                >
                   <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative z-10">
                     <div className="p-3 rounded-lg bg-accent/10 w-fit mb-3 group-hover:scale-110 transition-transform">
@@ -261,7 +283,10 @@ export default function Admin() {
                     <p className="text-sm text-muted-foreground">Add customer review</p>
                   </div>
                 </button>
-                <button className="group p-6 glass-success rounded-xl hover-lift cursor-pointer border border-success/20 hover:border-success/40 transition-all duration-300 text-left relative overflow-hidden">
+                <button 
+                  onClick={() => setActiveTab("settings")}
+                  className="group p-6 glass-success rounded-xl hover-lift cursor-pointer border border-success/20 hover:border-success/40 transition-all duration-300 text-left relative overflow-hidden"
+                >
                   <div className="absolute inset-0 bg-gradient-to-br from-success/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div className="relative z-10">
                     <div className="p-3 rounded-lg bg-success/10 w-fit mb-3 group-hover:scale-110 transition-transform">
