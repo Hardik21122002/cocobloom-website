@@ -53,11 +53,11 @@ BEGIN
   -- Insert Sample Products
   -- Coconut Beverages
   INSERT INTO products (name, slug, description, price, category_id, image_url, stock, size, featured, active) VALUES
-  ('Pure Coconut Water', 'pure-coconut-water', 'Refreshing 100% natural coconut water, packed with electrolytes and minerals. Perfect for hydration after workouts or on hot days. No added sugars or preservatives.', 3.99, beverages_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/6cfca6fe-e83e-4aa0-a7ad-b2bf3f8ffac1.jpg', 150, '330ml', true, true),
+  ('Pure Coconut Water', 'pure-coconut-water', 'Refreshing 100% natural coconut water, packed with electrolytes and minerals. Perfect for hydration after workouts or on hot days. No added sugars or preservatives.', 3.99, beverages_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/5d9d95b1-f9d0-4b07-9565-bfa5b8a3f0b4.jpg', 150, '330ml', true, true),
 
   ('Organic Coconut Milk', 'organic-coconut-milk', 'Creamy organic coconut milk made from fresh coconuts. Ideal for cooking, smoothies, and coffee. Rich in healthy fats and dairy-free.', 5.49, beverages_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/c07bffd5-ac10-4711-a8a2-c2f89c15e73b.jpg', 120, '400ml', true, true),
 
-  ('Fresh Young Coconuts', 'fresh-young-coconuts', 'Fresh young green coconuts delivered straight from the farm. Perfect for drinking fresh coconut water and enjoying tender coconut meat. Natural and refreshing.', 8.99, beverages_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/60cb846c-a469-4aad-bbae-3ad45820f902.jpg', 100, '1 piece', true, true),
+  ('Fresh Young Coconuts', 'fresh-young-coconuts', 'Fresh young green coconuts delivered straight from the farm. Perfect for drinking fresh coconut water and enjoying tender coconut meat. Natural and refreshing.', 8.99, beverages_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/01b11e08-9183-4a57-87a0-4f94c4feb46c.jpg', 100, '1 piece', true, true),
 
   -- Coconut Oils
   ('Virgin Coconut Oil', 'virgin-coconut-oil', 'Cold-pressed virgin coconut oil with a natural coconut aroma. Perfect for cooking, baking, and as a healthy alternative to other cooking oils. Rich in MCTs.', 12.99, oils_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/4f91e362-595f-4130-8c6b-10dd2381eb94.jpg', 80, '500ml', true, true),
