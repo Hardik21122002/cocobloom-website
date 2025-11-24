@@ -1,14 +1,36 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Leaf, Heart, Award, Users } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getSiteSettings } from "@/db/api";
 
 export default function About() {
+  const [siteName, setSiteName] = useState("Thenga Coco");
+
+  useEffect(() => {
+    loadSiteName();
+  }, []);
+
+  const loadSiteName = async () => {
+    try {
+      const data = await getSiteSettings();
+      const siteNameSetting = data.find((s) => s.key === 'site_name');
+      if (siteNameSetting) {
+        setSiteName(typeof siteNameSetting.value === 'string' 
+          ? siteNameSetting.value 
+          : siteNameSetting.value);
+      }
+    } catch (error) {
+      console.error("Error loading site name:", error);
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-16 relative">
           <div className="absolute inset-0 gradient-mesh opacity-20 blur-3xl -z-10"></div>
           <h1 className="text-5xl xl:text-6xl font-bold mb-6">
-            <span className="gradient-text">About CocoBloom</span>
+            <span className="gradient-text">About {siteName}</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Where tradition meets sustainability in every coconut
@@ -17,7 +39,7 @@ export default function About() {
 
         <div className="prose prose-lg max-w-none mb-16 space-y-6">
           <p className="text-muted-foreground leading-relaxed text-lg">
-            At CocoBloom, we're passionate about bringing you the finest coconut products nature has to offer. 
+            At {siteName}, we're passionate about bringing you the finest coconut products nature has to offer. 
             Our journey began with a simple mission: to share the incredible health benefits and natural goodness of 
             sustainably grown coconuts with people around the world.
           </p>
@@ -27,7 +49,7 @@ export default function About() {
             each item is carefully selected and processed to preserve its natural goodness and nutritional value.
           </p>
           <p className="text-muted-foreground leading-relaxed text-lg">
-            CocoBloom represents the blossoming of nature's perfect fruit. We believe in combining traditional farming wisdom 
+            {siteName} represents the blossoming of nature's perfect fruit. We believe in combining traditional farming wisdom 
             with modern sustainable practices to bring you the best coconut products while caring for our planet and supporting 
             local farming communities.
           </p>

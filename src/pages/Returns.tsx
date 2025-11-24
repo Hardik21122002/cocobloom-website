@@ -1,7 +1,32 @@
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RotateCcw, CheckCircle, XCircle, AlertCircle } from "lucide-react";
+import { getSiteSettings } from "@/db/api";
 
 export default function Returns() {
+  const [contactEmail, setContactEmail] = useState("");
+
+  useEffect(() => {
+    loadContactEmail();
+  }, []);
+
+  const loadContactEmail = async () => {
+    try {
+      const settings = await getSiteSettings();
+      const contactInfo = settings.find((s) => s.key === "contact_info");
+      if (contactInfo?.value?.email) {
+        setContactEmail(contactInfo.value.email);
+      } else {
+        const emailSetting = settings.find((s) => s.key === "contact_email");
+        if (emailSetting?.value) {
+          setContactEmail(typeof emailSetting.value === 'string' ? emailSetting.value : emailSetting.value);
+        }
+      }
+    } catch (error) {
+      console.error("Error loading contact email:", error);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
       <div className="container mx-auto px-4 py-12">
@@ -94,7 +119,7 @@ export default function Returns() {
                 <div>
                   <h3 className="font-semibold mb-2">Step 1: Contact Us</h3>
                   <p className="text-muted-foreground">
-                    Email us at info@cocobloom.com with your order number and reason for return.
+                    Email us at {contactEmail} with your order number and reason for return.
                   </p>
                 </div>
                 <div>

@@ -14,9 +14,9 @@ export default function Contact() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [contactInfo, setContactInfo] = useState({
-    phone: "+91 98765 43210",
-    email: "info@cocobloom.com",
-    address: "Coconut Grove Estate, Kochi, Kerala 682001, India"
+    phone: "",
+    email: "",
+    address: ""
   });
 
   useEffect(() => {
@@ -28,9 +28,9 @@ export default function Contact() {
       const settings = await getSiteSetting("contact_info");
       if (settings?.value) {
         setContactInfo({
-          phone: settings.value.phone || contactInfo.phone,
-          email: settings.value.email || contactInfo.email,
-          address: settings.value.address || contactInfo.address
+          phone: settings.value.phone || "",
+          email: settings.value.email || "",
+          address: settings.value.address || ""
         });
       }
     } catch (error) {

@@ -142,7 +142,7 @@ const faqs = [
 ];
 
 export default function FAQ() {
-  const [contactEmail, setContactEmail] = useState("info@cocobloom.com");
+  const [contactEmail, setContactEmail] = useState("");
 
   useEffect(() => {
     loadContactEmail();

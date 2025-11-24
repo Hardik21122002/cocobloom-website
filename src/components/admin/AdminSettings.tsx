@@ -13,13 +13,13 @@ export function AdminSettings() {
   const [savingContact, setSavingContact] = useState(false);
   const [savingSocial, setSavingSocial] = useState(false);
   const [settings, setSettings] = useState({
-    site_name: "CocoBloom",
-    contact_phone: "+91 1234567890",
-    contact_email: "info@cocobloom.com",
-    contact_address: "123 Coconut Lane, Kerala, India",
-    facebook_url: "https://facebook.com/cocobloom",
-    instagram_url: "https://instagram.com/cocobloom",
-    twitter_url: "https://twitter.com/cocobloom",
+    site_name: "Thenga Coco",
+    contact_phone: "",
+    contact_email: "",
+    contact_address: "",
+    facebook_url: "",
+    instagram_url: "",
+    twitter_url: "",
   });
 
   useEffect(() => {
@@ -32,9 +32,17 @@ export function AdminSettings() {
       const data = await getSiteSettings();
       console.log("✅ Loaded settings:", data);
       
-      const settingsMap: Record<string, string> = {};
+      const settingsMap: Record<string, string> = {
+        site_name: "Thenga Coco",
+        contact_phone: "",
+        contact_email: "",
+        contact_address: "",
+        facebook_url: "",
+        instagram_url: "",
+        twitter_url: "",
+      };
+      
       data.forEach((setting) => {
-        // Handle JSONB values - they might be strings or objects
         const value = typeof setting.value === 'string' 
           ? setting.value 
           : JSON.stringify(setting.value).replace(/^"|"$/g, '');
@@ -130,7 +138,7 @@ export function AdminSettings() {
                 id="site_name"
                 value={settings.site_name}
                 onChange={(e) => setSettings({ ...settings, site_name: e.target.value })}
-                placeholder="CocoBloom"
+                placeholder="Thenga Coco"
                 className="border-primary/20 focus:border-primary/50 transition-colors text-lg"
               />
               <p className="text-xs text-muted-foreground">This name appears in the header, footer, and page titles</p>
@@ -161,7 +169,7 @@ export function AdminSettings() {
                 id="contact_phone"
                 value={settings.contact_phone}
                 onChange={(e) => setSettings({ ...settings, contact_phone: e.target.value })}
-                placeholder="+91 1234567890"
+                placeholder="+1 (555) 123-4567"
                 className="border-secondary/20 focus:border-secondary/50 transition-colors"
               />
             </div>
@@ -172,7 +180,7 @@ export function AdminSettings() {
                 type="email"
                 value={settings.contact_email}
                 onChange={(e) => setSettings({ ...settings, contact_email: e.target.value })}
-                placeholder="info@cocobloom.com"
+                placeholder="contact@example.com"
                 className="border-secondary/20 focus:border-secondary/50 transition-colors"
               />
             </div>
@@ -215,7 +223,7 @@ export function AdminSettings() {
                   id="facebook_url"
                   value={settings.facebook_url}
                   onChange={(e) => setSettings({ ...settings, facebook_url: e.target.value })}
-                  placeholder="https://facebook.com/cocobloom"
+                  placeholder="https://facebook.com/yourpage"
                   className="border-accent/20 focus:border-accent/50 transition-colors"
                 />
               </div>
@@ -225,7 +233,7 @@ export function AdminSettings() {
                   id="instagram_url"
                   value={settings.instagram_url}
                   onChange={(e) => setSettings({ ...settings, instagram_url: e.target.value })}
-                  placeholder="https://instagram.com/cocobloom"
+                  placeholder="https://instagram.com/yourpage"
                   className="border-accent/20 focus:border-accent/50 transition-colors"
                 />
               </div>
@@ -235,7 +243,7 @@ export function AdminSettings() {
                   id="twitter_url"
                   value={settings.twitter_url}
                   onChange={(e) => setSettings({ ...settings, twitter_url: e.target.value })}
-                  placeholder="https://twitter.com/cocobloom"
+                  placeholder="https://twitter.com/yourpage"
                   className="border-accent/20 focus:border-accent/50 transition-colors"
                 />
               </div>

@@ -11,13 +11,13 @@ const Footer = () => {
   const [email, setEmail] = useState("");
   const [subscribing, setSubscribing] = useState(false);
   const [settings, setSettings] = useState({
-    site_name: "CocoBloom",
-    contact_email: "info@cocobloom.com",
-    contact_phone: "+91 1234567890",
-    contact_address: "123 Coconut Lane, Kerala, India",
-    facebook_url: "https://facebook.com",
-    instagram_url: "https://instagram.com",
-    twitter_url: "https://twitter.com",
+    site_name: "Thenga Coco",
+    contact_email: "",
+    contact_phone: "",
+    contact_address: "",
+    facebook_url: "",
+    instagram_url: "",
+    twitter_url: "",
   });
 
   useEffect(() => {
@@ -27,22 +27,27 @@ const Footer = () => {
   const loadSettings = async () => {
     try {
       const data = await getSiteSettings();
-      const newSettings: any = { ...settings };
+      const newSettings: any = { 
+        site_name: "Thenga Coco",
+        contact_email: "",
+        contact_phone: "",
+        contact_address: "",
+        facebook_url: "",
+        instagram_url: "",
+        twitter_url: "",
+      };
       
       data.forEach((setting) => {
         if (setting.key === 'contact_info' && typeof setting.value === 'object') {
-          // Extract contact info from the JSONB object
-          newSettings.contact_email = setting.value.email || settings.contact_email;
-          newSettings.contact_phone = setting.value.phone || settings.contact_phone;
-          newSettings.contact_address = setting.value.address || settings.contact_address;
+          newSettings.contact_email = setting.value.email || "";
+          newSettings.contact_phone = setting.value.phone || "";
+          newSettings.contact_address = setting.value.address || "";
         } else if (setting.key === 'social_media' && typeof setting.value === 'object') {
-          // Extract social media URLs from the JSONB object
-          newSettings.facebook_url = setting.value.facebook || settings.facebook_url;
-          newSettings.instagram_url = setting.value.instagram || settings.instagram_url;
-          newSettings.twitter_url = setting.value.twitter || settings.twitter_url;
-        } else {
-          // Handle simple string values
-          newSettings[setting.key] = typeof setting.value === 'string' 
+          newSettings.facebook_url = setting.value.facebook || "";
+          newSettings.instagram_url = setting.value.instagram || "";
+          newSettings.twitter_url = setting.value.twitter || "";
+        } else if (setting.key === 'site_name') {
+          newSettings.site_name = typeof setting.value === 'string' 
             ? setting.value 
             : setting.value;
         }

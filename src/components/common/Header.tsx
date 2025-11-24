@@ -12,9 +12,9 @@ import { getSiteSettings } from "@/db/api";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [settings, setSettings] = useState({
-    site_name: "CocoBloom",
-    contact_email: "info@cocobloom.com",
-    contact_phone: "+91 1234567890",
+    site_name: "Thenga Coco",
+    contact_email: "",
+    contact_phone: "",
   });
   const location = useLocation();
   const navigate = useNavigate();
@@ -30,16 +30,18 @@ const Header = () => {
   const loadSettings = async () => {
     try {
       const data = await getSiteSettings();
-      const newSettings: any = { ...settings };
+      const newSettings: any = { 
+        site_name: "Thenga Coco",
+        contact_email: "",
+        contact_phone: "",
+      };
       
       data.forEach((setting) => {
         if (setting.key === 'contact_info' && typeof setting.value === 'object') {
-          // Extract contact info from the JSONB object
-          newSettings.contact_email = setting.value.email || settings.contact_email;
-          newSettings.contact_phone = setting.value.phone || settings.contact_phone;
-        } else {
-          // Handle simple string values
-          newSettings[setting.key] = typeof setting.value === 'string' 
+          newSettings.contact_email = setting.value.email || "";
+          newSettings.contact_phone = setting.value.phone || "";
+        } else if (setting.key === 'site_name') {
+          newSettings.site_name = typeof setting.value === 'string' 
             ? setting.value 
             : setting.value;
         }
@@ -209,13 +211,13 @@ const Header = () => {
                       </Link>
                     ))}
                     <div className="pt-4 border-t space-y-3">
-                      <a href="tel:+1234567890" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+                      <a href={`tel:${settings.contact_phone}`} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
                         <Phone className="h-4 w-4" />
-                        <span>+1 (234) 567-890</span>
+                        <span>{settings.contact_phone}</span>
                       </a>
-                      <a href="mailto:info@krishnasgrove.com" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
+                      <a href={`mailto:${settings.contact_email}`} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
                         <Mail className="h-4 w-4" />
-                        <span>info@krishnasgrove.com</span>
+                        <span>{settings.contact_email}</span>
                       </a>
                     </div>
                   </div>
