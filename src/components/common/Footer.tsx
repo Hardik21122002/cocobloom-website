@@ -27,15 +27,28 @@ const Footer = () => {
   const loadSettings = async () => {
     try {
       const data = await getSiteSettings();
-      const settingsMap: Record<string, string> = {};
+      const newSettings: any = { ...settings };
+      
       data.forEach((setting) => {
-        // Handle JSONB values - they might be strings or objects
-        const value = typeof setting.value === 'string' 
-          ? setting.value 
-          : JSON.stringify(setting.value).replace(/^"|"$/g, '');
-        settingsMap[setting.key] = value;
+        if (setting.key === 'contact_info' && typeof setting.value === 'object') {
+          // Extract contact info from the JSONB object
+          newSettings.contact_email = setting.value.email || settings.contact_email;
+          newSettings.contact_phone = setting.value.phone || settings.contact_phone;
+          newSettings.contact_address = setting.value.address || settings.contact_address;
+        } else if (setting.key === 'social_media' && typeof setting.value === 'object') {
+          // Extract social media URLs from the JSONB object
+          newSettings.facebook_url = setting.value.facebook || settings.facebook_url;
+          newSettings.instagram_url = setting.value.instagram || settings.instagram_url;
+          newSettings.twitter_url = setting.value.twitter || settings.twitter_url;
+        } else {
+          // Handle simple string values
+          newSettings[setting.key] = typeof setting.value === 'string' 
+            ? setting.value 
+            : setting.value;
+        }
       });
-      setSettings((prev) => ({ ...prev, ...settingsMap }));
+      
+      setSettings(newSettings);
     } catch (error) {
       console.error("Error loading footer settings:", error);
     }
