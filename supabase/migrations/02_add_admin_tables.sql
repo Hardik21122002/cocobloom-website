@@ -192,7 +192,7 @@ CREATE POLICY "Admins can manage hero slide images" ON storage.objects
 
 -- Insert initial site settings
 INSERT INTO site_settings (key, value) VALUES
-  ('contact_info', '{"phone": "+1 (234) 567-890", "email": "info@krishnasgrove.com", "address": "123 Coconut Lane, Kerala, India"}'::jsonb),
+  ('contact_info', '{"phone": "+1 (555) 123-4567", "email": "info@thengacoco.com", "address": "123 Coconut Grove, Miami, FL 33133, USA"}'::jsonb),
   ('social_media', '{"facebook": "", "instagram": "", "twitter": "", "youtube": ""}'::jsonb),
   ('business_hours', '{"monday_friday": "9:00 AM - 6:00 PM", "saturday": "10:00 AM - 4:00 PM", "sunday": "Closed"}'::jsonb)
 ON CONFLICT (key) DO NOTHING;
@@ -206,7 +206,7 @@ ON CONFLICT DO NOTHING;
 
 -- Insert sample testimonials
 INSERT INTO testimonials (name, role, content, rating, avatar, active) VALUES
-  ('Sarah Johnson', 'Health Enthusiast', 'The quality of coconuts from Krishna''s Grove is exceptional! Fresh, organic, and delivered right to my door.', 5, 'SJ', true),
+  ('Sarah Johnson', 'Health Enthusiast', 'The quality of coconuts is exceptional! Fresh, organic, and delivered right to my door. Highly recommend!', 5, 'SJ', true),
   ('Michael Chen', 'Chef', 'As a professional chef, I demand the best ingredients. These coconuts never disappoint - perfect for my recipes!', 5, 'MC', true),
-  ('Priya Sharma', 'Wellness Coach', 'I recommend Krishna''s Grove to all my clients. Their commitment to organic farming and sustainability is admirable.', 5, 'PS', true)
+  ('Priya Sharma', 'Wellness Coach', 'I recommend these products to all my clients. Their commitment to organic farming and sustainability is admirable.', 5, 'PS', true)
 ON CONFLICT DO NOTHING;

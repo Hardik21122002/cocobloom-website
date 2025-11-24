@@ -83,15 +83,15 @@ BEGIN
   INSERT INTO testimonials (customer_name, customer_role, content, rating, avatar_initials, active) VALUES
   ('Sarah Johnson', 'Fitness Enthusiast', 'The coconut water is absolutely refreshing! I drink it after every workout and it keeps me hydrated throughout the day. The taste is pure and natural, just like drinking from a fresh coconut.', 5, 'SJ', true),
 
-  ('Michael Chen', 'Professional Chef', 'I use Thenga Coco''s virgin coconut oil in my restaurant kitchen. The quality is exceptional and it adds a wonderful flavor to our dishes. My customers love it and so do I!', 5, 'MC', true),
+  ('Michael Chen', 'Professional Chef', 'I use these virgin coconut oils in my restaurant kitchen. The quality is exceptional and it adds a wonderful flavor to our dishes. My customers love it and so do I!', 5, 'MC', true),
 
-  ('Emily Rodriguez', 'Health Coach', 'As a health coach, I recommend Thenga Coco products to all my clients. The coconut chips are a perfect healthy snack alternative, and the oils are pure and unrefined. Excellent quality!', 5, 'ER', true),
+  ('Emily Rodriguez', 'Health Coach', 'As a health coach, I recommend these products to all my clients. The coconut chips are a perfect healthy snack alternative, and the oils are pure and unrefined. Excellent quality!', 5, 'ER', true),
 
   ('David Thompson', 'Yoga Instructor', 'I''ve been using the coconut hair oil for months now and my hair has never looked better. It''s completely natural and the results are amazing. Highly recommend to everyone!', 4, 'DT', true),
 
   ('Lisa Anderson', 'Busy Mom', 'Love the convenience of having these healthy coconut products delivered to my door. My kids enjoy the coconut chips as snacks, and I use the coconut milk in my morning coffee. Great products!', 5, 'LA', true),
 
-  ('James Wilson', 'Nutritionist', 'Thenga Coco offers some of the best coconut products I''ve found. The purity and quality are evident in every product. I especially love the extra virgin coconut oil for cooking.', 4, 'JW', true);
+  ('James Wilson', 'Nutritionist', 'These are some of the best coconut products I''ve found. The purity and quality are evident in every product. I especially love the extra virgin coconut oil for cooking.', 4, 'JW', true);
 
   -- Insert Site Settings
   INSERT INTO site_settings (key, value) VALUES

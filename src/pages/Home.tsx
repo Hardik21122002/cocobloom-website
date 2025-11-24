@@ -92,7 +92,7 @@ export default function Home() {
     {
       name: "Sarah Johnson",
       role: "Health Enthusiast",
-      content: "The quality of coconuts from Krishna's Grove is exceptional! Fresh, organic, and delivered right to my door.",
+      content: "The quality of coconuts is exceptional! Fresh, organic, and delivered right to my door. Highly recommend!",
       rating: 5,
       avatar: "SJ"
     },
@@ -106,20 +106,23 @@ export default function Home() {
     {
       name: "Priya Sharma",
       role: "Wellness Coach",
-      content: "I recommend Krishna's Grove to all my clients. Their commitment to organic farming and sustainability is admirable.",
+      content: "I recommend these products to all my clients. Their commitment to organic farming and sustainability is admirable.",
       rating: 5,
       avatar: "PS"
     },
   ];
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col bg-gradient-to-b from-background via-muted/10 to-background">
       {/* Hero Section */}
       <HeroCarousel />
 
-      {/* Stats Section with Animated Background */}
-      <section className="py-20 relative overflow-hidden animated-mesh">
-        <div className="absolute inset-0 bg-gradient-radial"></div>
+      {/* Stats Section with Natural Background */}
+      <section className="py-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/5"></div>
+        <div className="absolute inset-0 opacity-5" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+        }}></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {stats.map((stat, index) => (
@@ -137,10 +140,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features Section with Gradient Background */}
+      {/* Features Section with Natural Gradient Background */}
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5"></div>
-        <div className="absolute inset-0 pattern-dots opacity-10"></div>
+        <div className="absolute inset-0 opacity-5" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.3'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+        }}></div>
         <div className="absolute top-0 left-0 w-96 h-96 bg-primary/10 rounded-full filter blur-3xl"></div>
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary/10 rounded-full filter blur-3xl"></div>
         
@@ -256,7 +261,7 @@ export default function Home() {
           )}
 
           <div className="text-center mt-16">
-            <Button asChild size="lg" className="gradient-primary border-none shadow-lg hover:shadow-glow-primary hover:scale-105 transition-all">
+            <Button asChild size="lg" className="gradient-primary border-none shadow-lg btn-enhanced btn-glow hover:scale-105">
               <Link to="/products">
                 View All Products
                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -337,7 +342,7 @@ export default function Home() {
                 type="submit" 
                 size="lg" 
                 disabled={subscribing}
-                className="h-14 px-10 bg-background text-foreground hover:bg-background/90 shadow-lg hover:scale-105 transition-all"
+                className="h-14 px-10 bg-background text-foreground hover:bg-background/90 shadow-lg btn-enhanced btn-shine hover:scale-105"
               >
                 {subscribing ? "Subscribing..." : "Subscribe"}
                 <ArrowRight className="ml-2 h-5 w-5" />

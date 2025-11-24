@@ -2,11 +2,12 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getSiteSettings } from "@/db/api";
 
-const slides = [
+const defaultSlides = [
   {
     image: "https://miaoda-site-img.s3cdn.medo.dev/images/94f91640-2eff-408a-9e5e-8005a591688f.jpg",
-    title: "Welcome to Krishna's Grove",
+    title: "Welcome to Our Store",
     subtitle: "Premium Organic Coconuts",
     description: "Experience nature's finest coconuts from our certified organic farms",
     cta: "Shop Now",
@@ -49,6 +50,34 @@ const slides = [
 export function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [siteName, setSiteName] = useState("Thenga Coco");
+  const [slides, setSlides] = useState(defaultSlides);
+
+  useEffect(() => {
+    loadSiteName();
+  }, []);
+
+  const loadSiteName = async () => {
+    try {
+      const settings = await getSiteSettings();
+      const siteNameSetting = settings.find((s) => s.key === 'site_name');
+      if (siteNameSetting) {
+        const name = typeof siteNameSetting.value === 'string' 
+          ? siteNameSetting.value 
+          : siteNameSetting.value;
+        setSiteName(name);
+        
+        const updatedSlides = [...defaultSlides];
+        updatedSlides[0] = {
+          ...updatedSlides[0],
+          title: `Welcome to ${name}`
+        };
+        setSlides(updatedSlides);
+      }
+    } catch (error) {
+      console.error("Error loading site name:", error);
+    }
+  };
 
   useEffect(() => {
     if (!isAutoPlaying) return;
@@ -58,7 +87,7 @@ export function HeroCarousel() {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, slides.length]);
 
   const goToSlide = (index: number) => {
     setCurrentSlide(index);
@@ -75,7 +104,7 @@ export function HeroCarousel() {
   };
 
   return (
-    <div className="relative h-[500px] xl:h-[650px] overflow-hidden">
+    <div className="relative h-[500px] xl:h-[650px] overflow-hidden bg-gradient-to-b from-muted/30 to-background">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -111,13 +140,13 @@ export function HeroCarousel() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button asChild size="lg" className="gradient-primary border-none shadow-lg hover:shadow-glow-primary transition-all hover:scale-105">
+                <Button asChild size="lg" className="gradient-primary border-none shadow-lg btn-enhanced btn-glow hover:scale-105">
                   <Link to={slide.link}>
                     {slide.cta}
                     <span className="ml-2">→</span>
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="glass-card hover:shadow-lg transition-all">
+                <Button asChild size="lg" variant="outline" className="glass-card hover:shadow-lg btn-shine transition-all">
                   <Link to="/contact">Get in Touch</Link>
                 </Button>
               </div>
