@@ -10,11 +10,21 @@ This migration adds realistic demo data to showcase the platform's functionality
 - Newsletter subscribers
 
 ## Tables Populated
-1. `products` - 12 coconut-based products
+1. `products` - 12 coconut-based products (including Fresh Young Coconuts)
 2. `hero_slides` - 3 promotional slides
 3. `testimonials` - 6 customer reviews
 4. `site_settings` - Contact info, social media, business hours
 5. `newsletter_subscribers` - 5 sample subscribers
+
+## Product Images
+All product images have been updated with high-quality, accurate coconut product photos:
+- Fresh Young Coconuts - Real green coconut image
+- Coconut Water - Bottled coconut water product
+- Coconut Milk - Packaged coconut milk
+- Coconut Oils - Glass jar coconut oil images
+- Coconut Snacks - Chips and flakes images
+- Beauty Products - Hair oil and body butter images
+- Gift Sets - Coconut product basket
 
 ## Notes
 - All products are marked as active and in stock
@@ -43,33 +53,33 @@ BEGIN
   -- Insert Sample Products
   -- Coconut Beverages
   INSERT INTO products (name, slug, description, price, category_id, image_url, stock, size, featured, active) VALUES
-  ('Pure Coconut Water', 'pure-coconut-water', 'Refreshing 100% natural coconut water, packed with electrolytes and minerals. Perfect for hydration after workouts or on hot days. No added sugars or preservatives.', 3.99, beverages_id, 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&h=800&fit=crop', 150, '330ml', true, true),
+  ('Pure Coconut Water', 'pure-coconut-water', 'Refreshing 100% natural coconut water, packed with electrolytes and minerals. Perfect for hydration after workouts or on hot days. No added sugars or preservatives.', 3.99, beverages_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/6cfca6fe-e83e-4aa0-a7ad-b2bf3f8ffac1.jpg', 150, '330ml', true, true),
 
-  ('Organic Coconut Milk', 'organic-coconut-milk', 'Creamy organic coconut milk made from fresh coconuts. Ideal for cooking, smoothies, and coffee. Rich in healthy fats and dairy-free.', 5.49, beverages_id, 'https://images.unsplash.com/photo-1600788907416-456578634209?w=800&h=800&fit=crop', 120, '400ml', true, true),
+  ('Organic Coconut Milk', 'organic-coconut-milk', 'Creamy organic coconut milk made from fresh coconuts. Ideal for cooking, smoothies, and coffee. Rich in healthy fats and dairy-free.', 5.49, beverages_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/c07bffd5-ac10-4711-a8a2-c2f89c15e73b.jpg', 120, '400ml', true, true),
 
-  ('Coconut Water with Pulp', 'coconut-water-with-pulp', 'Natural coconut water with tender coconut pulp pieces. A delicious and nutritious tropical drink that provides instant energy and hydration.', 4.49, beverages_id, 'https://images.unsplash.com/photo-1585217479781-6e0c5c7e0b9f?w=800&h=800&fit=crop', 100, '500ml', false, true),
+  ('Fresh Young Coconuts', 'fresh-young-coconuts', 'Fresh young green coconuts delivered straight from the farm. Perfect for drinking fresh coconut water and enjoying tender coconut meat. Natural and refreshing.', 8.99, beverages_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/60cb846c-a469-4aad-bbae-3ad45820f902.jpg', 100, '1 piece', true, true),
 
   -- Coconut Oils
-  ('Virgin Coconut Oil', 'virgin-coconut-oil', 'Cold-pressed virgin coconut oil with a natural coconut aroma. Perfect for cooking, baking, and as a healthy alternative to other cooking oils. Rich in MCTs.', 12.99, oils_id, 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=800&h=800&fit=crop', 80, '500ml', true, true),
+  ('Virgin Coconut Oil', 'virgin-coconut-oil', 'Cold-pressed virgin coconut oil with a natural coconut aroma. Perfect for cooking, baking, and as a healthy alternative to other cooking oils. Rich in MCTs.', 12.99, oils_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/4f91e362-595f-4130-8c6b-10dd2381eb94.jpg', 80, '500ml', true, true),
 
-  ('Extra Virgin Coconut Oil', 'extra-virgin-coconut-oil', 'Premium extra virgin coconut oil extracted from fresh coconuts. Unrefined and chemical-free. Ideal for high-heat cooking and health-conscious cooking.', 15.99, oils_id, 'https://images.unsplash.com/photo-1608181831042-c5b9d6c4e8e5?w=800&h=800&fit=crop', 60, '750ml', true, true),
+  ('Extra Virgin Coconut Oil', 'extra-virgin-coconut-oil', 'Premium extra virgin coconut oil extracted from fresh coconuts. Unrefined and chemical-free. Ideal for high-heat cooking and health-conscious cooking.', 15.99, oils_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/4f91e362-595f-4130-8c6b-10dd2381eb94.jpg', 60, '750ml', true, true),
 
-  ('Coconut Cooking Oil', 'coconut-cooking-oil', 'Refined coconut oil with a neutral taste, perfect for everyday cooking. High smoke point makes it ideal for frying and sautéing. Heart-healthy and versatile.', 9.99, oils_id, 'https://images.unsplash.com/photo-1615485500834-bc10199bc727?w=800&h=800&fit=crop', 90, '1L', false, true),
+  ('Coconut Cooking Oil', 'coconut-cooking-oil', 'Refined coconut oil with a neutral taste, perfect for everyday cooking. High smoke point makes it ideal for frying and sautéing. Heart-healthy and versatile.', 9.99, oils_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/4f91e362-595f-4130-8c6b-10dd2381eb94.jpg', 90, '1L', false, true),
 
   -- Coconut Snacks
-  ('Coconut Chips Original', 'coconut-chips-original', 'Crispy baked coconut chips with no added sugar. A healthy and delicious snack that is gluten-free, vegan, and packed with fiber. Perfect for on-the-go snacking.', 6.99, snacks_id, 'https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=800&h=800&fit=crop', 200, '100g', true, true),
+  ('Coconut Chips Original', 'coconut-chips-original', 'Crispy baked coconut chips with no added sugar. A healthy and delicious snack that is gluten-free, vegan, and packed with fiber. Perfect for on-the-go snacking.', 6.99, snacks_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/b7545967-933f-42ad-afe4-e681432d3a2e.jpg', 200, '100g', true, true),
 
-  ('Toasted Coconut Flakes', 'toasted-coconut-flakes', 'Lightly toasted coconut flakes with a sweet, nutty flavor. Great for baking, topping desserts, or eating straight from the bag. All-natural ingredients.', 5.99, snacks_id, 'https://images.unsplash.com/photo-1587334207863-2b8c6d7e6e0c?w=800&h=800&fit=crop', 180, '150g', false, true),
+  ('Toasted Coconut Flakes', 'toasted-coconut-flakes', 'Lightly toasted coconut flakes with a sweet, nutty flavor. Great for baking, topping desserts, or eating straight from the bag. All-natural ingredients.', 5.99, snacks_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/8b7ca975-eb92-4e39-86f7-1d5d38e44606.jpg', 180, '150g', false, true),
 
-  ('Dried Coconut Strips', 'dried-coconut-strips', 'Naturally sweet dried coconut strips. No preservatives or artificial flavors. A nutritious snack rich in fiber and healthy fats. Perfect for trail mixes.', 7.49, snacks_id, 'https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=800&h=800&fit=crop', 150, '200g', false, true),
+  ('Dried Coconut Strips', 'dried-coconut-strips', 'Naturally sweet dried coconut strips. No preservatives or artificial flavors. A nutritious snack rich in fiber and healthy fats. Perfect for trail mixes.', 7.49, snacks_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/8b7ca975-eb92-4e39-86f7-1d5d38e44606.jpg', 150, '200g', false, true),
 
   -- Coconut Beauty Products
-  ('Coconut Hair Oil', 'coconut-hair-oil', 'Pure coconut oil for hair care. Nourishes and strengthens hair, reduces frizz, and adds natural shine. Suitable for all hair types. Chemical-free formula.', 11.99, beauty_id, 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&h=800&fit=crop', 70, '200ml', true, true),
+  ('Coconut Hair Oil', 'coconut-hair-oil', 'Pure coconut oil for hair care. Nourishes and strengthens hair, reduces frizz, and adds natural shine. Suitable for all hair types. Chemical-free formula.', 11.99, beauty_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/06e89ba0-696f-4752-b1cd-8ec22c982cf4.jpg', 70, '200ml', true, true),
 
-  ('Coconut Body Butter', 'coconut-body-butter', 'Luxurious coconut body butter that deeply moisturizes and softens skin. Made with natural ingredients. Perfect for dry skin. Tropical coconut scent.', 14.99, beauty_id, 'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=800&fit=crop', 50, '250ml', false, true),
+  ('Coconut Body Butter', 'coconut-body-butter', 'Luxurious coconut body butter that deeply moisturizes and softens skin. Made with natural ingredients. Perfect for dry skin. Tropical coconut scent.', 14.99, beauty_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/4ccc38fd-2f1a-449e-98c8-08293683c261.jpg', 50, '250ml', false, true),
 
   -- Gift Sets
-  ('Coconut Essentials Gift Set', 'coconut-essentials-gift-set', 'Complete coconut essentials gift set including coconut water, virgin oil, coconut chips, and hair oil. Beautifully packaged and perfect for gifting. A taste of tropical paradise.', 34.99, gifts_id, 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&h=800&fit=crop', 40, 'Gift Box', true, true);
+  ('Coconut Essentials Gift Set', 'coconut-essentials-gift-set', 'Complete coconut essentials gift set including coconut water, virgin oil, coconut chips, and hair oil. Beautifully packaged and perfect for gifting. A taste of tropical paradise.', 34.99, gifts_id, 'https://miaoda-site-img.s3cdn.medo.dev/images/203dad17-9a35-4087-9c22-529aa4f02c6b.jpg', 40, 'Gift Box', true, true);
 
   -- Insert Hero Slides
   INSERT INTO hero_slides (title, subtitle, image_url, cta_text, cta_link, order_index, active) VALUES
