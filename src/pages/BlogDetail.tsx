@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { getBlogBySlug, incrementBlogViews } from "@/db/api";
 import type { Blog } from "@/types/types";
 import { Button } from "@/components/ui/button";

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useLocation, Link } from "react-router";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { supabase } from "@/db/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

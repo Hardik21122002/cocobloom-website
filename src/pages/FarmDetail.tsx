@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router";
+import { useParams, Link } from "react-router-dom";
 import { getFarmBySlug, getProducts } from "@/db/api";
 import { useCart } from "@/hooks/useCart";
 import type { Farm, Product } from "@/types/types";

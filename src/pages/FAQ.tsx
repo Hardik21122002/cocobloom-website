@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { HelpCircle, Package, Truck, CreditCard, RefreshCw, Shield, MessageCircle } from "lucide-react";
 import { getSiteSetting } from "@/db/api";
 
