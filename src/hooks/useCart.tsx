@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 import type { Product } from "@/types/types";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface CartItem {
   product: Product;
@@ -27,14 +28,32 @@ export const useCart = () => {
 };
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
+  const { user } = useAuth();
+  
+  // Get cart key based on user - each user has their own cart
+  const getCartKey = () => {
+    if (user?.id) {
+      return `thenga-coco-cart-${user.id}`;
+    }
+    return "thenga-coco-cart-guest";
+  };
+
   const [items, setItems] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem("thenga-coco-cart");
+    const saved = localStorage.getItem(getCartKey());
     return saved ? JSON.parse(saved) : [];
   });
 
+  // Update cart when user changes (login/logout)
   useEffect(() => {
-    localStorage.setItem("thenga-coco-cart", JSON.stringify(items));
-  }, [items]);
+    const cartKey = getCartKey();
+    const saved = localStorage.getItem(cartKey);
+    setItems(saved ? JSON.parse(saved) : []);
+  }, [user?.id]);
+
+  // Save cart to localStorage whenever items change
+  useEffect(() => {
+    localStorage.setItem(getCartKey(), JSON.stringify(items));
+  }, [items, user?.id]);
 
   const addItem = (product: Product, quantity = 1) => {
     setItems((current) => {
