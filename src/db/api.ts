@@ -433,6 +433,15 @@ export const updateFarm = async (id: string, updates: Partial<Farm>): Promise<Fa
   return data;
 };
 
+export const deleteFarm = async (id: string): Promise<void> => {
+  const { error } = await supabase
+    .from("farms")
+    .delete()
+    .eq("id", id);
+  
+  if (error) throw error;
+};
+
 // Farm Review API
 export const getFarmReviews = async (farmId: string): Promise<FarmReviewWithProfile[]> => {
   const { data, error } = await supabase

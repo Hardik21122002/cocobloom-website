@@ -19,17 +19,29 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getFarms, createFarm, updateFarm } from "@/db/api";
+import { getFarms, createFarm, updateFarm, deleteFarm } from "@/db/api";
 import { toast } from "sonner";
-import { Plus, Edit, MapPin, Star } from "lucide-react";
+import { Plus, Edit, MapPin, Star, Trash2 } from "lucide-react";
 import type { Farm } from "@/types/types";
 import { Switch } from "@/components/ui/switch";
 import { formatPrice } from "@/lib/currency";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export function AdminFarms() {
   const [farms, setFarms] = useState<Farm[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deletingFarm, setDeletingFarm] = useState<Farm | null>(null);
   const [editingFarm, setEditingFarm] = useState<Farm | null>(null);
   const [formData, setFormData] = useState({
     name: "",
@@ -104,6 +116,26 @@ export function AdminFarms() {
       farm_size_hectares: farm.farm_size_hectares || 10,
     });
     setDialogOpen(true);
+  };
+
+  const handleDeleteClick = (farm: Farm) => {
+    setDeletingFarm(farm);
+    setDeleteDialogOpen(true);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!deletingFarm) return;
+
+    try {
+      await deleteFarm(deletingFarm.id);
+      toast.success("Farm deleted successfully!");
+      setDeleteDialogOpen(false);
+      setDeletingFarm(null);
+      loadFarms();
+    } catch (error) {
+      console.error("Error deleting farm:", error);
+      toast.error("Failed to delete farm");
+    }
   };
 
   const resetForm = () => {
@@ -424,14 +456,24 @@ export function AdminFarms() {
                         )}
                       </TableCell>
                       <TableCell className="text-right">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleEdit(farm)}
-                          className="hover:bg-primary/10 hover:text-primary"
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleEdit(farm)}
+                            className="hover:bg-primary/10 hover:text-primary"
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleDeleteClick(farm)}
+                            className="hover:bg-destructive/10 hover:text-destructive"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))
@@ -441,6 +483,29 @@ export function AdminFarms() {
           </div>
         </CardContent>
       </Card>
+
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Farm</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete <strong>{deletingFarm?.name}</strong>? 
+              This action cannot be undone and will remove all associated data.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setDeletingFarm(null)}>
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDeleteConfirm}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
