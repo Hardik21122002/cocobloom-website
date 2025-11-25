@@ -45,7 +45,7 @@ export default function Register() {
       if (error) throw error;
 
       if (data.user) {
-        toast.success("Registration successful! Welcome to CocoFarms!");
+        toast.success("Registration successful! Welcome to Thenga Coco!");
         navigate("/");
       }
     } catch (error: any) {
@@ -61,7 +61,7 @@ export default function Register() {
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl font-bold text-center">Create Account</CardTitle>
           <CardDescription className="text-center">
-            Join CocoFarms and discover premium coconut products
+            Join Thenga Coco and discover premium coconut products
           </CardDescription>
         </CardHeader>
         <CardContent>

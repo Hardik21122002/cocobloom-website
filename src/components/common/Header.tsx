@@ -192,7 +192,7 @@ const Header = () => {
                         <span className="text-primary-foreground font-bold text-2xl">🌴</span>
                       </div>
                       <div>
-                        <span className="text-lg font-bold gradient-text block">CocoFarms</span>
+                        <span className="text-lg font-bold gradient-text block">Thenga Coco</span>
                         <span className="text-[9px] text-muted-foreground">PREMIUM COCONUT PRODUCTS</span>
                       </div>
                     </div>
