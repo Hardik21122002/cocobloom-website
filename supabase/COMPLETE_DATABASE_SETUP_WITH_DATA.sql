@@ -37,6 +37,8 @@
   - Farm information for transparency
   - Everything needed to start selling!
   
+  ⚠️ FIXED: SQL syntax error with UPDATE LIMIT statements
+  
 ================================================================================
 */
 
@@ -697,18 +699,27 @@ VALUES
 -- Update some products to link to farms
 UPDATE products 
 SET farm_id = (SELECT id FROM farms WHERE slug = 'green-valley-farm' LIMIT 1)
-WHERE category_id = (SELECT id FROM categories WHERE slug = 'coconut-oil' LIMIT 1)
-LIMIT 2;
+WHERE id IN (
+  SELECT id FROM products 
+  WHERE category_id = (SELECT id FROM categories WHERE slug = 'coconut-oil' LIMIT 1)
+  LIMIT 2
+);
 
 UPDATE products 
 SET farm_id = (SELECT id FROM farms WHERE slug = 'coastal-breeze-plantation' LIMIT 1)
-WHERE category_id = (SELECT id FROM categories WHERE slug = 'coconut-water' LIMIT 1)
-LIMIT 2;
+WHERE id IN (
+  SELECT id FROM products 
+  WHERE category_id = (SELECT id FROM categories WHERE slug = 'coconut-water' LIMIT 1)
+  LIMIT 2
+);
 
 UPDATE products 
 SET farm_id = (SELECT id FROM farms WHERE slug = 'sunrise-organic-farms' LIMIT 1)
-WHERE category_id = (SELECT id FROM categories WHERE slug = 'coconut-snacks' LIMIT 1)
-LIMIT 2;
+WHERE id IN (
+  SELECT id FROM products 
+  WHERE category_id = (SELECT id FROM categories WHERE slug = 'coconut-snacks' LIMIT 1)
+  LIMIT 2
+);
 /*
 # Create Blogs Table
 
