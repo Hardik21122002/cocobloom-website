@@ -7,15 +7,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Loader2, CreditCard, Smartphone } from "lucide-react";
 import { formatPrice } from "@/lib/currency";
+import DynamicQrCode from "@/components/ui/DynamicQrCode";
 
 export default function Checkout() {
   const { user } = useAuth();
   const { items, getTotal } = useCart();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState("card");
   const [formData, setFormData] = useState({
     name: "",
     email: user?.email || "",
@@ -30,6 +33,12 @@ export default function Checkout() {
     setLoading(true);
 
     try {
+      if (paymentMethod === "upi") {
+        toast.success("UPI payment initiated. Please scan the QR code or use your UPI app.");
+        setLoading(false);
+        return;
+      }
+
       const orderItems = items.map((item) => ({
         name: item.product.name,
         price: item.product.price,
@@ -71,7 +80,7 @@ export default function Checkout() {
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-8">Checkout</h1>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 space-y-6">
           <Card>
             <CardHeader>
               <CardTitle>Shipping Information</CardTitle>
@@ -143,11 +152,97 @@ export default function Checkout() {
                     />
                   </div>
                 </div>
-                <Button type="submit" className="w-full" size="lg" disabled={loading}>
-                  {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Proceed to Payment
-                </Button>
               </form>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Payment Method</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
+                <div className="space-y-4">
+                  <div className="flex items-center space-x-3 border rounded-lg p-4 cursor-pointer hover:bg-muted/50 transition-colors">
+                    <RadioGroupItem value="card" id="card" />
+                    <Label htmlFor="card" className="flex items-center gap-2 cursor-pointer flex-1">
+                      <CreditCard className="h-5 w-5" />
+                      <span className="font-medium">Credit / Debit Card</span>
+                    </Label>
+                  </div>
+
+                  <div className="flex items-center space-x-3 border rounded-lg p-4 cursor-pointer hover:bg-muted/50 transition-colors">
+                    <RadioGroupItem value="upi" id="upi" />
+                    <Label htmlFor="upi" className="flex items-center gap-2 cursor-pointer flex-1">
+                      <Smartphone className="h-5 w-5" />
+                      <span className="font-medium">UPI Payment</span>
+                    </Label>
+                  </div>
+                </div>
+              </RadioGroup>
+
+              {paymentMethod === "upi" && (
+                <div className="mt-6 space-y-4">
+                  <div className="border-t pt-4">
+                    <h3 className="font-semibold mb-3">Select UPI App</h3>
+                    <div className="grid grid-cols-3 gap-3">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-auto py-3 flex flex-col items-center gap-2"
+                      >
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white font-bold text-lg">
+                          G
+                        </div>
+                        <span className="text-xs">Google Pay</span>
+                      </Button>
+
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-auto py-3 flex flex-col items-center gap-2"
+                      >
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg">
+                          P
+                        </div>
+                        <span className="text-xs">PhonePe</span>
+                      </Button>
+
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-auto py-3 flex flex-col items-center gap-2"
+                      >
+                        <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg">
+                          C
+                        </div>
+                        <span className="text-xs">Cred Pay</span>
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="border-t pt-4">
+                    <h3 className="font-semibold mb-3 text-center">Or Scan QR Code</h3>
+                    <div className="flex justify-center">
+                      <DynamicQrCode>
+                        <p className="text-xs text-center mt-2 text-muted-foreground">
+                          Scan with any UPI app
+                        </p>
+                      </DynamicQrCode>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <Button
+                onClick={handleSubmit}
+                className="w-full mt-6"
+                size="lg"
+                disabled={loading}
+              >
+                {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {paymentMethod === "upi" ? "Confirm UPI Payment" : "Proceed to Payment"}
+              </Button>
             </CardContent>
           </Card>
         </div>

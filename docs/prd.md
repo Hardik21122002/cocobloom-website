@@ -17,32 +17,31 @@ An e-commerce platform specializing in coconut-based products from Krishna Cocon
 - Quick Links section with working navigation to key pages (About Us, Contact, FAQs, Shipping Info, Returns Policy)
 - Categories section with functional navigation to all product categories
 - Support section with working links to customer service, live chat, help center, and contact form
-\n### 3.2 Product Catalog
+
+### 3.2 Product Catalog
 - Product listing pages organized by categories (beverages, oils, snacks, beauty products, fresh coconuts)\n- Product filtering options (price range in ₹, product type, size, origin farm)
 - Product sorting functionality (newest, price, popularity, farm location)
 - Grid and list view options\n- Quick view functionality for products
 - Farm filter to show products from specific farms
-- **Pagination controls at bottom of product listing (showing 12 products per page with page numbers and next/previous buttons)**
-
-### 3.3 Product Detail Pages
+- Pagination controls at bottom of product listing (showing 12 products per page with page numbers and next/previous buttons)
+\n### 3.3 Product Detail Pages
 - High-quality product images with zoom functionality\n- Detailed product descriptions and specifications
 - Nutritional information and ingredients list
 - Price displayed in Indian Rupees (₹) with availability status
 - Add to cart functionality\n- Related product recommendations
 - Customer reviews and ratings section
 - Farm origin information with clickable link to farm profile
-- Farm-specific pricing display\n\n### 3.4 Farm-to-Customer Program (Core Feature)
+- Farm-specific pricing display
+\n### 3.4 Farm-to-Customer Program (Core Feature)
 - Farm selection interface on homepage and dedicated farms page
 - Interactive farm map showing Krishna Coconut Farm and partner farm locations with functional navigation
-- **Enhanced farm listing UI with improved visual design:**
-  + Modern card-based layout with gradient borders and hover effects
+- Enhanced farm listing UI with improved visual design:\n  + Modern card-based layout with gradient borders and hover effects
   + Large farm thumbnail images (300x200px) with gradient overlay
   + Farm name displayed prominently with gradient text effect
-  + Brief farm description preview (2-3 lines)\n  + Farm location badge with gradient background
-  + Product count indicator for each farm
-  + **Redesigned 'View Farm & Products' button with gradient fill, rounded corners, and smooth hover animation**
+  + Brief farm description preview (2-3 lines)\n  + Farm location badge with gradient background\n  + Product count indicator for each farm
+  + Redesigned 'View Farm & Products' button with gradient fill, rounded corners, and smooth hover animation
   + Consistent spacing and alignment across all farm cards
-- **Pagination for farm listing (displaying 9 farms per page with page navigation controls)**
+- Pagination for farm listing (displaying 9 farms per page with page navigation controls)
 - Comprehensive farm profile pages including:
   + Farm photo galleries\n  + Detailed farm descriptions and farmer stories
   + Farm certifications and quality standards
@@ -51,7 +50,8 @@ An e-commerce platform specializing in coconut-based products from Krishna Cocon
 - Fresh coconut ordering system with harvest scheduling
 - Delivery timeline calculator based on customer location
 - Subscription options for regular fresh coconut deliveries with pricing in ₹
-- Farm visit booking functionality\n- Working internal navigation within farms page (farm list, map view, featured farms)
+- Farm visit booking functionality
+- Working internal navigation within farms page (farm list, map view, featured farms)
 
 ### 3.5 Shopping Cart\n- Cart summary with product thumbnail images, names, and quantities
 - Visual display of coconut products with clear product photos
@@ -72,11 +72,20 @@ An e-commerce platform specializing in coconut-based products from Krishna Cocon
 - Razorpay payment gateway integration configured for India
 - Currency: Indian Rupee (INR/₹)
 - Supported payment methods:\n  + Credit/Debit Cards (Visa, Mastercard, American Express, RuPay, Maestro)
-  + UPI (Unified Payments Interface)\n  + Net Banking (50+ banks supported)
-  + Wallets (Paytm, PhonePe, Google Pay, Mobikwik, Freecharge, Airtel Money)
+  + UPI (Unified Payments Interface) - prominently displayed\n  + UPI Apps with dedicated icons and buttons:\n    * Google Pay
+    * PhonePe
+    * CRED Pay
+  + UPI QR Code display for direct scanning and payment
+  + Net Banking (50+ banks supported)
+  + Wallets (Paytm, Mobikwik, Freecharge, Airtel Money)
   + EMI options (Credit Card EMI, Debit Card EMI, Cardless EMI)
-  + Pay Later options (LazyPay, PayLater by ICICI)\n- Secure payment processing with PCI DSS Level 1 compliance
-- Real-time payment confirmation\n- Automatic invoice generation in ₹
+  + Pay Later options (LazyPay, PayLater by ICICI)\n- Payment interface design:\n  + Clear visual separation of payment method categories
+  + Large, recognizable icons for UPI apps (Google Pay, PhonePe, CRED Pay)
+  + Prominent QR code display section with instructions
+  + One-click selection for preferred UPI app
+  + QR code generation for UPI payments with amount pre-filled
+- Secure payment processing with PCI DSS Level 1 compliance
+- Real-time payment confirmation\n- Automatic invoice generation in₹
 - Refund processing through Razorpay dashboard
 - Payment failure handling with retry options
 - GST (Goods and Services Tax) calculation and display
@@ -86,7 +95,7 @@ An e-commerce platform specializing in coconut-based products from Krishna Cocon
 - Subscription and recurring payment support
 
 ### 3.8 User Account\n- User registration and login\n- Profile management\n- Order history tracking with amounts in ₹
-- **Pagination for order history (displaying 10 orders per page)**
+- Pagination for order history (displaying 10 orders per page)
 - Saved addresses (Indian format)
 - Wishlist functionality\n- Farm subscription management
 - Loyalty points dashboard with rupee value display
@@ -96,14 +105,14 @@ An e-commerce platform specializing in coconut-based products from Krishna Cocon
 - Sustainability and farming practices stories
 - Video content from Krishna Coconut Farm
 - Seasonal coconut guides
-- **Pagination for blog listing page (displaying 6 articles per page)**
-- **5 New Featured Blog Articles with Full Content:**
-\n#### Blog Article 1: '10 Amazing Health Benefits of Coconut Water You Need to Know'
+- Pagination for blog listing page (displaying 6 articles per page)
+- 5New Featured Blog Articles with Full Content:\n\n#### Blog Article 1: '10 Amazing Health Benefits of Coconut Water You Need to Know'
 **Full Content:**
 Coconut water has been celebrated for centuries as nature's sports drink, and modern science continues to validate its incredible health benefits. This clear, refreshing liquid from young green coconuts is packed with electrolytes, vitamins, and minerals that support overall wellness.\n
 1. **Natural Hydration Powerhouse**: Coconut water contains five essential electrolytes - potassium, sodium, magnesium, phosphorus, and calcium - making it superior to most commercial sports drinks for rehydration after exercise or illness.
 
-2. **Heart Health Support**: Rich in potassium (about 600mg per cup), coconut water helps regulate blood pressure and supports cardiovascular function. Studies show regular consumption may reduce the risk of heart disease.\n
+2. **Heart Health Support**: Rich in potassium (about 600mg per cup), coconut water helps regulate blood pressure and supports cardiovascular function. Studies show regular consumption may reduce the risk of heart disease.
+
 3. **Aids Digestion**: The bioactive enzymes in coconut water help improve digestion and metabolism. It's gentle on the stomach and can help relieve acid reflux and indigestion.
 
 4. **Blood Sugar Management**: Research indicates that coconut water may help regulate blood sugar levels and improve insulin sensitivity, making it beneficial for people managing diabetes.
@@ -535,9 +544,9 @@ Explore our full range of nutritionally superior coconut products and experience
 ### 3.12 FAQ Page
 - Frequently asked questions organized by categories
 - Search functionality for FAQs
-- Email Us section with:\n  + **Display correct email address from contact information settings**
-  + **Working mailto: link that opens user's email client with correct recipient address**
-  + **Email address must match the original email configured in Contact Info section**
+- Email Us section with:\n  + Display correct email address from contact information settings
+  + Working mailto: link that opens user's email client with correct recipient address
+  + Email address must match the original email configured in Contact Info section
   + Proper form submission if contact form is included
 - Expandable/collapsible question sections
 - Related articles suggestions
@@ -571,7 +580,7 @@ Explore our full range of nutritionally superior coconut products and experience
   + Set image order and transition timing
   + Preview slideshow\n\n#### 3.17.2 Farm Management Module (Enhanced)
 - Farm list view with search and filter options
-- **Pagination for farm list in admin (displaying 15 farms per page)**
+- Pagination for farm list in admin (displaying 15 farms per page)
 - Add new farm functionality:\n  + Farm name and description input
   + Farm location (address and map coordinates)
   + Upload multiple farm images (landscapes, facilities, harvest scenes)
@@ -588,7 +597,8 @@ Explore our full range of nutritionally superior coconut products and experience
   + Reorder images via drag-and-drop
   + Delete individual images
   + Add image captions and descriptions
-- Farm content editor:\n  + Rich text editor for farm descriptions
+- Farm content editor:
+  + Rich text editor for farm descriptions
   + Update farm story sections
   + Edit farmer profiles and bios
   + Manage farm certifications display
@@ -608,10 +618,10 @@ Explore our full range of nutritionally superior coconut products and experience
   + Bulk price change tools
   + Price history tracking
   + Farm-wise price comparison view
-- **Pagination for product list in admin (displaying 20 products per page)**
+- Pagination for product list in admin (displaying 20 products per page)
 \n#### 3.17.4 Blog Management Module
 - Blog post list view with search and filter options
-- **Pagination for blog post list in admin (displaying 15 posts per page)**
+- Pagination for blog post list in admin (displaying 15 posts per page)
 - Add new blog post functionality:
   + Blog title and content input with WYSIWYG editor
   + Rich text formatting options (headings, bold, italic, lists, links)
@@ -644,17 +654,23 @@ Explore our full range of nutritionally superior coconut products and experience
   + Tag suggestions based on content
 - Blog preview functionality before publishing
 - Blog analytics dashboard (views, engagement metrics)
-\n#### 3.17.5 Payment Configuration
+
+#### 3.17.5 Payment Configuration
 - Razorpay API key management (test and live keys)
-- Payment method enable/disable options
+- Payment method enable/disable options:\n  + Toggle UPI payment option
+  + Enable/disable specific UPI apps (Google Pay, PhonePe, CRED Pay)
+  + QR code generation settings
+  + Configure UPI payment display preferences
 - Transaction history and reports in₹
-- **Pagination for transaction history (displaying 25 transactions per page)**
+- Pagination for transaction history (displaying 25 transactions per page)
 - Refund management interface
 - GST rate configuration
 - Webhook URL configuration
 - Settlement reports and payout tracking
-\n#### 3.17.6 Navigation & Content Management
-- Quick Links section management:\n  + Add/edit/delete quick links
+
+#### 3.17.6 Navigation & Content Management
+- Quick Links section management:
+  + Add/edit/delete quick links
   + Set link URLs and labels
   + Reorder links\n  + Test link functionality
 - Categories navigation management:
@@ -669,12 +685,12 @@ Explore our full range of nutritionally superior coconut products and experience
   + Configure live chat settings
 \n#### 3.17.7 Contact Information Management
 - Update company contact details:\n  + Phone number management
-  + **Email address configuration (this email will be used across the website including FAQ page)**
+  + Email address configuration (this email will be used across the website including FAQ page)
   + Physical address updates
   + Business hours settings
 - Manage customer service information\n- Edit social media links
 - Verify and test all contact form redirections
-- **Ensure email address consistency across all pages (Contact, FAQ, etc.)**
+- Ensure email address consistency across all pages (Contact, FAQ, etc.)
 
 #### 3.17.8 Blog Content Management
 - Create/edit/delete blog articles
@@ -682,14 +698,13 @@ Explore our full range of nutritionally superior coconut products and experience
 - Manage article categories and tags
 \n#### 3.17.9 Order & Customer Management
 - Order management and tracking with payment status
-- **Pagination for order list (displaying 20 orders per page)**
-- Customer data management\n- **Pagination for customer list (displaying 25 customers per page)**
+- Pagination for order list (displaying 20 orders per page)\n- Customer data management\n- Pagination for customer list (displaying 25 customers per page)
 - Newsletter subscriber list management
-- **Pagination for subscriber list (displaying 30 subscribers per page)**
-\n#### 3.17.10 Website Settings
+- Pagination for subscriber list (displaying 30 subscribers per page)
+
+#### 3.17.10 Website Settings
 - General website configuration options
-- Company information settings (name, branding)
-- SEO settings\n- Email notification templates
+- Company information settings (name, branding)\n- SEO settings\n- Email notification templates
 - Shipping and delivery settings
 \n## 4. Product Categories
 - Coconut Beverages (coconut water, coconut milk)\n- Coconut Oils (cooking oil, virgin coconut oil)
@@ -718,26 +733,29 @@ Explore our full range of nutritionally superior coconut products and experience
 - Interactive Effects: Gradient shift on hover (transition: 0.4s ease), parallax scrolling with gradient overlay depth, smooth morphing animations between gradient states, magnetic cursor effect on interactive elements
 - Visual Hierarchy: Large gradient-filled headings (48-64px), medium section titles with gradient text effect (background-clip: text), clear content separation using gradient divider lines
 \n### 5.4 Product Pages
-- Card Design: White cards with gradient border glow on hover, product images with subtle gradient overlay at bottom for price display in ₹, floating '+' button with gradient fill for quick add\n- Grid Layout: Masonry-style responsive grid (3columns desktop, 2 tablet, 1 mobile) with varied card heights, gradient loading skeleton screens\n- Product Details: Gradient progress bars for stock levels, gradient badges for new/featured items, smooth image carousel with gradient navigation arrows\n- **Pagination Design: Modern pagination bar with gradient background, numbered page buttons with gradient hover effects, previous/next arrows with smooth transitions**
-
-### 5.5 Shopping Cart & Checkout
+- Card Design: White cards with gradient border glow on hover, product images with subtle gradient overlay at bottom for price display in ₹, floating '+' button with gradient fill for quick add\n- Grid Layout: Masonry-style responsive grid (3columns desktop, 2 tablet, 1 mobile) with varied card heights, gradient loading skeleton screens\n- Product Details: Gradient progress bars for stock levels, gradient badges for new/featured items, smooth image carousel with gradient navigation arrows\n- Pagination Design: Modern pagination bar with gradient background, numbered page buttons with gradient hover effects, previous/next arrows with smooth transitions
+\n### 5.5 Shopping Cart & Checkout
 - Cart Interface: Streamlined single-page cart with gradient summary card, product thumbnails with gradient quantity badges, gradient progress stepper for checkout stages\n- Payment Section: Razorpay payment form with gradient card input fields, secure payment badge with gradient background, supported payment method icons with gradient hover effects
-- Visual Feedback: Gradient success animations for item additions and payment confirmation, smooth slide transitions between checkout steps, gradient loading states for payment processing
-- Trust Elements: Gradient security badges, Razorpay payment icons with subtle gradient backgrounds, gradient-highlighted total price section in₹
+- UPI Payment Display:\n  + Prominent UPI section with gradient header
+  + Large, recognizable icons for Google Pay, PhonePe, and CRED Pay with gradient borders
+  + Interactive button design with gradient fill and hover animations
+  + QR code display area with gradient frame and scanning instructions
+  + Clear visual hierarchy separating UPI from other payment methods
+- Visual Feedback: Gradient success animations for item additions and payment confirmation, smooth slide transitions between checkout steps, gradient loading states for payment processing\n- Trust Elements: Gradient security badges, Razorpay payment icons with subtle gradient backgrounds, gradient-highlighted total price section in₹
 
 ### 5.6 Content Layout Optimization
 - Improved Content Alignment: Left-aligned text blocks with consistent60-80character line length for readability, centered headings with gradient underlines, balanced image-to-text ratios (40:60)\n- Section Spacing: Consistent vertical rhythm with 80px section gaps, 40px between content blocks, 24px paragraph spacing\n- Typography Hierarchy: Clear size progression (H1: 48px, H2: 36px, H3: 28px, Body: 16px) with gradient accent colors for emphasis
 - Mobile Optimization: Single-column flow with full-width gradient sections, touch-friendly 48px minimum button heights, collapsible sections with gradient expand indicators
 
 ### 5.7 Interactive Elements & Animations
-- Gradient hover effects with0.3s cubic-bezier transitions\n- Scroll-triggered fade-in animations with gradient reveals
+- Gradient hover effects with0.3s cubic-bezier transitions
+- Scroll-triggered fade-in animations with gradient reveals
 - Micro-interactions: Gradient ripple effect on button clicks, smooth gradient color shifts on form focus states
 - Loading animations: Gradient shimmer effect for content placeholders, animated gradient spinner for page loads
-- Page transitions: Gradient wipe transitions between major sections\n- **Pagination animations: Smooth page number transitions, gradient loading indicator during page changes**
+- Page transitions: Gradient wipe transitions between major sections\n- Pagination animations: Smooth page number transitions, gradient loading indicator during page changes
 
 ### 5.8 Farm-to-Customer Section
-- **Enhanced Visual Style:**
-  + Modern card-based layout with 3-column grid (desktop), 2-column (tablet), 1-column (mobile)
+- Enhanced Visual Style:\n  + Modern card-based layout with 3-column grid (desktop), 2-column (tablet), 1-column (mobile)
   + Each farm card features:\n    * Large featured image (300x200px) with gradient overlay on hover
     * Farm name in bold typography (24px) with gradient text effect
     * Location badge with gradient background and icon
@@ -750,7 +768,7 @@ Explore our full range of nutritionally superior coconut products and experience
   + Consistent24px spacing between cards
   + Subtle card elevation with gradient shadow
   + Smooth hover animations (0.3s ease transition)
-- **Pagination for farm listing with gradient-styled controls**
+- Pagination for farm listing with gradient-styled controls
 - Immersive full-width sections with diagonal gradient overlays
 - Interactive farm map with gradient location pins
 - Photo galleries with gradient lightbox backgrounds
@@ -760,13 +778,14 @@ Explore our full range of nutritionally superior coconut products and experience
 ### 5.9 Blog & Content Pages
 - Reading Experience: Centered content column (720px max-width) with gradient sidebar accents, featured images with gradient caption overlays, pull quotes with gradient left border (4px)
 - Article Cards: Grid layout with gradient hover lift effect, category tags with gradient backgrounds, reading time indicator with gradient icon
-- **Pagination for blog listing with gradient page indicators**
+- Pagination for blog listing with gradient page indicators
 \n### 5.10 Admin Panel Design
 - Layout: Clean dashboard interface with sidebar navigation, data tables with gradient header rows, card-based widgets for key metrics\n- Color Scheme: Professional dark sidebar (#2D3436) with gradient accent highlights, white content area with subtle shadows\n- Forms: Organized input fields with gradient focus states, drag-and-drop image upload areas with gradient borders, WYSIWYG editor for content creation
 - Interactive Elements: Gradient action buttons, confirmation modals with gradient headers, toast notifications with gradient backgrounds
-- **Pagination Controls: Consistent pagination design across all admin list views with gradient styling, showing items per page selector, total count display**
+- Pagination Controls: Consistent pagination design across all admin list views with gradient styling, showing items per page selector, total count display
 - Farm Management Interface: Tabbed layout for farm sections, image gallery grid with gradient upload placeholders, inline editing with gradient save indicators
 - Blog Management Interface: List view with thumbnail previews, quick edit buttons with gradient hover states, image upload modal with drag-and-drop zone, rich text editor with gradient toolbar
+- Payment Configuration Interface: Clear toggle switches for payment methods with gradient active states, UPI app selection checkboxes with gradient borders, QR code preview section with gradient frame
 
 ## 6. Reference Files
 1. Research Report: /workspace/app-7oolare8az29/docs/report.md
