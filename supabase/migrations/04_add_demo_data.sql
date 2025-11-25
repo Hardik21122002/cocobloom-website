@@ -1,5 +1,5 @@
 /*
-# Add Demo Data for Thenga Coco E-commerce Platform
+# Add Demo Data for Nariyelwala.com E-commerce Platform
 
 ## Purpose
 This migration adds realistic demo data to showcase the platform's functionality:
@@ -83,7 +83,7 @@ BEGIN
 
   -- Insert Hero Slides
   INSERT INTO hero_slides (title, subtitle, image_url, cta_text, cta_link, order_index, active) VALUES
-  ('Welcome to Thenga Coco', 'Discover the Pure Essence of Natural Coconut Products', 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=1920&h=1080&fit=crop', 'Shop Now', '/products', 1, true),
+  ('Welcome to Nariyelwala.com', 'Discover the Pure Essence of Natural Coconut Products', 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=1920&h=1080&fit=crop', 'Shop Now', '/products', 1, true),
 
   ('Premium Coconut Oils', 'Cold-Pressed Virgin Coconut Oil - Nature''s Liquid Gold', 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1920&h=1080&fit=crop', 'Explore Oils', '/products?category=coconut-oils', 2, true),
 
@@ -119,7 +119,7 @@ BEGIN
   ('maria.garcia@example.com'),
   ('robert.taylor@example.com');
 
-  RAISE NOTICE 'Demo data successfully added to Thenga Coco platform!';
+  RAISE NOTICE 'Demo data successfully added to Nariyelwala.com platform!';
   RAISE NOTICE 'Products: 12 items across all categories';
   RAISE NOTICE 'Hero Slides: 3 promotional slides';
   RAISE NOTICE 'Testimonials: 6 customer reviews';

@@ -13,7 +13,7 @@ export function AdminSettings() {
   const [savingContact, setSavingContact] = useState(false);
   const [savingSocial, setSavingSocial] = useState(false);
   const [settings, setSettings] = useState({
-    site_name: "Thenga Coco",
+    site_name: "Nariyelwala.com",
     contact_phone: "",
     contact_email: "",
     contact_address: "",
@@ -33,7 +33,7 @@ export function AdminSettings() {
       console.log("✅ Loaded settings:", data);
       
       const settingsMap: Record<string, string> = {
-        site_name: "Thenga Coco",
+        site_name: "Nariyelwala.com",
         contact_phone: "",
         contact_email: "",
         contact_address: "",
@@ -138,7 +138,7 @@ export function AdminSettings() {
                 id="site_name"
                 value={settings.site_name}
                 onChange={(e) => setSettings({ ...settings, site_name: e.target.value })}
-                placeholder="Thenga Coco"
+                placeholder="Nariyelwala.com"
                 className="border-primary/20 focus:border-primary/50 transition-colors text-lg"
               />
               <p className="text-xs text-muted-foreground">This name appears in the header, footer, and page titles</p>

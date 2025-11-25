@@ -12,7 +12,7 @@ import { getSiteSettings } from "@/db/api";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [settings, setSettings] = useState({
-    site_name: "Thenga Coco",
+    site_name: "Nariyelwala.com",
     contact_email: "",
     contact_phone: "",
   });
@@ -31,7 +31,7 @@ const Header = () => {
     try {
       const data = await getSiteSettings();
       const newSettings: any = { 
-        site_name: "Thenga Coco",
+        site_name: "Nariyelwala.com",
         contact_email: "",
         contact_phone: "",
       };
@@ -192,7 +192,7 @@ const Header = () => {
                         <span className="text-primary-foreground font-bold text-2xl">🌴</span>
                       </div>
                       <div>
-                        <span className="text-lg font-bold gradient-text block">Thenga Coco</span>
+                        <span className="text-lg font-bold gradient-text block">Nariyelwala.com</span>
                         <span className="text-[9px] text-muted-foreground">PREMIUM COCONUT PRODUCTS</span>
                       </div>
                     </div>

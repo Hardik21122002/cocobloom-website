@@ -73,7 +73,7 @@ export default function Cart() {
         key: result.keyId,
         amount: result.amount,
         currency: result.currency,
-        name: 'Thenga Coco',
+        name: 'Nariyelwala.com',
         description: 'Premium Coconut Products',
         order_id: result.orderId,
         handler: async (response: any) => {

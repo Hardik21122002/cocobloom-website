@@ -11,7 +11,7 @@ const Footer = () => {
   const [email, setEmail] = useState("");
   const [subscribing, setSubscribing] = useState(false);
   const [settings, setSettings] = useState({
-    site_name: "Thenga Coco",
+    site_name: "Nariyelwala.com",
     contact_email: "",
     contact_phone: "",
     contact_address: "",
@@ -28,7 +28,7 @@ const Footer = () => {
     try {
       const data = await getSiteSettings();
       const newSettings: any = { 
-        site_name: "Thenga Coco",
+        site_name: "Nariyelwala.com",
         contact_email: "",
         contact_phone: "",
         contact_address: "",

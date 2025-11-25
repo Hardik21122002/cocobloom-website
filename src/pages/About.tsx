@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { getSiteSettings } from "@/db/api";
 
 export default function About() {
-  const [siteName, setSiteName] = useState("Thenga Coco");
+  const [siteName, setSiteName] = useState("Nariyelwala.com");
 
   useEffect(() => {
     loadSiteName();

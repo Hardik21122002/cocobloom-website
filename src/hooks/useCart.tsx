@@ -33,9 +33,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   // Get cart key based on user - each user has their own cart
   const getCartKey = () => {
     if (user?.id) {
-      return `thenga-coco-cart-${user.id}`;
+      return `nariyelwala-cart-${user.id}`;
     }
-    return "thenga-coco-cart-guest";
+    return "nariyelwala-cart-guest";
   };
 
   const [items, setItems] = useState<CartItem[]>(() => {

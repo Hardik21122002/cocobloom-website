@@ -50,7 +50,7 @@ const defaultSlides = [
 export function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [siteName, setSiteName] = useState("Thenga Coco");
+  const [siteName, setSiteName] = useState("Nariyelwala.com");
   const [slides, setSlides] = useState(defaultSlides);
 
   useEffect(() => {

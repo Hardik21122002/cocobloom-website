@@ -2,7 +2,7 @@
 # Add Site Settings Data
 
 1. Purpose
-   - Add default site settings for CocoBloom website
+   - Add default site settings for Nariyelwala.com website
    - Include contact information, social media URLs, and site metadata
 
 2. Settings Added
@@ -23,13 +23,13 @@
 -- Insert or update site settings
 INSERT INTO site_settings (key, value, updated_at)
 VALUES
-  ('site_name', '"CocoBloom"', now()),
-  ('contact_email', '"info@cocobloom.com"', now()),
+  ('site_name', '"Nariyelwala.com"', now()),
+  ('contact_email', '"info@nariyelwala.com"', now()),
   ('contact_phone', '"+91 1234567890"', now()),
   ('contact_address', '"123 Coconut Lane, Kerala, India"', now()),
-  ('facebook_url', '"https://facebook.com/cocobloom"', now()),
-  ('instagram_url', '"https://instagram.com/cocobloom"', now()),
-  ('twitter_url', '"https://twitter.com/cocobloom"', now())
+  ('facebook_url', '"https://facebook.com/nariyelwala"', now()),
+  ('instagram_url', '"https://instagram.com/nariyelwala"', now()),
+  ('twitter_url', '"https://twitter.com/nariyelwala"', now())
 ON CONFLICT (key) 
 DO UPDATE SET 
   value = EXCLUDED.value,
